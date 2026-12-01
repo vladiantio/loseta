@@ -19,6 +19,9 @@ export function readManifest(projectRoot: string): Manifest | undefined {
     items: (parsed.items ?? []).map((item) => ({
       name: item.name,
       ...(item.source ? { source: item.source } : {}),
+      ...(item.layout === "merged" || item.layout === "split"
+        ? { layout: item.layout }
+        : {}),
       files: item.files ?? []
     })),
     ...(parsed.behaviors ? { behaviors: parsed.behaviors } : {}),

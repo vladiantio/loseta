@@ -5,7 +5,7 @@
  */
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -82,9 +82,23 @@ try {
     console.error("loseta.json does not record the remote registry and style");
     process.exit(1);
   }
-  const index = readFileSync(join(project, config.cssDir, "index.css"), "utf8");
-  if (!index.includes("styles/vega/button.css")) {
-    console.error("index.css does not import the switched style");
+  const cssDir = join(project, config.cssDir);
+  const index = readFileSync(join(cssDir, "index.css"), "utf8");
+  if (!index.includes("./components/button.css") || index.includes("styles/")) {
+    console.error("index.css does not import the merged component file");
+    process.exit(1);
+  }
+  const button = readFileSync(join(cssDir, "components", "button.css"), "utf8");
+  if (
+    !button.includes("/* loseta:style styles/vega/button.css */") ||
+    !button.includes("@layer loseta.components") ||
+    !button.includes("@layer loseta.style")
+  ) {
+    console.error("components/button.css does not contain the merged Vega styles");
+    process.exit(1);
+  }
+  if (existsSync(join(cssDir, "styles"))) {
+    console.error("the styles/ directory should not exist after a merged install");
     process.exit(1);
   }
   const manifest = JSON.parse(
@@ -92,6 +106,11 @@ try {
   );
   if (!manifest.registry?.build || !manifest.registry?.url) {
     console.error("manifest does not record the registry build and URL");
+    process.exit(1);
+  }
+  const buttonItem = manifest.items.find((item) => item.name === "button");
+  if (buttonItem?.layout !== "merged" || buttonItem.files.length !== 1) {
+    console.error("manifest does not record the merged layout");
     process.exit(1);
   }
 

@@ -451,7 +451,7 @@ for (const item of registry.items ?? []) {
     }
   }
 
-  const roles = new Set();
+  let baseFiles = 0;
   const styleFiles = [];
   const styleSelectors = new Map();
   for (const file of item.files ?? []) {
@@ -462,8 +462,23 @@ for (const item of registry.items ?? []) {
       continue;
     }
 
-    roles.add(file.role);
+    if (file.role === "base") baseFiles += 1;
     const css = readFileSync(absolute, "utf8");
+
+    if (
+      (item.type === "component" || item.type === "primitive") &&
+      file.role === "base" &&
+      file.layer !== "loseta.components"
+    ) {
+      fail(`${item.name}: ${file.path}: component base files must use loseta.components`);
+    }
+    if (
+      (item.type === "component" || item.type === "primitive") &&
+      file.role === "style" &&
+      file.layer !== "loseta.style"
+    ) {
+      fail(`${item.name}: ${file.path}: component style files must use loseta.style`);
+    }
 
     if (file.role === "style" && item.status === "stable" && promotionScaffold.test(css)) {
       fail(
@@ -577,8 +592,8 @@ for (const item of registry.items ?? []) {
   }
 
   if (item.type === "component" || item.type === "primitive") {
-    if (!roles.has("base")) {
-      fail(`${item.name}: expected a base file`);
+    if (baseFiles !== 1) {
+      fail(`${item.name}: expected exactly one base file, found ${baseFiles}`);
     }
 
     if (item.status === "experimental") {

@@ -15,9 +15,10 @@ const meta = pageMeta["/docs/styles"];
     <h1>Styles</h1>
     <p class="docs-lead">
       A style is the visual half of every stable component: geometry, spacing, control sizes,
-      radii and type scale. Structure stays in <code>components/</code>; the active style lives
-      in {" "}<code>styles/&lt;name&gt;/</code>. Experimental items, when present, ship Nova only
-      until they are promoted.
+      radii and type scale. In the registry source, structure stays in <code>components/</code>
+      and the active style lives in {" "}<code>styles/&lt;name&gt;/</code>. The CLI merges both
+      into one installed file per item. Experimental items, when present, ship Nova only until
+      they are promoted.
     </p>
 
     <h2>Choose a style</h2>
@@ -52,9 +53,9 @@ const meta = pageMeta["/docs/styles"];
 npx loseta style vega`}
     />
     <p>
-      <code>loseta style</code> rewrites the style file for every installed component and
-      primitive, updates <code>loseta.json</code> and regenerates <code>index.css</code>. The
-      previous style folder stays on disk but is no longer imported.
+      <code>loseta style</code> replaces the marked style region in every installed
+      component and primitive file, updates <code>loseta.json</code> and regenerates
+      <code>index.css</code>. The base region is preserved.
     </p>
 
     <h2>Preview</h2>

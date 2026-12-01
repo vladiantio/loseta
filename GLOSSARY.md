@@ -97,6 +97,10 @@ _Avoid_: core CSS, style file
 The visual half of an item: color, typography, spacing and surface treatment.
 _Avoid_: theme file, override, skin
 
+**Merged file**:
+The single installed CSS file for a component or primitive. It contains the base and selected style blocks and the `loseta:style` marker used by `loseta style`.
+_Avoid_: bundle, combined stylesheet
+
 **Layer**:
 One of the fixed, namespaced cascade layers that order tokens, reset, base, components, style and utilities.
 _Avoid_: level, tier

@@ -33,10 +33,7 @@ const releaseFiles = "https://github.com/vladiantio/loseta/blob/v0.20.0/packages
   utilities.css
   index.css
   components/
-    button.css
-  styles/
-    nova/
-      button.css`}
+    button.css     # Nova base + style in one file`}
     />
 
     <h2>Copy the foundation</h2>
@@ -49,26 +46,34 @@ const releaseFiles = "https://github.com/vladiantio/loseta/blob/v0.20.0/packages
     </ul>
 
     <h2>Copy the button</h2>
-    <p>Button has no hard registry dependencies. Copy these two files:</p>
+    <p>
+      Button has no hard registry dependencies. Copy the base and the Nova style, then save both
+      in <code>components/button.css</code>:
+    </p>
     <ul>
       <li>
-        <a href={`${releaseFiles}/components/button.css`}>components/button.css</a> — structural CSS
+        <a href={`${releaseFiles}/components/button.css`}>components/button.css</a> — structural base
       </li>
       <li>
         <a href={`${releaseFiles}/styles/nova/button.css`}>styles/nova/button.css</a> — Nova visual
         style
       </li>
     </ul>
+    <p>
+      Paste the base block first and the Nova block second. Keep both existing
+      <code>@layer</code> wrappers; the layer order handles the cascade.
+    </p>
     <div class="docs-callout" role="note">
       <strong>Adding more components.</strong> Check the component page's dependencies before
-      copying files. Hard primitive dependencies need both their base CSS and the matching style
-      file. Behavior-bearing components also need their declared support and entry modules.
+      copying files. Hard primitive dependencies need their base and matching style concatenated
+      into <code>primitives/&lt;name&gt;.css</code>. Behavior-bearing components also need their
+      declared support and entry modules.
     </div>
 
     <h2>Create the entrypoint</h2>
     <p>
-      Create <code>styles/loseta/index.css</code> with the fixed layer order, followed by imports
-      for the files you copied:
+      Create <code>styles/loseta/index.css</code> with the fixed layer order, followed by one
+      import per item:
     </p>
     <CodeBlock
       lang="css"
@@ -78,12 +83,12 @@ const releaseFiles = "https://github.com/vladiantio/loseta/blob/v0.20.0/packages
 @import "./reset.css";
 @import "./base.css";
 @import "./utilities.css";
-@import "./components/button.css";
-@import "./styles/nova/button.css";`}
+@import "./components/button.css";`}
     />
     <p>
-      Keep every source file's existing <code>@layer</code> wrapper. The generated entrypoint only
-      declares the order and imports the files; it does not replace their layer blocks.
+      Keep both <code>@layer</code> wrappers inside the merged component file. The generated
+      entrypoint only declares the order and imports the files; it does not replace their layer
+      blocks.
     </p>
 
     <h2>Load the CSS and markup</h2>
@@ -132,10 +137,10 @@ const releaseFiles = "https://github.com/vladiantio/loseta/blob/v0.20.0/packages
     <h2>Registry payload alternative</h2>
     <p>
       Every installable item is also available as JSON with inline file contents. Open the
-      <a href="https://loseta.vladiantio.com/r/styles/nova/button.json">Nova button payload</a> and
-      copy each <code>files[].content</code> value to its declared
-      <code>files[].target</code> path. Foundation payloads live under
-      <code>/r/foundation/&lt;name&gt;.json</code>.
+      <a href="https://loseta.vladiantio.com/r/styles/nova/button.json">Nova button payload</a>,
+      concatenate its <code>base</code> and <code>style</code> entries in that order and save the
+      result as <code>components/button.css</code>. Foundation payloads keep one file and live
+      under <code>/r/foundation/&lt;name&gt;.json</code>.
     </p>
     <p>
       The <a href="https://loseta.vladiantio.com/r/registry.json">registry catalog</a> lists item

@@ -1,8 +1,22 @@
 import { basename, join } from "node:path";
 import { behaviorDirPath } from "./config.js";
-import { exists, hashContent, hashFile, writeText } from "./fs.js";
+import {
+  exists,
+  hasFiles,
+  hashContent,
+  hashFile,
+  readTextIfExists,
+  writeText
+} from "./fs.js";
 import { writeBehaviorIndex, writeIndex } from "./imports.js";
 import { upsertManifestItem, writeManifest } from "./manifest.js";
+import { hasStyleMarker, mergeItemFiles } from "./merge.js";
+import {
+  applyLegacyMigration,
+  isLegacyManifestItem,
+  migrateLegacyItem,
+  removeLegacyStyleFiles
+} from "./migrate.js";
 import type { ResolvedRegistryItem } from "./source-types.js";
 import type {
   InstallableFile,
@@ -29,6 +43,8 @@ export interface InstallOptions {
   items: ResolvedRegistryItem[];
   /** Skip behavior files and the generated behavior index. */
   includeBehaviors?: boolean;
+  /** Replace local edits during legacy migration instead of preserving them. */
+  overwrite?: boolean;
   onConflict(
     file: InstallableFile,
     item: RegistryItemPayload
@@ -42,6 +58,9 @@ export interface InstallResult {
   installed: string[];
   behaviorsWritten: string[];
   behaviorsSkipped: string[];
+  /** Items migrated from the split layout to the merged layout. */
+  migrated: string[];
+  warnings: string[];
 }
 
 export interface BehaviorInstallOptions {
@@ -153,6 +172,7 @@ export async function installItems({
   manifest: currentManifest,
   items,
   includeBehaviors = true,
+  overwrite = false,
   onConflict
 }: InstallOptions): Promise<InstallResult> {
   const entries = initialBehaviorEntries(currentManifest, registry);
@@ -164,9 +184,108 @@ export async function installItems({
   };
   const written: string[] = [];
   const skipped: string[] = [];
+  const migrated: string[] = [];
+  const warnings: string[] = [];
 
   for (const resolved of items) {
     const item = resolved.item;
+    const installedItem = currentManifest.items.find(
+      (entry) => entry.name === item.name
+    );
+    const isStyleBearing =
+      item.type === "component" || item.type === "primitive";
+
+    if (isStyleBearing) {
+      const merged = mergeItemFiles(item);
+      const absolute = join(projectRoot, config.cssDir, merged.target);
+      const existing = readTextIfExists(absolute);
+      const marker = existing !== undefined && hasStyleMarker(existing);
+
+      if (installedItem && installedItem.layout !== "merged" && !marker) {
+        const migration = migrateLegacyItem({
+          projectRoot,
+          config,
+          item,
+          installed: installedItem,
+          overwrite,
+          preserveStyle: true
+        });
+        if (migration) {
+          applyLegacyMigration({ projectRoot, config, migration });
+          written.push(merged.target);
+          migrated.push(item.name);
+          warnings.push(...migration.warnings);
+          upsertManifestItem(manifest, {
+            name: item.name,
+            ...(resolved.source ? { source: resolved.source } : {}),
+            layout: "merged",
+            files: [{ path: merged.target, hash: hashFile(absolute) }]
+          });
+          continue;
+        }
+      }
+
+      const sourceHash = hashContent(merged.content);
+      const targetHash =
+        existing !== undefined ? hashContent(existing) : undefined;
+      let shouldCopy = true;
+      if (targetHash !== undefined) {
+        if (targetHash === sourceHash) {
+          shouldCopy = false;
+        } else {
+          shouldCopy =
+            (await onConflict(
+              { target: merged.target, role: "merged" },
+              item
+            )) === "overwrite";
+        }
+      }
+
+      if (shouldCopy) {
+        writeText(absolute, merged.content);
+        written.push(merged.target);
+      } else {
+        skipped.push(merged.target);
+      }
+
+      if (shouldCopy || marker) {
+        const cleanup = removeLegacyStyleFiles({
+          projectRoot,
+          config,
+          installed: installedItem
+        });
+        if (cleanup.kept.length > 0) {
+          warnings.push(
+            `Left modified legacy style files in place: ${cleanup.kept.join(", ")}.`
+          );
+        }
+        upsertManifestItem(manifest, {
+          name: item.name,
+          ...(resolved.source ? { source: resolved.source } : {}),
+          layout: "merged",
+          files: [{ path: merged.target, hash: hashFile(absolute) }]
+        });
+      } else {
+        const files = installedItem
+          ? installedItem.files.map((file) =>
+              file.path === merged.target
+                ? { path: file.path, hash: hashFile(absolute) }
+                : file
+            )
+          : [];
+        if (!files.some((file) => file.path === merged.target)) {
+          files.push({ path: merged.target, hash: hashFile(absolute) });
+        }
+        upsertManifestItem(manifest, {
+          name: item.name,
+          ...(installedItem?.source ? { source: installedItem.source } : {}),
+          ...(installedItem?.layout ? { layout: installedItem.layout } : {}),
+          files
+        });
+      }
+      continue;
+    }
+
     const files: ManifestFile[] = [];
 
     for (const file of item.files) {
@@ -203,6 +322,40 @@ export async function installItems({
     });
   }
 
+  const legacyInstalled = manifest.items.filter((entry) =>
+    isLegacyManifestItem(entry)
+  );
+  const legacyRegistry = legacyInstalled.filter((entry) => !entry.source);
+  const legacyUrl = legacyInstalled.filter((entry) => entry.source);
+  if (legacyRegistry.length > 0) {
+    const names = legacyRegistry.slice(0, 5).map((entry) => entry.name);
+    const extra =
+      legacyRegistry.length > names.length
+        ? ` and ${legacyRegistry.length - names.length} more`
+        : "";
+    warnings.push(
+      `${legacyRegistry.length} item(s) still use the split layout: ${names.join(", ")}${extra}. Run \`loseta add all\` to migrate.`
+    );
+  }
+  if (legacyUrl.length > 0) {
+    const names = legacyUrl.slice(0, 5).map((entry) => entry.name);
+    const extra =
+      legacyUrl.length > names.length
+        ? ` and ${legacyUrl.length - names.length} more`
+        : "";
+    warnings.push(
+      `${legacyUrl.length} URL-installed item(s) still use the split layout: ${names.join(", ")}${extra}. Re-add them from their URL to migrate.`
+    );
+  }
+  if (
+    legacyInstalled.length === 0 &&
+    hasFiles(join(projectRoot, config.cssDir, "styles"))
+  ) {
+    warnings.push(
+      "The styles/ directory still contains untracked files from the split layout; review and remove them."
+    );
+  }
+
   let behaviorsWritten: string[] = [];
   let behaviorsSkipped: string[] = [];
   if (includeBehaviors) {
@@ -235,7 +388,9 @@ export async function installItems({
     skipped,
     installed: items.map(({ item }) => item.name),
     behaviorsWritten,
-    behaviorsSkipped
+    behaviorsSkipped,
+    migrated,
+    warnings
   };
 }
 

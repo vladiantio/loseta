@@ -76,6 +76,10 @@ Every component and primitive ships two CSS files:
 - **Style** (`styles/<name>/`): color, typography, spacing, radii, surfaces,
   shadows and motion.
 
+The registry source keeps that split. The CLI merges the base and the selected
+style into one installed file per item at the base target; `loseta style`
+replaces the marked style region.
+
 Items that need interaction also ship behavior modules in
 `registry/behaviors/`. Behavior is style-independent: a module is declared once
 per item and never duplicated per style. Base files may use tokens for

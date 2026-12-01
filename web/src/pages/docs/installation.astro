@@ -51,7 +51,10 @@ const meta = pageMeta["/docs/installation"];
     </div>
 
     <h2>2. Add components</h2>
-    <p>Components install their structural CSS, the selected style file and any primitive dependency.</p>
+    <p>
+      Components install as one merged CSS file that contains the structural base and the
+      selected style, plus any primitive dependency.
+    </p>
     <InstallCommand command="loseta add button card field dialog" />
     <p>To install every stable component:</p>
     <InstallCommand command="loseta add all" />
@@ -96,11 +99,23 @@ src/styles/loseta/
   reset.css                  # minimal reset
   base.css                   # element defaults
   utilities.css              # sr-only
-  index.css                  # generated @layer order + imports
-  primitives/                # shared popover/dialog shells
-  components/                # structural CSS per component
-  styles/nova/               # visual CSS for the selected style`}
+  index.css                  # generated @layer order + one import per item
+  primitives/                # merged base + style CSS per shared shell
+  components/                # merged base + selected style CSS per component`}
     />
+    <p>
+      Each component file contains both layer blocks. The selected style is
+      marked inside the file, so <code>loseta style</code> can replace it in
+      place.
+    </p>
+    <div class="docs-callout">
+      <strong>Upgrading from the split layout.</strong> Projects installed with
+      an older CLI keep <code>styles/&lt;style&gt;/</code> until a command touches
+      the item. Run <code>loseta add all</code> or
+      <code>loseta style &lt;name&gt;</code> to migrate registry-installed items;
+      URL-installed items migrate when you re-add them. Locally modified
+      content is preserved.
+    </div>
 
     <h2>Commands</h2>
     <p>The CLI works with pnpm and npm. The examples use pnpm.</p>

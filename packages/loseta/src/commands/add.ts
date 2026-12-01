@@ -6,6 +6,7 @@ import { noCacheFlag, openRegistry } from "../command-context.js";
 import { reportCommandError } from "../command-errors.js";
 import { installBehaviors, installItems } from "../install.js";
 import { installedNames, readManifest } from "../manifest.js";
+import { mergeItemFiles } from "../merge.js";
 import { isItemUrl } from "../registry-url.js";
 import {
   experimentalComponents,
@@ -14,8 +15,16 @@ import {
 } from "../registry.js";
 import { resolveRegistryItems } from "../resolve.js";
 import { resolveAddStyle } from "../style-selection.js";
-import type { LosetaConfig } from "../types.js";
+import type { LosetaConfig, RegistryItemPayload } from "../types.js";
 import { installedSummary, printItems } from "../ui.js";
+
+/** Install targets shown before a URL install: one merged target for CSS items. */
+function installTargets(item: RegistryItemPayload): string[] {
+  if (item.type === "component" || item.type === "primitive") {
+    return [mergeItemFiles(item).target];
+  }
+  return item.files.map((file) => file.target);
+}
 
 export const addCommand = defineCommand({
   meta: {
@@ -243,7 +252,7 @@ export const addCommand = defineCommand({
     if (urlItems.length > 0) {
       for (const { item, source: itemSource } of urlItems) {
         log.info(`URL install: ${item.name} from ${itemSource}`);
-        log.info(`Files: ${item.files.map((file) => file.target).join(", ")}`);
+        log.info(`Files: ${installTargets(item).join(", ")}`);
         if (!noBehavior && (item.behaviors ?? []).length > 0) {
           log.info(
             `Behavior: ${(item.behaviors ?? [])
@@ -355,6 +364,7 @@ export const addCommand = defineCommand({
         manifest,
         items: resolved,
         includeBehaviors: !noBehavior,
+        overwrite: Boolean(args.overwrite),
         onConflict
       });
     } catch (error) {
@@ -374,6 +384,15 @@ export const addCommand = defineCommand({
       log.info(`Installed dependencies: ${primitives.join(", ")}.`);
     }
     log.info(`${result.written.length} file(s) written, ${result.skipped.length} skipped.`);
+
+    if (result.migrated.length > 0) {
+      log.info(
+        `Migrated ${installedSummary(result.migrated)} to the merged layout.`
+      );
+    }
+    for (const warning of result.warnings) {
+      log.warn(warning);
+    }
 
     if (!noBehavior && result.behaviorsWritten.length > 0) {
       log.info(

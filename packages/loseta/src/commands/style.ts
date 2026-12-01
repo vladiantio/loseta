@@ -7,6 +7,7 @@ import { readManifest } from "../manifest.js";
 import { resolveRegistryItems } from "../resolve.js";
 import { applyStyleSwitch, resolveStyleSwitch } from "../style-switch.js";
 import type { LosetaConfig } from "../types.js";
+import { installedSummary } from "../ui.js";
 
 export const styleCommand = defineCommand({
   meta: {
@@ -110,14 +111,21 @@ export const styleCommand = defineCommand({
     const { result, kept } = applied;
 
     log.success(
-      `Switched from "${resolution.plan.previous}" to "${resolution.plan.nextConfig.style}" (${result.written.length} file(s) written).`
+      `Switched from "${resolution.plan.previous}" to "${resolution.plan.nextConfig.style}" (${result.written.length} file(s) updated).`
     );
-    if (kept.length > 0) {
-      log.warn(`Kept locally modified base files: ${[...new Set(kept)].join(", ")}.`);
+    if (result.migrated.length > 0) {
+      log.info(
+        `Migrated ${installedSummary(result.migrated)} to the merged layout.`
+      );
     }
-    log.info(
-      `The "${resolution.plan.previous}" style files remain under ${config.cssDir}/styles/${resolution.plan.previous}/ and are no longer imported.`
-    );
+    for (const warning of result.warnings) {
+      log.warn(warning);
+    }
+    if (kept.length > 0) {
+      log.warn(
+        `Kept ${[...new Set(kept)].join(", ")}: missing loseta:style marker or no legacy base file; the style was not updated.`
+      );
+    }
     outro("Done.");
   }
 });

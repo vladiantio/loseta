@@ -1,17 +1,18 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import {
-  appendFileSync,
   existsSync,
   mkdtempSync,
   readFileSync,
-  rmSync
+  rmSync,
+  writeFileSync
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { readConfig } from "../src/config.js";
+import { hashContent, writeText } from "../src/fs.js";
 import { installItems } from "../src/install.js";
 import { loadRegistry } from "../src/registry.js";
 import { resolveRegistryItems } from "../src/resolve.js";
@@ -199,11 +200,13 @@ test("style switch refuses URL-installed items", () => {
   }
 });
 
-test("style switch writes the selected style and keeps the old files", async (t) => {
+test("style switch replaces the style region and preserves the base", async (t) => {
   const projectRoot = project();
   t.after(() => rmSync(projectRoot, { recursive: true, force: true }));
 
   const { source, catalog, manifest } = await installButton(projectRoot);
+  const target = join(projectRoot, config.cssDir, "components", "button.css");
+  const before = readFileSync(target, "utf8");
   const resolved = resolveStyleSwitch(catalog, manifest, config, "vega");
   assert.equal(resolved.status, "switch");
   if (resolved.status !== "switch") return;
@@ -217,34 +220,49 @@ test("style switch writes the selected style and keeps the old files", async (t)
   );
 
   assert.deepEqual(kept, []);
-  assert.ok(result.written.includes("styles/vega/button.css"));
-  assert.ok(!result.written.includes("styles/nova/button.css"));
+  assert.ok(result.written.includes("components/button.css"));
+  assert.ok(!result.written.some((file) => file.startsWith("styles/")));
   assert.equal(readConfig(projectRoot)?.style, "vega");
 
+  const after = readFileSync(target, "utf8");
+  assert.match(after, /\/\* loseta:style styles\/vega\/button\.css \*\//);
+  assert.doesNotMatch(after, /styles\/nova\/button\.css/);
+  const marker = "/* loseta:style ";
+  assert.equal(
+    after.slice(0, after.indexOf(marker)),
+    before.slice(0, before.indexOf(marker))
+  );
+
   const index = readFileSync(join(projectRoot, config.cssDir, "index.css"), "utf8");
-  assert.match(index, /styles\/vega\/button\.css/);
-  assert.doesNotMatch(index, /styles\/nova\/button\.css/);
-  assert.ok(existsSync(join(projectRoot, config.cssDir, "styles", "vega", "button.css")));
-  assert.ok(existsSync(join(projectRoot, config.cssDir, "styles", "nova", "button.css")));
+  assert.match(index, /\.\/components\/button\.css/);
+  assert.doesNotMatch(index, /styles\//);
+  assert.ok(!existsSync(join(projectRoot, config.cssDir, "styles", "vega", "button.css")));
+  assert.ok(!existsSync(join(projectRoot, config.cssDir, "styles", "nova", "button.css")));
 });
 
-test("style switch keeps modified base files and overwrites style files", async (t) => {
+test("style switch preserves base edits and overwrites style edits", async (t) => {
   const projectRoot = project();
   t.after(() => rmSync(projectRoot, { recursive: true, force: true }));
 
   const { source, catalog, manifest } = await installButton(projectRoot);
-  const basePath = join(projectRoot, config.cssDir, "components", "button.css");
-  const novaStylePath = join(projectRoot, config.cssDir, "styles", "nova", "button.css");
-  appendFileSync(basePath, "\n/* local base */\n");
-  appendFileSync(novaStylePath, "\n/* local style */\n");
+  const target = join(projectRoot, config.cssDir, "components", "button.css");
+  const before = readFileSync(target, "utf8");
+  const markerIndex = before.indexOf("/* loseta:style ");
+  writeFileSync(
+    target,
+    `${before.slice(0, markerIndex)}/* local base */\n${before.slice(markerIndex)}\n/* local style */\n`
+  );
 
   const toVega = resolveStyleSwitch(catalog, manifest, config, "vega");
   assert.equal(toVega.status, "switch");
   if (toVega.status !== "switch") return;
 
   const first = await applyPlan(projectRoot, source, catalog, manifest, toVega.plan);
-  assert.deepEqual(first.kept, ["components/button.css"]);
-  assert.match(readFileSync(basePath, "utf8"), /local base/);
+  assert.deepEqual(first.kept, []);
+  const vega = readFileSync(target, "utf8");
+  assert.match(vega, /local base/);
+  assert.doesNotMatch(vega, /local style/);
+  assert.match(vega, /\/\* loseta:style styles\/vega\/button\.css \*\//);
 
   const vegaConfig = readConfig(projectRoot);
   assert.ok(vegaConfig);
@@ -259,10 +277,91 @@ test("style switch keeps modified base files and overwrites style files", async 
     first.result.manifest,
     backToNova.plan
   );
-  assert.deepEqual(second.kept, ["components/button.css"]);
-  assert.ok(second.result.written.includes("styles/nova/button.css"));
-  assert.match(readFileSync(basePath, "utf8"), /local base/);
-  assert.doesNotMatch(readFileSync(novaStylePath, "utf8"), /local style/);
+  assert.deepEqual(second.kept, []);
+  const nova = readFileSync(target, "utf8");
+  assert.match(nova, /local base/);
+  assert.doesNotMatch(nova, /local style/);
+  assert.match(nova, /\/\* loseta:style styles\/nova\/button\.css \*\//);
+});
+
+test("style switch keeps a merged file when the marker is missing", async (t) => {
+  const projectRoot = project();
+  t.after(() => rmSync(projectRoot, { recursive: true, force: true }));
+
+  const { source, catalog, manifest } = await installButton(projectRoot);
+  const target = join(projectRoot, config.cssDir, "components", "button.css");
+  const content = readFileSync(target, "utf8");
+  writeFileSync(target, content.replace(/\/\* loseta:style [^*]+\*\/\n/, ""));
+
+  const resolved = resolveStyleSwitch(catalog, manifest, config, "vega");
+  assert.equal(resolved.status, "switch");
+  if (resolved.status !== "switch") return;
+
+  const { result, kept } = await applyPlan(
+    projectRoot,
+    source,
+    catalog,
+    manifest,
+    resolved.plan
+  );
+
+  assert.deepEqual(kept, ["components/button.css"]);
+  assert.ok(!result.written.includes("components/button.css"));
+  assert.equal(readConfig(projectRoot)?.style, "vega");
+  assert.doesNotMatch(readFileSync(target, "utf8"), /loseta:style/);
+});
+
+test("style switch migrates a legacy split install", async (t) => {
+  const projectRoot = project();
+  t.after(() => rmSync(projectRoot, { recursive: true, force: true }));
+
+  const { source, catalog, items } = await resolveFixture(["button"]);
+  const button = items.find(({ item }) => item.name === "button")?.item;
+  assert.ok(button);
+  const base = button.files.find((file) => file.role === "base");
+  const style = button.files.find((file) => file.role === "style");
+  assert.ok(base);
+  assert.ok(style);
+
+  const basePath = join(projectRoot, config.cssDir, base.target);
+  const stylePath = join(projectRoot, config.cssDir, style.target);
+  writeText(basePath, base.content);
+  writeText(stylePath, style.content);
+
+  const manifest: Manifest = {
+    items: [
+      {
+        name: "button",
+        files: [
+          { path: base.target, hash: hashContent(base.content) },
+          { path: style.target, hash: hashContent(style.content) }
+        ]
+      }
+    ]
+  };
+
+  const resolved = resolveStyleSwitch(catalog, manifest, config, "vega");
+  assert.equal(resolved.status, "switch");
+  if (resolved.status !== "switch") return;
+
+  const applied = await applyPlan(
+    projectRoot,
+    source,
+    catalog,
+    manifest,
+    resolved.plan
+  );
+
+  assert.deepEqual(applied.kept, []);
+  assert.deepEqual(applied.result.migrated, ["button"]);
+  assert.ok(!existsSync(stylePath));
+  const merged = readFileSync(basePath, "utf8");
+  assert.match(merged, /\/\* loseta:style styles\/vega\/button\.css \*\//);
+  assert.doesNotMatch(merged, /styles\/nova\/button\.css/);
+
+  const index = readFileSync(join(projectRoot, config.cssDir, "index.css"), "utf8");
+  assert.match(index, /\.\/components\/button\.css/);
+  assert.doesNotMatch(index, /styles\//);
 });
 
 test("CLI: add --style guard and style switch", async (t) => {
@@ -291,5 +390,12 @@ test("CLI: add --style guard and style switch", async (t) => {
   assert.equal(projectConfig.style, "vega");
 
   const index = readFileSync(join(projectRoot, projectConfig.cssDir, "index.css"), "utf8");
-  assert.match(index, /styles\/vega\/button\.css/);
+  assert.match(index, /\.\/components\/button\.css/);
+  assert.doesNotMatch(index, /styles\//);
+
+  const button = readFileSync(
+    join(projectRoot, projectConfig.cssDir, "components", "button.css"),
+    "utf8"
+  );
+  assert.match(button, /\/\* loseta:style styles\/vega\/button\.css \*\//);
 });

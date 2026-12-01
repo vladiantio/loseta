@@ -29,8 +29,14 @@ export interface RegistryBehavior {
   content?: string;
 }
 
+/** A generated merged CSS file, installed as one target. */
+export interface MergedFile {
+  target: string;
+  role: "merged";
+}
+
 /** A file copied by `add`, CSS or behavior. */
-export type InstallableFile = RegistryFile | RegistryBehavior;
+export type InstallableFile = RegistryFile | RegistryBehavior | MergedFile;
 
 export interface RegistryItem {
   $schema?: string;
@@ -124,6 +130,11 @@ export interface ManifestItem {
   name: string;
   /** Absolute URL for an item installed from a URL, absent for the registry. */
   source?: string;
+  /**
+   * CSS install layout for style-bearing items. `merged` means one file with
+   * both layer blocks; absent or `split` means the legacy base + style layout.
+   */
+  layout?: "split" | "merged";
   files: ManifestFile[];
 }
 

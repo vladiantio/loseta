@@ -233,6 +233,21 @@ function validateFiles(
       }
     }
 
+    if (
+      (item.type === "component" || item.type === "primitive") &&
+      file.role === "base" &&
+      file.layer !== "loseta.components"
+    ) {
+      errors.push(`${label}: component base files must use the loseta.components layer`);
+    }
+    if (
+      (item.type === "component" || item.type === "primitive") &&
+      file.role === "style" &&
+      file.layer !== "loseta.style"
+    ) {
+      errors.push(`${label}: component style files must use the loseta.style layer`);
+    }
+
     if (!hasLayer(file.content, file.layer)) {
       errors.push(`${label}: is not wrapped in @layer ${file.layer}`);
     }
@@ -252,9 +267,15 @@ function validateFiles(
   }
 
   if (item.type === "component" || item.type === "primitive") {
-    if (baseFiles === 0) errors.push(`${item.name}: expected a base file`);
-    if (styleFiles === 0) {
-      errors.push(`${item.name}: expected a ${style} style file`);
+    if (baseFiles !== 1) {
+      errors.push(
+        `${item.name}: expected exactly one base file, found ${baseFiles}`
+      );
+    }
+    if (styleFiles !== 1) {
+      errors.push(
+        `${item.name}: expected exactly one ${style} style file, found ${styleFiles}`
+      );
     }
   }
 

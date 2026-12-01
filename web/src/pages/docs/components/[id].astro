@@ -17,6 +17,7 @@ interface Props {
 
 const { component } = Astro.props;
 const isExperimental = component.status === "experimental";
+const installTarget = component.files.find((file) => file.role === "base")?.target;
 const defaultExample = component.examples.find(
   (example) => example.title === "Default"
 );
@@ -148,7 +149,13 @@ const examples = component.examples.filter(
       )
     }
 
-    <h2>Files</h2>
+    <h2>Registry source</h2>
+    <p>
+      The registry authors the base and the Nova style separately. The CLI merges both
+      into one installed file: {installTarget ? <code>{installTarget}</code> : "the item target"}.
+      The selected style is marked inside the file, so <code>loseta style</code> can
+      replace it without touching the base.
+    </p>
     <div class="docs-file-list">
       {
         component.files
@@ -159,7 +166,7 @@ const examples = component.examples.filter(
           .map((file) => (
             <div>
               <code>{file.path}</code>
-              <span class="docs-badge">{file.role}</span>
+              <span class="docs-badge">{file.role} source</span>
             </div>
           ))
       }
@@ -167,19 +174,20 @@ const examples = component.examples.filter(
 
     <h2>Install contract</h2>
     <p>
-      The CLI writes the base file under <code>components/</code>, the visual file for the
-      selected style under <code>styles/&lt;name&gt;/</code>, any primitive dependency under
+      The CLI writes one CSS file for this component: {installTarget ? <code>{installTarget}</code> : "the base target"}.
+      It contains the <code>loseta.components</code> base block and the selected
+      <code>loseta.style</code> block. Primitive dependencies install under
       <code>primitives/</code>, and behavior modules under <code>behaviors/</code>. The
-      generated <code>index.css</code> imports the CSS in the right layer order and
+      generated <code>index.css</code> imports one file per item, and
       <code>behaviors/index.js</code> imports the installed entry modules.
     </p>
 
     {
       isExperimental && (
         <p>
-          Experimental items install a single Nova style file and are available only while
-          the project uses the Nova style. Remove their files and manifest entries before
-          switching styles.
+          Experimental items install a single Nova style into the same merged file and
+          are available only while the project uses the Nova style. Remove their files
+          and manifest entries before switching styles.
         </p>
       )
     }

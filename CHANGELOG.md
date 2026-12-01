@@ -48,6 +48,13 @@
 
 ### Changed
 
+- **Breaking:** the CLI installs each component and primitive as one CSS file.
+  `components/<name>.css` (or `primitives/<name>.css`) now contains the
+  `loseta.components` base block and the selected `loseta.style` block instead
+  of writing a second file under `styles/<style>/`. `loseta style` replaces the
+  marked style region in place, and `index.css` imports one file per item. The
+  registry source keeps the base/style split. Manual installs concatenate the
+  two source files into the same target.
 - Select follows the Base UI anatomy and the current shadcn v4 recipes across
   all eight styles: `data-placeholder` moves to the trigger, `data-size="sm"`
   only shortens the trigger, the trigger uses a fixed `--text-sm` (`--text-xs`
@@ -142,6 +149,18 @@
 - Inline Drawers no longer reserve handle space when no handle exists, and
   attached styles now draw their border on the free edge instead of the
   viewport edge.
+
+### Migration
+
+- Run `loseta add all` (or `loseta style <name>`) after upgrading. The CLI
+  migrates split installs as it touches items: unmodified files come from the
+  current registry, locally modified base or style content is preserved, and
+  unmodified `styles/<style>/` files are removed. The command warns about kept
+  edits and any remaining split items. URL-installed items migrate when you
+  re-add them from their URL.
+- The generated `index.css` now imports one file per item. If you maintain your
+  own import list, replace the separate `components/...` and
+  `styles/<style>/...` imports accordingly.
 
 ## 0.22.1 - 2026-11-26
 

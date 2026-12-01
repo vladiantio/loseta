@@ -197,7 +197,7 @@ export const initCommand = defineCommand({
         }
       );
 
-      await installItems({
+      const result = await installItems({
         projectRoot,
         config,
         registry: catalog,
@@ -207,6 +207,9 @@ export const initCommand = defineCommand({
         items,
         onConflict: () => "overwrite"
       });
+      for (const warning of result.warnings) {
+        log.warn(warning);
+      }
     } catch (error) {
       reportCommandError(error);
       return;

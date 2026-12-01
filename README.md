@@ -17,9 +17,10 @@ npx loseta add button card field
 ```
 
 `init` creates the foundation files (tokens, reset, base, utilities) and a
-generated `index.css`. `add` downloads the structural CSS, the selected style
-file, any primitive dependency and the component's behavior modules from the
-registry at `https://loseta.vladiantio.com/r`.
+generated `index.css`. `add` installs one merged CSS file per component,
+combining the structural base and the selected style, plus any primitive
+dependency and the component's behavior modules from the registry at
+`https://loseta.vladiantio.com/r`.
 
 ```bash
 npx loseta init --style vega  # choose a style (default: nova)

@@ -2,6 +2,11 @@
 
 loseta is a copy-paste registry of native CSS component styles with a documented markup contract. This glossary fixes the vocabulary used across the registry, the CLI, the documentation and the CSS itself.
 
+## Name
+
+*loseta* is Spanish for tile: a piece placed to form a mosaic. In this project,
+each component is one of those pieces.
+
 ## Distribution
 
 **Registry**:

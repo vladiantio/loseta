@@ -30,6 +30,11 @@ const command = defineCommand({
       type: "boolean",
       description: "Skip prompts",
       alias: "y"
+    },
+    diff: {
+      type: "optional-string",
+      valueName: "path",
+      description: "Show a diff"
     }
   },
   async run() {}
@@ -69,6 +74,44 @@ test("parses options after positionals and the option terminator", () => {
   );
 });
 
+test("parses bare and focused optional-string flags", () => {
+  assert.deepEqual(parseCommandArgs(command.args, ["button", "--diff"]), {
+    _: ["button"],
+    diff: true,
+    help: false
+  });
+  assert.deepEqual(
+    parseCommandArgs(command.args, ["button", "--diff=components/button.css"]),
+    {
+      _: ["button"],
+      diff: "components/button.css",
+      help: false
+    }
+  );
+  assert.deepEqual(parseCommandArgs(command.args, ["--diff=a=b"]), {
+    _: [],
+    diff: "a=b",
+    help: false
+  });
+});
+
+test("keeps optional-string flags literal after the option terminator", () => {
+  assert.deepEqual(
+    parseCommandArgs(command.args, ["button", "--", "--diff=literal"]),
+    {
+      _: ["button", "--diff=literal"],
+      help: false
+    }
+  );
+});
+
+test("rejects an empty optional-string value", () => {
+  assert.throws(
+    () => parseCommandArgs(command.args, ["--diff="]),
+    /--diff requires a path after "="/
+  );
+});
+
 test("recognizes the shared help flag", () => {
   assert.equal(parseCommandArgs(command.args, ["-h"]).help, true);
 });
@@ -89,6 +132,7 @@ test("formats command and root help", () => {
   assert.match(commandHelp, /Usage: loseta add \[options\]/);
   assert.match(commandHelp, /-y, --yes/);
   assert.match(commandHelp, /--no-behavior/);
+  assert.match(commandHelp, /--diff\[=<path>\]/);
 
   const rootHelp = formatRootHelp([command], {
     name: "loseta",

@@ -1,16 +1,22 @@
 import { parseArgs } from "node:util";
 
+export type CommandArgumentType = "boolean" | "string" | "optional-string";
+
 export interface CommandArgument {
-  type: "boolean" | "string";
+  type: CommandArgumentType;
   description: string;
   alias?: string;
+  /** Label shown in help for flags that take a value. */
+  valueName?: string;
 }
 
 export type CommandArguments = Record<string, CommandArgument>;
 
 type ArgumentValue<Definition> = Definition extends { type: "string" }
   ? string
-  : boolean;
+  : Definition extends { type: "optional-string" }
+    ? string | true
+    : boolean;
 
 export type CommandArgs<Definitions extends CommandArguments> = {
   [Name in keyof Definitions]?: ArgumentValue<Definitions[Name]>;
@@ -62,16 +68,22 @@ export function parseCommandArgs<Definitions extends CommandArguments>(
     string,
     { type: "boolean" | "string"; short?: string }
   > = { help: { type: "boolean", short: "h" } };
+  const optional = new Set<string>();
 
   for (const [name, definition] of Object.entries(definitions)) {
     options[kebabCase(name)] = {
-      type: definition.type,
+      type: definition.type === "optional-string" ? "boolean" : definition.type,
       ...(definition.alias ? { short: definition.alias } : {})
     };
+    if (definition.type === "optional-string") optional.add(name);
   }
 
+  const { args: normalized, values: optionalValues } = extractOptionalValues(
+    argv,
+    optional
+  );
   const { values, positionals } = parseArgs({
-    args: argv,
+    args: normalized,
     options,
     allowPositionals: true,
     strict: true
@@ -80,6 +92,13 @@ export function parseCommandArgs<Definitions extends CommandArguments>(
   for (const [name, value] of Object.entries(values)) {
     if (name !== "help") args[camelCase(name)] = value;
   }
+  for (const name of optional) {
+    if (optionalValues.has(name)) {
+      args[name] = optionalValues.get(name);
+    } else if (values[kebabCase(name)] === true) {
+      args[name] = true;
+    }
+  }
 
   return {
     ...args,
@@ -87,9 +106,58 @@ export function parseCommandArgs<Definitions extends CommandArguments>(
   } as ParsedCommandArgs<Definitions>;
 }
 
+/**
+ * Extracts `--flag=value` for optional-string options before parseArgs runs.
+ * parseArgs has no optional-value options; treating the flag as boolean keeps
+ * `--diff` from consuming the next argument.
+ */
+function extractOptionalValues(
+  argv: string[],
+  optional: Set<string>
+): { args: string[]; values: Map<string, string> } {
+  const args: string[] = [];
+  const values = new Map<string, string>();
+  let literal = false;
+
+  for (const arg of argv) {
+    if (literal) {
+      args.push(arg);
+      continue;
+    }
+    if (arg === "--") {
+      literal = true;
+      args.push(arg);
+      continue;
+    }
+
+    const match = /^--([^=]+)=(.*)$/.exec(arg);
+    if (!match) {
+      args.push(arg);
+      continue;
+    }
+    const name = camelCase(match[1] ?? "");
+    if (!optional.has(name)) {
+      args.push(arg);
+      continue;
+    }
+    const value = match[2] ?? "";
+    if (value.length === 0) {
+      throw new Error(`--${match[1]} requires a path after "="`);
+    }
+    values.set(name, value);
+  }
+
+  return { args, values };
+}
+
 function formatOption(name: string, definition: CommandArgument): string {
   const alias = definition.alias ? `-${definition.alias}, ` : "    ";
-  const value = definition.type === "string" ? " <value>" : "";
+  const value =
+    definition.type === "string"
+      ? ` <${definition.valueName ?? "value"}>`
+      : definition.type === "optional-string"
+        ? `[=<${definition.valueName ?? "value"}>]`
+        : "";
   return `  ${alias}--${kebabCase(name)}${value}`.padEnd(32) +
     definition.description;
 }

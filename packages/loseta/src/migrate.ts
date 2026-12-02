@@ -157,6 +157,49 @@ export function applyLegacyMigration(input: {
   }
 }
 
+export interface LegacyStyleRemovalPlan {
+  /** Files that can be removed, with their manifest-relative paths. */
+  remove: Array<{ path: string; absolute: string }>;
+  /** Modified files that must stay on disk. */
+  kept: string[];
+}
+
+/** Plans removal of the legacy style files tracked for an installed item. */
+export function planLegacyStyleRemoval(input: {
+  projectRoot: string;
+  config: LosetaConfig;
+  installed: ManifestItem | undefined;
+}): LegacyStyleRemovalPlan {
+  const remove: Array<{ path: string; absolute: string }> = [];
+  const kept: string[] = [];
+  for (const file of input.installed?.files ?? []) {
+    if (!file.path.startsWith("styles/")) continue;
+    const absolute = join(input.projectRoot, input.config.cssDir, file.path);
+    if (exists(absolute) && hashFile(absolute) !== file.hash) {
+      kept.push(file.path);
+      continue;
+    }
+    remove.push({ path: file.path, absolute });
+  }
+  return { remove, kept };
+}
+
+/** Removes the files from a legacy cleanup plan and prunes empty parents. */
+export function applyLegacyStyleRemoval(input: {
+  projectRoot: string;
+  config: LosetaConfig;
+  plan: LegacyStyleRemovalPlan;
+}): string[] {
+  const stop = join(input.projectRoot, input.config.cssDir);
+  const removed: string[] = [];
+  for (const file of input.plan.remove) {
+    removeFile(file.absolute);
+    removeEmptyParents(dirname(file.absolute), stop);
+    removed.push(file.path);
+  }
+  return removed;
+}
+
 /**
  * Removes the legacy style files tracked for an installed item. Modified files
  * are left in place so the caller can warn about them.
@@ -166,19 +209,9 @@ export function removeLegacyStyleFiles(input: {
   config: LosetaConfig;
   installed: ManifestItem | undefined;
 }): { removed: string[]; kept: string[] } {
-  const removed: string[] = [];
-  const kept: string[] = [];
-  const stop = join(input.projectRoot, input.config.cssDir);
-  for (const file of input.installed?.files ?? []) {
-    if (!file.path.startsWith("styles/")) continue;
-    const absolute = join(input.projectRoot, input.config.cssDir, file.path);
-    if (exists(absolute) && hashFile(absolute) !== file.hash) {
-      kept.push(file.path);
-      continue;
-    }
-    removeFile(absolute);
-    removeEmptyParents(dirname(absolute), stop);
-    removed.push(file.path);
-  }
-  return { removed, kept };
+  const plan = planLegacyStyleRemoval(input);
+  return {
+    removed: applyLegacyStyleRemoval({ ...input, plan }),
+    kept: plan.kept
+  };
 }

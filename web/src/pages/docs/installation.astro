@@ -130,9 +130,24 @@ pnpm dlx loseta style vega         # switch an installed project
 pnpm dlx loseta list               # list components
 pnpm dlx loseta list --all         # include experimental, primitives and foundation
 pnpm dlx loseta add button --html  # print the example markup
+pnpm dlx loseta add button --dry-run # preview without writing
+pnpm dlx loseta add button --diff    # preview the diff
+pnpm dlx loseta add button --view    # preview the final file contents
+pnpm dlx loseta add button --diff=components/button.css
 pnpm dlx loseta add button --registry https://mirror.example.com/r
 pnpm dlx loseta list --registry https://mirror.example.com/r`}
     />
+
+    <p>
+      <code>add --dry-run</code> previews the plan without writing project
+      files. <code>--diff</code> and <code>--view</code> imply
+      <code>--dry-run</code>; without a path they show the first five files, and
+      <code>--diff=&lt;path&gt;</code> or <code>--view=&lt;path&gt;</code>
+      focuses one target. The plan covers merged CSS, behavior modules,
+      generated indexes and legacy cleanup. Preview modes never prompt, require
+      an initialized project, and leave project files untouched;
+      <code>--overwrite</code> reclassifies locally modified files as updates.
+    </p>
 
     <h2>Coexistence</h2>
     <p>

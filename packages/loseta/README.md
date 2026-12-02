@@ -27,8 +27,18 @@ npx loseta add button card field
 | `loseta list --all` | Include experimental, primitive and foundation items. |
 
 `add` flags: `--overwrite`, `--no-deps`, `--behavior`, `--no-behavior`,
-`--experimental`, `--html`, `--style`, `--yes`, `--registry`, `--no-cache`.
+`--experimental`, `--html`, `--style`, `--yes`, `--registry`, `--no-cache`,
+`--dry-run`, `--diff[=<path>]` and `--view[=<path>]`.
 `loseta list` marks behavior-bearing components with `js`.
+
+`add --dry-run` previews the install without writing project files. `--diff`
+and `--view` imply `--dry-run`; without a path they show the first five files,
+and `--diff=<path>` or `--view=<path>` focus one target. The plan covers merged
+CSS, behavior modules, generated `index.css` and `behaviors/index.js`, and
+legacy cleanup. Preview modes never prompt and require an initialized project
+(`loseta.json` and `.loseta/manifest.json`); `--overwrite` reclassifies locally
+modified files as updates in the summary. The registry cache may still be
+refreshed unless `--no-cache` is passed.
 `init` flags: `--css-dir`, `--entrypoint`, `--style`, `--import`, `--yes`,
 `--registry`, `--no-cache`. `list` and `style` also accept `--registry` and
 `--no-cache`.

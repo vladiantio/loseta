@@ -7,6 +7,9 @@ import { reportCommandError } from "../command-errors.js";
 import { installBehaviors, installItems } from "../install.js";
 import { installedNames, readManifest } from "../manifest.js";
 import { mergeItemFiles } from "../merge.js";
+import { planBehaviorInstall, planInstall } from "../plan.js";
+import { formatPreview } from "../preview.js";
+import type { PreviewMode } from "../preview.js";
 import { isItemUrl } from "../registry-url.js";
 import {
   experimentalComponents,
@@ -73,6 +76,20 @@ export const addCommand = defineCommand({
     noCache: {
       type: "boolean",
       description: "Bypass the registry cache"
+    },
+    dryRun: {
+      type: "boolean",
+      description: "Preview changes without writing project files"
+    },
+    diff: {
+      type: "optional-string",
+      valueName: "path",
+      description: "Show a diff; use --diff=<path> to focus one file"
+    },
+    view: {
+      type: "optional-string",
+      valueName: "path",
+      description: "Show file contents; use --view=<path> to focus one file"
     }
   },
   async run({ args }) {
@@ -185,6 +202,23 @@ export const addCommand = defineCommand({
       return;
     }
 
+    const previewMode: PreviewMode | undefined =
+      args.diff !== undefined
+        ? "diff"
+        : args.view !== undefined
+          ? "view"
+          : args.dryRun
+            ? "summary"
+            : undefined;
+    const preview = previewMode !== undefined;
+    const previewFilter =
+      previewMode === "diff" && typeof args.diff === "string"
+        ? args.diff
+        : previewMode === "view" && typeof args.view === "string"
+          ? args.view
+          : undefined;
+    const previewWarnings: string[] = [];
+
     if (manifest.registry?.build && manifest.registry.build !== catalog.build) {
       log.warn(
         `The registry has changed since this project was installed (${manifest.registry.build} -> ${catalog.build}). Files you modified are kept unless you choose to overwrite them.`
@@ -261,7 +295,7 @@ export const addCommand = defineCommand({
           );
         }
       }
-      if (!args.yes) {
+      if (!preview && !args.yes) {
         const proceed = await confirm({
           message: `Install ${urlItems.length} item(s) from external URLs?`,
           initialValue: false
@@ -283,6 +317,16 @@ export const addCommand = defineCommand({
       }
       const from = installedItem.source ?? catalog.name;
       const to = resolvedItem.source ?? catalog.name;
+      if (preview) {
+        if (!args.yes || !args.overwrite) {
+          previewWarnings.push(
+            args.yes
+              ? `${resolvedItem.item.name} is already installed from ${from}; applying requires --overwrite to replace it with ${to}.`
+              : `${resolvedItem.item.name} is already installed from ${from}; applying would ask to replace it with ${to}.`
+          );
+        }
+        continue;
+      }
       if (args.yes) {
         if (!args.overwrite) {
           log.error(
@@ -301,6 +345,44 @@ export const addCommand = defineCommand({
         cancel("Cancelled.");
         return;
       }
+    }
+
+    if (preview && previewMode) {
+      if (args.html) {
+        previewWarnings.push("`--html` is ignored in preview mode.");
+      }
+      const displayItems = behaviorOnly
+        ? selection.names
+        : [...selection.names, ...urlNames];
+      const plan = behaviorOnly
+        ? planBehaviorInstall({
+            projectRoot,
+            config,
+            registry: catalog,
+            manifest,
+            items: resolved,
+            overwrite: Boolean(args.overwrite)
+          })
+        : planInstall({
+            projectRoot,
+            config,
+            registry: catalog,
+            registryUrl,
+            build: catalog.build,
+            manifest,
+            items: resolved,
+            includeBehaviors: !noBehavior,
+            overwrite: Boolean(args.overwrite)
+          });
+      plan.warnings.unshift(...previewWarnings);
+      process.stdout.write(
+        formatPreview(plan, {
+          items: displayItems,
+          mode: previewMode,
+          ...(previewFilter ? { filter: previewFilter } : {})
+        })
+      );
+      return;
     }
 
     const onConflict = async (file: { target: string }) => {

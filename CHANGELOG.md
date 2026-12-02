@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `loseta add` accepts `--dry-run`, `--diff[=<path>]` and `--view[=<path>]` to
+  preview the install without writing project files. The plan covers merged
+  CSS, behavior modules, generated indexes and legacy cleanup; `--diff` and
+  `--view` imply `--dry-run` and can focus one target with a path.
+
 ## 0.23.0 - 2026-12-01
 
 ### Added

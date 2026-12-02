@@ -32,9 +32,17 @@ npx loseta list               # available components
 npx loseta list --experimental # experimental items, when present
 npx loseta list --all         # include experimental, primitives and foundation
 npx loseta add button --html  # print the example markup
+npx loseta add button --dry-run # preview the plan without writing
+npx loseta add button --diff    # preview the diff
+npx loseta add button --view    # preview the final file contents
+npx loseta add button --diff=components/button.css # focus one file
 npx loseta add https://example.com/r/styles/nova/button.json
 npx loseta add button --registry https://mirror.example.com/r
 ```
+
+`--diff` and `--view` imply `--dry-run`; preview modes never write project
+files or prompt for conflicts. Add `=<path>` to `--diff` or `--view` to focus
+one target.
 
 Registry content is mutable and fetched at install time. Responses are cached
 under the XDG cache directory; `--no-cache` bypasses the cache and a cold

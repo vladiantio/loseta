@@ -31,6 +31,8 @@ npx loseta add dialog --behavior    # backfill behavior later
 npx loseta list               # available components
 npx loseta list --experimental # experimental items, when present
 npx loseta list --all         # include experimental, primitives and foundation
+npx loseta info               # project configuration and installed items
+npx loseta info --json        # same project context as JSON for tools
 npx loseta add button --html  # print the example markup
 npx loseta add button --dry-run # preview the plan without writing
 npx loseta add button --diff    # preview the diff
@@ -123,10 +125,26 @@ Static content and the page's own navigation stay readable without JavaScript.
 Overlay panels and selection widgets are behavior-dependent and documented as
 such. See the docs Behavior page for the event contract, flags and limits.
 
+## Agent skill
+
+Install the consumer-facing skill for AI coding agents:
+
+```bash
+npx skills add vladiantio/loseta
+```
+
+The skill lives in [`skills/loseta/`](skills/loseta/) and teaches agents to
+inspect the project with `loseta info --json`, add preview components, compose
+the markup contracts and wire optional behavior. See the
+[Skills docs](https://loseta.vladiantio.com/docs/skills) for details.
+Contributors working on loseta itself start with [`AGENTS.md`](AGENTS.md),
+[`DESIGN.md`](DESIGN.md) and [`STYLE-GUIDE.md`](STYLE-GUIDE.md).
+
 ## Repository
 
 ```
 packages/loseta/    CLI, authored registry, wire schemas and examples
+skills/loseta/      Agent skill for consumer projects
 web/                Astro docs site, remote registry output and playground
 ```
 
@@ -146,6 +164,7 @@ registry details.
 pnpm install
 pnpm cli:build        # compile the TypeScript CLI
 pnpm registry:check   # validate the authored registry and parse every CSS file
+pnpm skills:check     # validate skill frontmatter, metadata and relative links
 pnpm registry:remote  # generate and validate web/public/r + schema
 pnpm web:dev          # docs site at http://localhost:4321
 pnpm web:build        # static docs build

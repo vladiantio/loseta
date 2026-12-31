@@ -1205,6 +1205,14 @@ focus one target; without a path they show the first five files. Preview modes
 never prompt, and `--overwrite` reclassifies locally modified files as updates
 in the summary.
 
+`loseta info` is a read-only local command that reports the installed
+contract without contacting the registry: resolved configuration and absolute
+paths, installed item and behavior names, the manifest registry build and
+documentation links. `loseta info --json` prints the same data as one JSON
+document for tools and agents. Outside a project it exits 0 with null
+configuration and paths plus empty lists; an invalid `loseta.json` or manifest
+exits 1.
+
 Experimental items are published and installable, but they ship exactly one
 `styles/nova/` file and stay outside the compatibility contract.
 `loseta add <name> --experimental` requires a Nova project, `loseta add all`

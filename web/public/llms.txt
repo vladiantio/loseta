@@ -19,6 +19,7 @@
 
 ## Reference
 
+- [Skills](https://loseta.vladiantio.com/docs/skills/): Install the loseta agent skill and read project context with loseta info --json.
 - [Button](https://loseta.vladiantio.com/docs/components/button/): A representative component contract with markup, styles, and behavior details.
 - [Registry catalog](https://loseta.vladiantio.com/r/registry.json): The machine-readable catalog of installable registry items.
 - [Source repository](https://github.com/vladiantio/loseta): Registry sources, CLI, documentation, and tests.

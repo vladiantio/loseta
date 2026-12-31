@@ -1,0 +1,3 @@
+interface:
+  display_name: "loseta"
+  short_description: "Manages loseta CSS components and projects - adding, styling, composing and wiring optional behavior for projects using loseta.json."

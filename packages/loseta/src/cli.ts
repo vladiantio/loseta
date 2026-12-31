@@ -1,4 +1,5 @@
 import { addCommand } from "./commands/add.js";
+import { infoCommand } from "./commands/info.js";
 import { initCommand } from "./commands/init.js";
 import { listCommand } from "./commands/list.js";
 import { styleCommand } from "./commands/style.js";
@@ -18,7 +19,7 @@ process.stdout.on("error", (error: NodeJS.ErrnoException) => {
   throw error;
 });
 
-const commands = [initCommand, addCommand, styleCommand, listCommand];
+const commands = [initCommand, addCommand, styleCommand, listCommand, infoCommand];
 const cliMeta = {
   name: "loseta",
   version: PACKAGE_VERSION,
@@ -86,6 +87,9 @@ async function main(): Promise<void> {
       return;
     case "list":
       await runCommand(listCommand, argv);
+      return;
+    case "info":
+      await runCommand(infoCommand, argv);
       return;
     default:
       reportError(`Unknown command "${name}".`);

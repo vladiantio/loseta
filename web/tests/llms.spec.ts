@@ -14,10 +14,10 @@ test("llms.txt serves curated documentation with working canonical links", async
   );
 
   const links = [...body.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map((match) => match[1]);
-  expect(links).toHaveLength(12);
+  expect(links).toHaveLength(13);
 
   const localLinks = links.filter((link) => new URL(link).origin === origin);
-  expect(localLinks).toHaveLength(11);
+  expect(localLinks).toHaveLength(12);
 
   for (const link of links) {
     const url = new URL(link);

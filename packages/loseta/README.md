@@ -25,11 +25,21 @@ npx loseta add button card field
 | `loseta list` | List stable components. |
 | `loseta list --experimental` | Include experimental components. |
 | `loseta list --all` | Include experimental, primitive and foundation items. |
+| `loseta info` | Show the project configuration, installed items, behaviors and resolved paths. |
+| `loseta info --json` | Print the project information as JSON for tools and agents. |
 
 `add` flags: `--overwrite`, `--no-deps`, `--behavior`, `--no-behavior`,
 `--experimental`, `--html`, `--style`, `--yes`, `--registry`, `--no-cache`,
 `--dry-run`, `--diff[=<path>]` and `--view[=<path>]`.
 `loseta list` marks behavior-bearing components with `js`.
+
+`info` is a local read-only command and does not contact the registry. It
+accepts only `--json`. `loseta info --json` prints one JSON document with
+`config`, `paths`, `items`, `behaviors`, `behaviorEntries`, `registry` and
+`links`. `config.registry` resolves from `LOSETA_REGISTRY`, the config
+`registry` field and then the default URL. Outside a project it exits 0 with
+`config: null`, `paths: null`, empty lists and `registry: null`; an invalid
+`loseta.json` or manifest exits 1 with the error on stderr.
 
 `add --dry-run` previews the install without writing project files. `--diff`
 and `--view` imply `--dry-run`; without a path they show the first five files,

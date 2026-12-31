@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `loseta info` prints the local project configuration, installed items,
+  behavior modules and resolved paths; `loseta info --json` returns the same
+  contract for tools and agents, including documentation links and the
+  effective registry URL, without contacting the registry. It succeeds outside
+  a project with null configuration and paths, and fails only for an invalid
+  config or manifest.
+- An agent skill lives in `skills/loseta/` and installs with
+  `npx skills add vladiantio/loseta`. It covers project context, CLI commands,
+  component composition, styling and behavior contracts. `pnpm skills:check`
+  validates its frontmatter, OpenAI metadata and relative links in CI.
+- The docs include a Skills page at `/docs/skills`, linked from the docs
+  navigation, index, `llms.txt` and README.
+
 ## 0.24.0 - 2026-12-31
 
 ### Added

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node scripts/gate.mjs pnpm test:raw",
-    "test:raw": "pnpm --filter=loseta test && pnpm --filter=loseta check && pnpm registry:remote && pnpm registry:remote:smoke && pnpm --filter=web check",
+    "test:raw": "pnpm skills:check && pnpm --filter=loseta test && pnpm --filter=loseta check && pnpm registry:remote && pnpm registry:remote:smoke && pnpm --filter=web check",
+    "skills:check": "node scripts/check-skills.mjs",
     "docs:css": "node packages/loseta/scripts/generate-docs-css.mjs",
     "web:dev": "pnpm docs:css && pnpm --filter=web dev",
     "web:build": "pnpm docs:css && pnpm --filter=web build",

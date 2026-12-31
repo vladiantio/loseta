@@ -55,10 +55,14 @@ and `read`.
   npm tarball.
 - `packages/loseta/registry/behaviors/` — optional ESM behavior modules.
   `core.js` and `listbox.js` are support modules; the rest are entry modules.
-- `packages/loseta/src/` — CLI (`init`, `add`, `list`, `style`), the remote
-  registry source, cache, payload validation and the resolver.
+- `packages/loseta/src/` — CLI (`init`, `add`, `list`, `style`, `info`), the
+  remote registry source, cache, payload validation and the resolver.
 - `packages/loseta/test/` — CLI tests (`node:test`); keep flag and config
   resolution in testable modules rather than prompt handlers.
+- `skills/loseta/` — consumer-facing agent skill installed with
+  `npx skills add vladiantio/loseta`. `pnpm skills:check` validates its
+  frontmatter, OpenAI metadata and relative links; contributors use this guide,
+  `DESIGN.md` and `STYLE-GUIDE.md` instead.
 - `packages/loseta/experimental/` — uncurated, unpublished drafts. Items become
   installable only after they move into `registry/` and are declared in
   `registry.json`, even while they remain experimental.
@@ -233,6 +237,7 @@ external network.
 pnpm install
 pnpm test
 pnpm registry:check      # fast source registry, CSS and behavior validation
+pnpm skills:check        # validate skill frontmatter, metadata and relative links
 pnpm registry:remote     # generate and validate the served registry payloads
 pnpm registry:remote:smoke # install the generated payloads with the built CLI
 pnpm --filter loseta behaviors:check # JSDoc type-check of registry/behaviors

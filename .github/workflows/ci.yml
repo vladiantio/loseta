@@ -24,6 +24,7 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+      - run: pnpm skills:check
       - run: pnpm --filter loseta test
       - name: Test CLI on minimum Node
         run: npx --yes node@22.0.0 packages/loseta/node_modules/tsx/dist/cli.mjs --test packages/loseta/test/*.test.ts

@@ -78,5 +78,9 @@
   "/docs/guidelines/typography": {
     "title": "Typography",
     "description": "The loseta type scale, prose rules and font fallbacks."
+  },
+  "/docs/skills": {
+    "title": "Skills",
+    "description": "Install the loseta agent skill for AI coding agents."
   }
 }

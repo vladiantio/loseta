@@ -28,7 +28,8 @@ const staticPages = [
   "/docs/recipes/form",
   "/docs/recipes/data-table",
   "/docs/recipes/date-picker",
-  "/docs/guidelines/typography"
+  "/docs/guidelines/typography",
+  "/docs/skills"
 ];
 const pages = [
   ...staticPages,
@@ -97,6 +98,14 @@ async function readScheme(
 test("home renders", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Native CSS scaffolds");
+});
+
+test("skills page documents the install command and project context", async ({ page }) => {
+  await page.goto("/docs/skills");
+  await expect(page.getByRole("heading", { level: 1, name: "Skills" })).toBeVisible();
+  const content = page.locator(".docs-content");
+  await expect(content).toContainText("npx skills add vladiantio/loseta");
+  await expect(content).toContainText("loseta info --json");
 });
 
 test("blocks index links to every launch composition", async ({ page }) => {

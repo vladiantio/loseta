@@ -188,8 +188,8 @@ importers:
   packages/loseta:
     dependencies:
       '@jetio/validator':
-        specifier: ^3.1.0
-        version: 3.1.0
+        specifier: ^3.1.1
+        version: 3.1.1
       '@topcli/prompts':
         specifier: ^4.0.0
         version: 4.0.0
@@ -815,8 +815,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@jetio/validator@3.1.0':
-    resolution: {integrity: sha512-3U+shTnbUn/bU2ojZqggBkrfKY1e5ORLYf2lZSYHxz6nb267cDM6Eb9OROoaiFIePXwPAGZglaxMKuqagNYEEw==}
+  '@jetio/validator@3.1.1':
+    resolution: {integrity: sha512-Yyqe8kNPc24nRpqs+DakRODIXa4Mpd/SlqPkOD7NYeIpXlNnvAUBuFGIaGg5qCrD+XWDRBsQrQAliOW6r9qHEw==}
     engines: {node: '>=16.0.0'}
     hasBin: true
 
@@ -2596,7 +2596,7 @@ snapshots:
   '@img/sharp-win32-x64@0.35.5':
     optional: true
 
-  '@jetio/validator@3.1.0': {}
+  '@jetio/validator@3.1.1': {}
 
   '@jridgewell/sourcemap-codec@1.6.0': {}
 

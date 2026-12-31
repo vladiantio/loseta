@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The CLI and registry scripts now import `JetValidator` through the package's
+  ESM entry after updating `@jetio/validator` to 3.1.1, which fixes the named
+  ESM imports on Node 22.0.0.
+
 ## 0.25.0 - 2026-12-31
 
 ### Added

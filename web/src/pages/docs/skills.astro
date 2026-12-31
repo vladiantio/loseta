@@ -17,14 +17,15 @@ const meta = pageMeta["/docs/skills"];
 
     <h2>Install</h2>
     <p>
-      Install the skill into your project with the
-      <a href="https://skills.sh" target="_blank" rel="noopener noreferrer">skills</a> CLI:
+      Install the skill into your project with the <a
+        href="https://skills.sh"
+        target="_blank"
+        rel="noopener noreferrer">skills</a> CLI:
     </p>
     <CodeBlock lang="bash" code={`npx skills add vladiantio/loseta`} />
     <p>
-      The skill activates when an agent works with loseta in a project that uses
-      <code>loseta.json</code>. Its source lives in the
-      <a
+      The skill activates when an agent works with loseta in a project that
+      uses <code>loseta.json</code>. Its source lives in the <a
         href="https://github.com/vladiantio/loseta/tree/main/skills/loseta"
         target="_blank"
         rel="noopener noreferrer">loseta repository</a>.
@@ -38,9 +39,9 @@ const meta = pageMeta["/docs/skills"];
         documentation links for the current project.
       </li>
       <li>
-        <strong>CLI reference.</strong> Commands and flags for <code>init</code>,
-        <code>add</code>, <code>list</code>, <code>style</code> and <code>info</code>, including
-        preview modes, registry mirrors and the installed layout.
+        <strong>CLI reference.</strong> Commands and flags
+        for <code>init</code>, <code>add</code>, <code>list</code>, <code>style</code> and <code>info</code>,
+        including preview modes, registry mirrors and the installed layout.
       </li>
       <li>
         <strong>Components.</strong> A selection table, composition rules and the markup and
@@ -59,17 +60,17 @@ const meta = pageMeta["/docs/skills"];
     <h2>How it works</h2>
     <ol>
       <li>
-        <strong>Project detection.</strong> The skill applies when the project has a
-        <code>loseta.json</code> file or the user asks about loseta components.
+        <strong>Project detection.</strong> The skill applies when the project has
+        a <code>loseta.json</code> file or the user asks about loseta components.
       </li>
       <li>
-        <strong>Context injection.</strong> The skill runs
-        <code>npx loseta@latest info --json</code> and injects the result into the agent's
+        <strong>Context injection.</strong> The skill
+        runs <code>npx loseta@latest info --json</code> and injects the result into the agent's
         context, so it knows what is installed and where files live before making changes.
       </li>
       <li>
-        <strong>Guided workflow.</strong> The agent checks installed items, previews updates with
-        <code>--dry-run</code>/<code>--diff</code>, installs with <code>add</code>, and refreshes
+        <strong>Guided workflow.</strong> The agent checks installed items, previews updates
+        with <code>--dry-run</code>/<code>--diff</code>, installs with <code>add</code>, and refreshes
         the context after changes.
       </li>
     </ol>
@@ -82,10 +83,8 @@ const meta = pageMeta["/docs/skills"];
     </p>
     <CodeBlock lang="bash" code={`npx loseta@latest info --json`} />
     <p>
-      The JSON output contains <code>config</code>, <code>paths</code>, <code>items</code>,
-      <code>behaviors</code>, <code>behaviorEntries</code>, <code>registry</code> and
-      <code>links</code>. See the CLI reference in
-      <a
+      The JSON output contains <code>config</code>, <code>paths</code>, <code>items</code>, <code>behaviors</code>, <code>behaviorEntries</code>, <code>registry</code> and <code>links</code>.
+      See the CLI reference in <a
         href="https://github.com/vladiantio/loseta/blob/main/skills/loseta/cli.md"
         target="_blank"
         rel="noopener noreferrer">skills/loseta/cli.md</a> for field semantics.

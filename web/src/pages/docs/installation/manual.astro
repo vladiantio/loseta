@@ -18,8 +18,8 @@ const releaseFiles = "https://github.com/vladiantio/loseta/blob/v0.20.0/packages
 
     <h2>Choose the files</h2>
     <p>
-      This example installs the Nova button in a plain HTML project. The source links are pinned to
-      <code>v0.20.0</code>; update them when you upgrade. To use another style, copy that style's
+      This example installs the Nova button in a plain HTML project. The source links are pinned
+      to <code>v0.20.0</code>; update them when you upgrade. To use another style, copy that style's
       button file instead of the Nova file.
     </p>
 
@@ -60,8 +60,8 @@ const releaseFiles = "https://github.com/vladiantio/loseta/blob/v0.20.0/packages
       </li>
     </ul>
     <p>
-      Paste the base block first and the Nova block second. Keep both existing
-      <code>@layer</code> wrappers; the layer order handles the cascade.
+      Paste the base block first and the Nova block second. Keep both
+      existing <code>@layer</code> wrappers; the layer order handles the cascade.
     </p>
     <div class="docs-callout" role="note">
       <strong>Adding more components.</strong> Check the component page's dependencies before
@@ -106,8 +106,10 @@ const releaseFiles = "https://github.com/vladiantio/loseta/blob/v0.20.0/packages
 
     <h2>Add behavior manually</h2>
     <p>
-      Button is CSS-only. For a behavior-bearing component, copy every declared module from
-      <a href={`${releaseFiles}/behaviors`} target="_blank" rel="noopener noreferrer">behaviors/</a>, preserve the relative paths and load each
+      Button is CSS-only. For a behavior-bearing component, copy every declared module from <a
+        href={`${releaseFiles}/behaviors`}
+        target="_blank"
+        rel="noopener noreferrer">behaviors/</a>, preserve the relative paths and load each
       entry module once. Shared modules such as <code>core.js</code> are imported by the entries.
     </p>
     <p>
@@ -136,8 +138,8 @@ const releaseFiles = "https://github.com/vladiantio/loseta/blob/v0.20.0/packages
 
     <h2>Registry payload alternative</h2>
     <p>
-      Every installable item is also available as JSON with inline file contents. Open the
-      <a href="https://loseta.vladiantio.com/r/styles/nova/button.json">Nova button payload</a>,
+      Every installable item is also available as JSON with inline file contents. Open
+      the <a href="https://loseta.vladiantio.com/r/styles/nova/button.json">Nova button payload</a>,
       concatenate its <code>base</code> and <code>style</code> entries in that order and save the
       result as <code>components/button.css</code>. Foundation payloads keep one file and live
       under <code>/r/foundation/&lt;name&gt;.json</code>.

@@ -18,8 +18,8 @@ const meta = pageMeta["/docs/recipes/date-picker"];
     </p>
 
     <div class="docs-callout" role="note">
-      <strong>Recipe, not a registry item.</strong> Install the pieces with
-      <code>loseta add popover button calendar</code>. There is no date-picker class
+      <strong>Recipe, not a registry item.</strong> Install the pieces
+      with <code>loseta add popover button calendar</code>. There is no date-picker class
       to install and no calendar engine in the CSS.
     </div>
 
@@ -89,8 +89,8 @@ const meta = pageMeta["/docs/recipes/date-picker"];
 
     <h2>Composition</h2>
     <p>
-      The trigger is a button with <code>aria-expanded</code> and
-      <code>aria-controls</code>. The panel is a <code>[data-popover]</code> containing a
+      The trigger is a button with <code>aria-expanded</code> and <code>aria-controls</code>. The
+      panel is a <code>[data-popover]</code> containing a
       calendar. The docs demo toggles the panel; a production date picker also moves focus
       into the calendar, closes on selection and returns focus to the trigger.
     </p>
@@ -112,13 +112,13 @@ const meta = pageMeta["/docs/recipes/date-picker"];
     <h2>Calendar state</h2>
     <ul>
       <li>
-        The month grid is a native <code>&lt;table role="grid"&gt;</code>; headers use
-        <code>scope="col"</code> and day cells use <code>role="gridcell"</code>.
+        The month grid is a native <code>&lt;table role="grid"&gt;</code>; headers
+        use <code>scope="col"</code> and day cells use <code>role="gridcell"</code>.
       </li>
       <li>
-        Selected cells use <code>aria-selected="true"</code>; today uses
-        <code>aria-current="date"</code>; unavailable days use
-        <code>aria-disabled="true"</code>.
+        Selected cells use <code>aria-selected="true"</code>; today
+        uses <code>aria-current="date"</code>; unavailable days
+        use <code>aria-disabled="true"</code>.
       </li>
       <li>
         Day buttons need full-date accessible names, not just the day number.
@@ -131,8 +131,8 @@ const meta = pageMeta["/docs/recipes/date-picker"];
 
     <h2>Formatting</h2>
     <p>
-      Format the visible value for the user's locale with <code>Intl.DateTimeFormat</code>
-      or your date library. Keep the submitted value in an ISO format in a hidden input or
+      Format the visible value for the user's locale with <code>Intl.DateTimeFormat</code> or your
+      date library. Keep the submitted value in an ISO format in a hidden input or
       in your form state; do not parse the visible label.
     </p>
     <CodeBlock

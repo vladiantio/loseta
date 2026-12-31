@@ -12,8 +12,7 @@ const meta = pageMeta["/docs/theming"];
     <h1>Theming</h1>
     <p class="docs-lead">
       Components read semantic CSS custom properties. Override tokens to change the look
-      without editing component CSS. Geometry and spacing come from a style; see
-      <a href="/docs/styles">Styles</a>.
+      without editing component CSS. Geometry and spacing come from a style; see <a href="/docs/styles">Styles</a>.
     </p>
 
     <h2>Layers</h2>
@@ -39,8 +38,8 @@ const meta = pageMeta["/docs/theming"];
 }`}
     />
     <p>
-      A component that sets <code>background-color: var(--primary)</code> pairs it with
-      <code>color: var(--primary-foreground)</code>.
+      A component that sets <code>background-color: var(--primary)</code> pairs it
+      with <code>color: var(--primary-foreground)</code>.
     </p>
 
     <h2>Color roles</h2>
@@ -91,8 +90,7 @@ const meta = pageMeta["/docs/theming"];
       <li><code>--radius-lg</code>: <code>--radius</code>.</li>
       <li><code>--radius-xl</code>: <code>1.4 × --radius</code>.</li>
       <li>
-        <code>--radius-2xl</code> to <code>--radius-4xl</code>: <code>1.8 ×</code> to
-        <code>2.6 × --radius</code>.
+        <code>--radius-2xl</code> to <code>--radius-4xl</code>: <code>1.8 ×</code> to <code>2.6 × --radius</code>.
       </li>
       <li><code>--radius-full</code>: fully rounded.</li>
     </ul>
@@ -117,8 +115,8 @@ const meta = pageMeta["/docs/theming"];
       No JavaScript is required.
     </p>
     <p>
-      Add <code>.dark</code> or <code>.light</code> to force a scheme. The classes work on
-      <code>&lt;html&gt;</code> or on any container, so a section can use a different scheme
+      Add <code>.dark</code> or <code>.light</code> to force a scheme. The classes work
+      on <code>&lt;html&gt;</code> or on any container, so a section can use a different scheme
       from the page.
     </p>
     <CodeBlock
@@ -136,23 +134,23 @@ const meta = pageMeta["/docs/theming"];
     </p>
     <p>
       Data-URI tokens are the one exception: <code>light-dark()</code> only accepts colors, so
-      icon URLs switch through <code>.dark</code> / <code>.light</code> and a
-      <code>prefers-color-scheme</code> query instead.
+      icon URLs switch through <code>.dark</code> / <code>.light</code> and
+      a <code>prefers-color-scheme</code> query instead.
     </p>
 
     <h2>Styles</h2>
     <p>
       Nova is the default style. A style changes geometry, spacing, control sizes, radii and
-      the type scale; it does not change tokens or markup. <a href="/docs/styles">Styles</a>
-      lists every shipped style and how to switch.
+      the type scale; it does not change tokens or markup. <a href="/docs/styles">Styles</a> lists
+      every shipped style and how to switch.
     </p>
 
     <h2>Direction</h2>
     <p>
-      Direction is a native HTML concern, not a component. Set <code>dir="rtl"</code> on
-      <code>&lt;html&gt;</code> or on any container. The reset and every component use
-      logical properties, so margins, padding, borders and placement follow the nearest
-      direction without extra classes.
+      Direction is a native HTML concern, not a component.
+      Set <code>dir="rtl"</code> on <code>&lt;html&gt;</code> or on any container. The reset and
+      every component use logical properties, so margins, padding, borders and placement follow
+      the nearest direction without extra classes.
     </p>
     <CodeBlock
       lang="html"
@@ -169,8 +167,8 @@ const meta = pageMeta["/docs/theming"];
       pointer.
     </p>
     <div class="docs-callout">
-      <strong>No direction item.</strong> shadcn's Direction maps to the native
-      <code>dir</code> attribute. There is nothing to install and no JavaScript provider.
+      <strong>No direction item.</strong> shadcn's Direction maps to the
+      native <code>dir</code> attribute. There is nothing to install and no JavaScript provider.
     </div>
 
     <h2>Public style contract</h2>
@@ -181,13 +179,13 @@ const meta = pageMeta["/docs/theming"];
     <ul>
       <li><code>data-variant</code> and <code>data-size</code> for visual variants.</li>
       <li>
-        <code>data-orientation</code>, <code>data-spacing</code> and <code>data-fit</code>
-        for layout-specific presentation. <code>data-align="start|end"</code> places
+        <code>data-orientation</code>, <code>data-spacing</code> and <code>data-fit</code> for
+        layout-specific presentation. <code>data-align="start|end"</code> places
         messages and standalone bubbles.
       </li>
       <li>
-        <code>data-slot="title|description|action|header|footer|avatar|content|media|actions|trigger|reactions|reaction|icon|shortcut|indicator|fallback|badge|ellipsis|text|label|status|body|source|progress|progress-label|choices|item|error|skip|jump|handle|addon|empty|clear|plot|legend|legend-item|swatch|tooltip|brand|close"</code>
-        for parts.
+        <code>data-slot="title|description|action|header|footer|avatar|content|media|actions|trigger|reactions|reaction|icon|shortcut|indicator|fallback|badge|ellipsis|text|label|status|body|source|progress|progress-label|choices|item|error|skip|jump|handle|addon|empty|clear|plot|legend|legend-item|swatch|tooltip|brand|close"</code> for
+        parts.
       </li>
       <li><code>:focus-within</code> for the input-group focus ring.</li>
       <li><code>aria-invalid="true"</code> for invalid controls.</li>

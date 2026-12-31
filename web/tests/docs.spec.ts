@@ -100,6 +100,73 @@ test("home renders", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Native CSS scaffolds");
 });
 
+test("docs prose keeps spaces around inline elements", async ({ page }) => {
+  for (const path of staticPages) {
+    await page.goto(path);
+    const glued = await page.evaluate(() => {
+      const excluded =
+        "script, style, svg, pre, .code-block, .component-preview, .docs-preview, .block-card-preview, kbd, .kbd, .kbd-group, [aria-hidden='true']";
+      const roots = document.querySelectorAll(".docs-content, .docs-footer");
+      const problems: string[] = [];
+      const wordChar = /[\p{L}\p{N}]/u;
+      const inlineFlow = (display: string) =>
+        display === "inline" || display === "inline-block" || display === "contents";
+
+      const checkFlow = (parts: string[]) => {
+        let previous = "";
+
+        for (const part of parts) {
+          if (!part) continue;
+
+          if (
+            previous &&
+            wordChar.test(previous[previous.length - 1] ?? "") &&
+            wordChar.test(part[0] ?? "")
+          ) {
+            problems.push(`${previous.slice(-40)}|${part.slice(0, 40)}`);
+          }
+
+          previous = part;
+        }
+      };
+
+      const walk = (node: Node, flow: string[]) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          flow.push(node.nodeValue ?? "");
+          return;
+        }
+
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+
+        const element = node as Element;
+        if (element.matches(excluded)) return;
+
+        const style = getComputedStyle(element);
+        if (style.display === "none" || style.visibility === "hidden") return;
+
+        if (!inlineFlow(style.display)) {
+          const childFlow: string[] = [];
+          for (const child of element.childNodes) walk(child, childFlow);
+          checkFlow(childFlow);
+          return;
+        }
+
+        for (const child of element.childNodes) walk(child, flow);
+      };
+
+      for (const root of roots) {
+        const flow: string[] = [];
+        for (const child of root.childNodes) walk(child, flow);
+        checkFlow(flow);
+      }
+
+      return problems;
+    });
+
+    expect(glued, path).toEqual([]);
+  }
+});
+
 test("skills page documents the install command and project context", async ({ page }) => {
   await page.goto("/docs/skills");
   await expect(page.getByRole("heading", { level: 1, name: "Skills" })).toBeVisible();

@@ -43,8 +43,8 @@ pnpm install`}
 
     <h2>Create a global stylesheet</h2>
     <p>
-      The minimal template does not create a CSS entrypoint. Create
-      <code>src/styles/global.css</code>; loseta will add its generated import to this file.
+      The minimal template does not create a CSS entrypoint.
+      Create <code>src/styles/global.css</code>; loseta will add its generated import to this file.
     </p>
     <p>Create a shared layout at <code>src/layouts/Layout.astro</code>:</p>
     <CodeBlock
@@ -86,8 +86,8 @@ import Layout from "../layouts/Layout.astro";
     </p>
     <InstallCommand command="loseta init --yes --style nova --entrypoint src/styles/global.css --import" />
     <p>
-      This creates <code>src/styles/loseta/index.css</code> and adds
-      <code>@import "./loseta/index.css";</code> to <code>src/styles/global.css</code>.
+      This creates <code>src/styles/loseta/index.css</code> and
+      adds <code>@import "./loseta/index.css";</code> to <code>src/styles/global.css</code>.
     </p>
 
     <h2>Add components</h2>
@@ -147,17 +147,16 @@ import Layout from "../layouts/Layout.astro";
     </p>
 
     <div class="docs-callout" role="note">
-      <strong>Prefer a public script tag?</strong> Set <code>behaviorDir</code> to
-      <code>public/behaviors</code> in <code>loseta.json</code> before adding behavior-bearing
-      components, then load <code>/behaviors/index.js</code> from the layout. Changing the directory
-      does not move files that were already installed.
+      <strong>Prefer a public script tag?</strong> Set <code>behaviorDir</code> to <code>public/behaviors</code> in <code>loseta.json</code> before adding
+      behavior-bearing components, then load <code>/behaviors/index.js</code> from the layout.
+      Changing the directory does not move files that were already installed.
     </div>
 
     <h2>ClientRouter and view transitions</h2>
     <p>
       Most loseta modules register delegated document listeners, so swapped-in markup works without
-      re-importing the module. <code>message-scroller</code> and <code>resizable</code> also export
-      <code>mount(root)</code> for late-mounted subtrees.
+      re-importing the module. <code>message-scroller</code> and <code>resizable</code> also
+      export <code>mount(root)</code> for late-mounted subtrees.
     </p>
     <p>
       With Astro's <code>&lt;ClientRouter /&gt;</code>, bundled module scripts execute only once.

@@ -43,14 +43,13 @@ pnpm install`}
 
     <h2>Initialize loseta</h2>
     <p>
-      The CLI does not auto-detect Vite's <code>src/style.css</code> filename, so pass it explicitly.
-      <code>--yes</code> skips prompts and <code>--import</code> inserts the generated stylesheet
-      import:
+      The CLI does not auto-detect Vite's <code>src/style.css</code> filename, so pass it
+      explicitly. <code>--yes</code> skips prompts and <code>--import</code> inserts the generated stylesheet import:
     </p>
     <InstallCommand command="loseta init --yes --style nova --entrypoint src/style.css --import" />
     <p>
-      This creates <code>src/styles/loseta/index.css</code> and adds
-      <code>@import "./styles/loseta/index.css";</code> to <code>src/style.css</code>. Replace the
+      This creates <code>src/styles/loseta/index.css</code> and
+      adds <code>@import "./styles/loseta/index.css";</code> to <code>src/style.css</code>. Replace the
       remaining demo rules so the file contains only:
     </p>
     <CodeBlock lang="css" label="src/style.css" code={`@import "./styles/loseta/index.css";`} />
@@ -99,8 +98,8 @@ pnpm install`}
     <h2>Load behavior</h2>
     <p>
       By default, the CLI writes <code>behaviors/index.js</code> at the project root. Vite does not
-      serve that directory at <code>/behaviors/index.js</code>, so replace <code>src/main.js</code>
-      with the stylesheet and behavior imports:
+      serve that directory at <code>/behaviors/index.js</code>, so
+      replace <code>src/main.js</code> with the stylesheet and behavior imports:
     </p>
     <CodeBlock
       lang="js"
@@ -114,9 +113,8 @@ import "../behaviors/index.js";`}
     </p>
 
     <div class="docs-callout" role="note">
-      <strong>Prefer a public script tag?</strong> Set <code>behaviorDir</code> to
-      <code>public/behaviors</code> in <code>loseta.json</code> before adding behavior-bearing
-      components, then load <code>/behaviors/index.js</code> from <code>index.html</code>. Changing
+      <strong>Prefer a public script tag?</strong> Set <code>behaviorDir</code> to <code>public/behaviors</code> in <code>loseta.json</code> before adding
+      behavior-bearing components, then load <code>/behaviors/index.js</code> from <code>index.html</code>. Changing
       the directory does not move files that were already installed.
     </div>
 

@@ -44,8 +44,8 @@ const meta = pageMeta["/docs/installation"];
       the CSS directory, the style and the entrypoint.
     </p>
     <div class="docs-callout">
-      <strong>Re-running init.</strong> The manifest resets to the foundation and
-      <code>index.css</code> is regenerated. Component files stay on disk but are no longer
+      <strong>Re-running init.</strong> The manifest resets to the foundation
+      and <code>index.css</code> is regenerated. Component files stay on disk but are no longer
       tracked; run <code>loseta add all</code> to restore stable components. Experimental
       components must be re-added by name with <code>--experimental</code>.
     </div>
@@ -59,14 +59,16 @@ const meta = pageMeta["/docs/installation"];
     <p>To install every stable component:</p>
     <InstallCommand command="loseta add all" />
     <p>
-      The CLI downloads the catalog and the per-style item payloads from
-      <code>https://loseta.vladiantio.com/r</code>. The catalog is mutable: registry content can
-      change without a CLI release, and the recorded file hashes show what was installed.
+      The CLI downloads the catalog and the per-style item payloads
+      from <code>https://loseta.vladiantio.com/r</code>. The catalog is mutable: registry
+      content can change without a CLI release, and the recorded file hashes show what was
+      installed.
     </p>
     <div class="docs-callout">
-      <strong>Custom registries and offline use.</strong> Point the CLI at a mirror with
-      <code>--registry &lt;url&gt;</code>, <code>LOSETA_REGISTRY</code> or a <code>registry</code>
-      field in <code>loseta.json</code> (precedence in that order). Responses are cached under
+      <strong>Custom registries and offline use.</strong> Point the CLI at a mirror
+      with <code>--registry &lt;url&gt;</code>, <code>LOSETA_REGISTRY</code> or
+      a <code>registry</code> field in <code>loseta.json</code> (precedence in that order).
+      Responses are cached under
       the XDG cache directory; <code>--no-cache</code> bypasses it. A cold install needs network
       access.
     </div>
@@ -78,8 +80,8 @@ const meta = pageMeta["/docs/installation"];
     <div class="docs-callout">
       <strong>Experimental items.</strong> No experimental components ship in
       this release. The <code>--experimental</code> flag and the Nova-only rule
-      remain for future items; they require a Nova project, and
-      <code>loseta style</code> refuses to switch away while one is installed.
+      remain for future items; they require a Nova project, and <code>loseta style</code> refuses to
+      switch away while one is installed.
     </div>
 
     <h2>3. Import the generated entrypoint</h2>
@@ -111,8 +113,8 @@ src/styles/loseta/
     <div class="docs-callout">
       <strong>Upgrading from the split layout.</strong> Projects installed with
       an older CLI keep <code>styles/&lt;style&gt;/</code> until a command touches
-      the item. Run <code>loseta add all</code> or
-      <code>loseta style &lt;name&gt;</code> to migrate registry-installed items;
+      the item. Run <code>loseta add all</code> or <code>loseta style &lt;name&gt;</code> to migrate
+      registry-installed items;
       URL-installed items migrate when you re-add them. Locally modified
       content is preserved.
     </div>
@@ -140,25 +142,24 @@ pnpm dlx loseta list --registry https://mirror.example.com/r`}
 
     <p>
       <code>add --dry-run</code> previews the plan without writing project
-      files. <code>--diff</code> and <code>--view</code> imply
-      <code>--dry-run</code>; without a path they show the first five files, and
-      <code>--diff=&lt;path&gt;</code> or <code>--view=&lt;path&gt;</code>
-      focuses one target. The plan covers merged CSS, behavior modules,
+      files. <code>--diff</code> and <code>--view</code> imply <code>--dry-run</code>; without a path they
+      show the first five files, and <code>--diff=&lt;path&gt;</code> or <code>--view=&lt;path&gt;</code> focuses one
+      target. The plan covers merged CSS, behavior modules,
       generated indexes and legacy cleanup. Preview modes never prompt, require
-      an initialized project, and leave project files untouched;
-      <code>--overwrite</code> reclassifies locally modified files as updates.
+      an initialized project, and leave project files
+      untouched; <code>--overwrite</code> reclassifies locally modified files as updates.
     </p>
 
     <h2>Coexistence</h2>
     <p>
-      loseta is a native CSS design system. It uses unprefixed classes such as
-      <code>.btn</code> and unprefixed tokens such as <code>--background</code>. If your project
-      already uses shadcn/ui or Tailwind, choose one token contract instead of loading both.
+      loseta is a native CSS design system. It uses unprefixed classes such as <code>.btn</code> and
+      unprefixed tokens such as <code>--background</code>. If your project already uses shadcn/ui
+      or Tailwind, choose one token contract instead of loading both.
     </p>
 
     <div class="docs-callout">
-      <strong>No build step required.</strong> The CSS uses native nesting, <code>@layer</code>,
-      <code>:has()</code>, <code>color-mix()</code>, <code>@starting-style</code> and <code>field-sizing</code>.
+      <strong>No build step required.</strong> The CSS uses native
+      nesting, <code>@layer</code>, <code>:has()</code>, <code>color-mix()</code>, <code>@starting-style</code> and <code>field-sizing</code>.
       Target Chrome/Edge 125+, Safari 26+ and Firefox 147+ for full fidelity.
     </div>
   </div>

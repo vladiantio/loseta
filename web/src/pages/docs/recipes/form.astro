@@ -12,13 +12,13 @@ const meta = pageMeta["/docs/recipes/form"];
     <p class="docs-eyebrow">Recipes</p>
     <h1>Form</h1>
     <p class="docs-lead">
-      A form is a composition: <code>.fieldset</code> for the page, <code>.field</code>
-      for each control, native inputs for state and <code>.btn</code> for actions.
+      A form is a composition: <code>.fieldset</code> for the page, <code>.field</code> for each
+      control, native inputs for state and <code>.btn</code> for actions.
     </p>
 
     <div class="docs-callout" role="note">
-      <strong>Recipe, not a registry item.</strong> Install the composition pieces with
-      <code>loseta add field input checkbox radio button label</code>. Validation and
+      <strong>Recipe, not a registry item.</strong> Install the composition pieces
+      with <code>loseta add field input checkbox radio button label</code>. Validation and
       submission remain yours.
     </div>
 
@@ -65,8 +65,8 @@ const meta = pageMeta["/docs/recipes/form"];
 
     <h2>Invalid state</h2>
     <p>
-      Native validity is not enough on its own: mark the control with
-      <code>aria-invalid="true"</code> and render the message with <code>role="alert"</code>.
+      Native validity is not enough on its own: mark the control
+      with <code>aria-invalid="true"</code> and render the message with <code>role="alert"</code>.
       The field turns destructive and the message is announced when it appears.
     </p>
     <ComponentPreview
@@ -99,16 +99,16 @@ const meta = pageMeta["/docs/recipes/form"];
     <h2>Composition notes</h2>
     <ul>
       <li>
-        Use one <code>&lt;label&gt;</code> per control and connect it with <code>for</code>
-        and <code>id</code>. A placeholder is not a label.
+        Use one <code>&lt;label&gt;</code> per control and connect it
+        with <code>for</code> and <code>id</code>. A placeholder is not a label.
       </li>
       <li>
         Use <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code> for radio and
         checkbox groups; <code>role="radiogroup"</code> plus an accessible name also works.
       </li>
       <li>
-        Horizontal rows use <code>data-orientation="horizontal"</code>; responsive rows use
-        <code>"responsive"</code>.
+        Horizontal rows use <code>data-orientation="horizontal"</code>; responsive rows
+        use <code>"responsive"</code>.
       </li>
       <li>
         Error text goes in <code>role="alert"</code>. Do not rely on color alone; the text

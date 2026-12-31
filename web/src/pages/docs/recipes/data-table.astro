@@ -17,8 +17,8 @@ const meta = pageMeta["/docs/recipes/data-table"];
     </p>
 
     <div class="docs-callout" role="note">
-      <strong>Recipe, not a registry item.</strong> Install the composition pieces with
-      <code>loseta add table checkbox badge button</code>. There is no data-table class
+      <strong>Recipe, not a registry item.</strong> Install the composition pieces
+      with <code>loseta add table checkbox badge button</code>. There is no data-table class
       to install.
     </div>
 
@@ -71,18 +71,18 @@ const meta = pageMeta["/docs/recipes/data-table"];
 
     <h2>Selection</h2>
     <p>
-      Use native checkboxes with an accessible name per row. Mark a selected row with
-      <code>aria-selected="true"</code>; the table styles the row without requiring a
+      Use native checkboxes with an accessible name per row. Mark a selected row
+      with <code>aria-selected="true"</code>; the table styles the row without requiring a
       custom class. A header checkbox can select the visible page, but the select-all
       state is consumer behavior.
     </p>
 
     <h2>Sorting</h2>
     <p>
-      Put <code>aria-sort="ascending"</code>, <code>"descending"</code> or
-      <code>"none"</code> on the active column header and update it when the sort changes.
-      The CSS does not draw an arrow, so include a visible indicator or an
-      <code>aria-label</code> that explains the current order.
+      Put <code>aria-sort="ascending"</code>, <code>"descending"</code> or <code>"none"</code> on
+      the active column header and update it when the sort changes.
+      The CSS does not draw an arrow, so include a visible indicator or
+      an <code>aria-label</code> that explains the current order.
     </p>
     <CodeBlock
       lang="html"

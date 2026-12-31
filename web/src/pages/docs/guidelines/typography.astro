@@ -44,8 +44,8 @@ const meta = pageMeta["/docs/guidelines/typography"];
       </table>
     </div>
     <p>
-      Every token has a paired line height token: <code>--text-sm</code> pairs with
-      <code>--text-sm--line-height</code>. Use the pair; do not set a size and leave the
+      Every token has a paired line height token: <code>--text-sm</code> pairs
+      with <code>--text-sm--line-height</code>. Use the pair; do not set a size and leave the
       line height at the browser default.
     </p>
 
@@ -73,8 +73,8 @@ const meta = pageMeta["/docs/guidelines/typography"];
 
     <h2>Fonts</h2>
     <p>
-      The reset reads <code>--font-sans</code> for body text and <code>--font-mono</code>
-      for code and keyboard hints. Both fall back to the platform UI and monospace stacks,
+      The reset reads <code>--font-sans</code> for body text and <code>--font-mono</code> for code
+      and keyboard hints. Both fall back to the platform UI and monospace stacks,
       so a project without font tokens still renders correctly. The docs use Inter; the
       registry does not ship a font file.
     </p>
@@ -89,8 +89,8 @@ const meta = pageMeta["/docs/guidelines/typography"];
     <h2>Interface rules</h2>
     <ul>
       <li>
-        UI text defaults to <code>--text-sm</code>. Inputs and textareas use
-        <code>--text-base</code> below <code>48rem</code> and <code>--text-sm</code> above
+        UI text defaults to <code>--text-sm</code>. Inputs and textareas
+        use <code>--text-base</code> below <code>48rem</code> and <code>--text-sm</code> above
         it, so mobile Safari does not zoom on focus.
       </li>
       <li>
@@ -98,12 +98,12 @@ const meta = pageMeta["/docs/guidelines/typography"];
         empty and field titles use <code>--text-sm</code>.
       </li>
       <li>
-        Badges, keyboard hints, tooltips and navigation descriptions use
-        <code>--text-xs</code>. Menu headings and listbox group labels use the same size.
+        Badges, keyboard hints, tooltips and navigation descriptions use <code>--text-xs</code>.
+        Menu headings and listbox group labels use the same size.
       </li>
       <li>
-        Questionnaires use <code>--text-lg</code> for the question legend and
-        <code>--text-sm</code> for descriptions and choices.
+        Questionnaires use <code>--text-lg</code> for the question legend
+        and <code>--text-sm</code> for descriptions and choices.
       </li>
       <li>Keep long-form prose near a 65–75 character measure; use your own prose layer.</li>
     </ul>
@@ -126,8 +126,8 @@ const meta = pageMeta["/docs/guidelines/typography"];
 
     <h2>Code and keys</h2>
     <p>
-      Code uses <code>--font-mono</code>. Inline code inherits the surrounding size; the
-      <code>.code-block</code> component owns block code and its line-height. Keyboard
+      Code uses <code>--font-mono</code>. Inline code inherits the surrounding size;
+      the <code>.code-block</code> component owns block code and its line-height. Keyboard
       hints use <code>.kbd</code>.
     </p>
     <p style="display: flex; align-items: center; gap: 0.5rem">

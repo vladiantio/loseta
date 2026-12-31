@@ -10,10 +10,10 @@ const meta = pageMeta["/docs/behavior"];
     <p class="docs-eyebrow">Reference</p>
     <h1>Behavior</h1>
     <p class="docs-lead">
-      loseta ships small, readable behavior modules next to the CSS. Twenty-two
+      loseta ships small, readable behavior modules next to the CSS. Twenty-three
       components include one, including all seven tranche-two additions. Input
-      OTP, slider, scroll-area and sidebar stay CSS-only by design. The CSS
-      stays optional and the behavior stays yours to edit.
+      OTP, slider and scroll-area stay CSS-only by design. The CSS stays
+      optional and the behavior stays yours to edit.
     </p>
 
     <h2>What installs</h2>
@@ -111,6 +111,18 @@ const meta = pageMeta["/docs/behavior"];
         dispatches <code>change</code> with <code>detail.following</code>.
       </li>
       <li>
+        <strong>Sidebar.</strong> Toggles the shell through
+        <code>[data-slot="sidebar-trigger"]</code> and
+        <code>[data-slot="sidebar-rail"]</code>, mirrors
+        <code>data-state</code> to <code>aria-expanded</code> and
+        <code>aria-controls</code>, moves focus out of a collapsed offcanvas
+        panel, sets <code>inert</code>, persists the state in
+        <code>localStorage</code> when the shell has an <code>id</code> or
+        <code>data-storage-key</code>, and binds Ctrl/Cmd+B to the focused shell
+        or the only shell on the page. There is no cookie or cross-tab sync;
+        <code>data-collapsible="none"</code> opts out.
+      </li>
+      <li>
         <strong>Tooltip and hover card.</strong> Both use
         <code>hover-overlay.js</code>: it toggles <code>aria-hidden</code>,
         handles Escape and returns focus to the trigger. The CSS hover and
@@ -134,8 +146,9 @@ const meta = pageMeta["/docs/behavior"];
         <code>detail.value</code> (the tab id) for tabs.
       </li>
       <li>
-        <code>toggle</code> — dialogs, popovers, menus, tooltips and hover
-        cards; <code>detail.open</code> is a boolean.
+        <code>toggle</code> — dialogs, popovers, menus, sidebars, tooltips and
+        hover cards; <code>detail.open</code> is a boolean and sidebar also
+        reports <code>detail.state</code>.
       </li>
       <li>
         <code>dismiss</code> — toast items and drawer swipes;
@@ -152,9 +165,10 @@ const meta = pageMeta["/docs/behavior"];
       <code>aria-current</code>, <code>aria-valuenow</code>,
       <code>tabindex</code>, <code>hidden</code> and focus. The only transient
       data states are <code>data-highlighted</code> on the active option and
-      <code>data-copied</code> on a copy control. There is no
-      <code>data-state</code> mirror. Calendar options such as
-      <code>data-selection</code>, <code>data-month</code> and
+      <code>data-copied</code> on a copy control. Sidebar is the only
+      <code>data-state</code> mirror: <code>expanded|collapsed</code> on
+      <code>.sidebar-shell</code>, reflected by its triggers. Calendar options
+      such as <code>data-selection</code>, <code>data-month</code> and
       <code>data-date</code> are configuration and data, not visual states.
     </p>
 
@@ -172,10 +186,6 @@ const meta = pageMeta["/docs/behavior"];
       <li>
         <strong>Scroll area</strong> is a native overflow container with native
         scrollbars and keyboard scrolling.
-      </li>
-      <li>
-        <strong>Sidebar</strong> uses <code>aria-current="page"</code> for active
-        navigation and the shipped dialog behavior for the mobile sheet.
       </li>
     </ul>
 
@@ -208,6 +218,11 @@ const meta = pageMeta["/docs/behavior"];
       <li>Drawer swipe starts only from the optional handle; panel-wide swiping, snap points, swipe-to-open and animated nested stacking are not included.</li>
       <li>Resizable groups support any number of handles between adjacent panels; collapse, pixel and rem sizes, persistence and an imperative API are not included.</li>
       <li>Questionnaire validation, completion and final submit stay app-owned.</li>
+      <li>
+        Sidebar persistence is localStorage-only and per shell; there is no
+        cookie, cross-tab sync or automatic mobile sheet. Keep the mobile sheet
+        as a separate composition opened by the dialog behavior.
+      </li>
       <li>
         Message scroller and toast are the only modules allowed a scoped
         <code>MutationObserver</code>.

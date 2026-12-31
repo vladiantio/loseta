@@ -18,6 +18,8 @@ export const chevronLeft = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
 
 export const chevronRight = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
 
+export const panelLeft = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>`;
+
 export const chevronRightSmall = chevronRight.replace(
   'aria-hidden="true"',
   'aria-hidden="true" style="inline-size: 1rem; block-size: 1rem"'

@@ -83,6 +83,7 @@
     --sidebar-border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
     --sidebar-ring: light-dark(oklch(0.708 0 0), oklch(0.439 0 0));
     --sidebar-width: 16rem;
+    --sidebar-width-icon: 3rem;
     --sidebar-mobile-width: 18rem;
     --scrollbar-track: transparent;
     --scrollbar-thumb: var(--border);

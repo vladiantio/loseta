@@ -85,11 +85,14 @@ CLI flag and Nova-only rule remain for future items.
 
 ## Behavior
 
-Twenty-two stable components ship a behavior module: the original fifteen
+Twenty-three stable components ship a behavior module: the original fifteen
 (dialog, alert-dialog, sheet, drawer, popover, dropdown-menu, context-menu,
 menubar, navigation-menu, tabs, select, combobox, command, toast and code-block)
-plus calendar, carousel, resizable, questionnaire, message-scroller, tooltip
-and hover-card. Tooltip and hover-card share `hover-overlay.js`. The modules are
+plus calendar, carousel, resizable, questionnaire, message-scroller, tooltip,
+hover-card and sidebar. Tooltip and hover-card share `hover-overlay.js`. Sidebar
+toggles through its trigger or rail, mirrors `data-state` to ARIA, persists in
+localStorage when the shell has an `id` or `data-storage-key`, and binds
+Ctrl/Cmd+B to the focused or only shell. The modules are
 plain ESM with JSDoc types, no dependencies and no build step; they
 self-initialize on import and expose `init(root)` for scoped mounts. Selection
 widgets, calendar, carousel, resizable, questionnaire and message-scroller
@@ -100,17 +103,17 @@ clones the authored toast and status-icon templates. The stack caps at
 `data-toast-limit` (`3` by default, `0` disables); limited toasts stay mounted
 and inert until newer toasts close. The other modules keep markup as the source
 of truth at rest; behavior only toggles ARIA state, focus and the transient
-`data-highlighted` / `data-copied` attributes.
+`data-highlighted` / `data-copied` attributes. Sidebar is the documented
+exception with `data-state="expanded|collapsed"` on `.sidebar-shell`.
 
 Calendar reads `data-selection`, `data-min`, `data-max`, `data-unavailable`,
 `data-month` and `data-date`. Carousel has no autoplay or loop; resizable
 handles any number of adjacent panel pairs with percentage constraints and
 hidden two-axis corner drags where nested handles meet; questionnaire leaves
 validation and completion app-owned; message-scroller uses one scoped
-`MutationObserver` on the message content. Four components are CSS-only by
-design: input-otp (one native field), slider (native range), scroll-area
-(native overflow) and sidebar (`aria-current` plus the dialog behavior for
-mobile).
+`MutationObserver` on the message content. Three components are CSS-only by
+design: input-otp (one native field), slider (native range) and scroll-area
+(native overflow).
 
 Static content and the page's own navigation stay readable without JavaScript.
 Overlay panels and selection widgets are behavior-dependent and documented as

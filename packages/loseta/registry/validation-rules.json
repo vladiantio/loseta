@@ -89,8 +89,8 @@
   ],
   "promotionScaffold": "/\\*\\s*loseta:promotion-scaffold\\s*\\*/",
   "behaviorImportPattern": "\\bimport\\s+(?:[^'\"]*?\\s+from\\s+)?[\"']([^\"']+)[\"']",
+  "dataStateBehaviorAllowlist": ["behaviors/sidebar.js"],
   "forbiddenInBehaviors": [
-    { "pattern": "data-state", "flags": "g", "message": "use the documented ARIA or data-* state" },
     {
       "pattern": "data-demo-",
       "flags": "g",

@@ -183,6 +183,33 @@ links, accordion summaries and collapsible summaries.
 - Focus: ring border and 3px ring-at-50% shadow, except menu items, which use the
   accent background.
 
+### Sidebar
+
+Sidebar panels use the surface and row recipes with the shadcn sidebar geometry:
+surface padding `0.5rem`; header, footer and group padding `0.5rem`; content gap
+Nova/Lyra/Mira `0`, the rest `0.5rem`; menu gap Nova/Lyra `0`, Vega/Maia
+`0.25rem`, Mira/Luma/Sera/Rhea `0.125rem` (Mira uses `1px`).
+
+- Row height: Nova/Vega/Lyra/Mira/Rhea `2rem`; Maia/Luma/Sera `2.25rem`. Small
+  rows are `1.75rem` (`2rem` in Maia/Luma/Sera) and the large header row is
+  `3rem` (`3.5rem` in Maia/Luma/Sera). Lyra and Mira use `--text-xs`; the rest
+  use `--text-sm`.
+- Row radius: Nova/Vega/Mira `--radius-md`; Maia and Luma `--radius-full`;
+  Lyra/Sera `0`; Rhea `--radius-2xl`. Submenu rows match. Actions, badges and
+  skeletons use the compact radius (`--radius-sm`, full in Maia/Luma, `0` in
+  Lyra/Sera, `--radius-2xl` in Rhea).
+- Inline padding: `0.5rem` in Nova/Vega/Lyra/Mira; `0.75rem` in
+  Maia/Luma/Sera/Rhea. Group labels and submenu rows follow the same pair.
+- Focus: a solid `--sidebar-ring` ring, not the shared 50% mix. Nova through Sera
+  use `2px`; Rhea uses `3px`.
+- Icon mode: hide text spans with a clip rather than `display: none` so the
+  accessible name survives; hide group labels, actions, badges and submenus;
+  keep the leading icon first in the button. The collapsed panel is
+  `--sidebar-width-icon` (`3rem`) wide.
+- Surfaces: floating uses a `1px` `--sidebar-border` ring, the style surface
+  radius and `--shadow-sm`; inset adds `--background` content with the same
+  radius and shadow.
+
 ### Chip
 
 Use for badges, status pills, reaction chips and keyboard hints.

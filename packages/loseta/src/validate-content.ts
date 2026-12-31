@@ -40,6 +40,7 @@ interface ValidationRules {
   forbiddenOutsideTokens: CompiledRule[];
   promotionScaffold: RegExp;
   behaviorImportPattern: RegExp;
+  dataStateBehaviorAllowlist: Set<string>;
   forbiddenInBehaviors: CompiledRule[];
 }
 
@@ -72,6 +73,7 @@ function loadRules(): ValidationRules {
     forbiddenOutsideTokens: RuleDefinition[];
     promotionScaffold: string;
     behaviorImportPattern: string;
+    dataStateBehaviorAllowlist?: string[];
     forbiddenInBehaviors: RuleDefinition[];
   };
 
@@ -83,6 +85,7 @@ function loadRules(): ValidationRules {
     forbiddenOutsideTokens: compileRules(raw.forbiddenOutsideTokens),
     promotionScaffold: new RegExp(raw.promotionScaffold),
     behaviorImportPattern: new RegExp(raw.behaviorImportPattern, "g"),
+    dataStateBehaviorAllowlist: new Set(raw.dataStateBehaviorAllowlist ?? []),
     forbiddenInBehaviors: compileRules(raw.forbiddenInBehaviors)
   };
 }
@@ -318,6 +321,12 @@ function validateBehaviors(item: RegistryItemPayload, errors: string[]): void {
     }
 
     testRules(behavior.content, rules.forbiddenInBehaviors, label, errors);
+    if (
+      /\bdata-state\b/.test(behavior.content) &&
+      !rules.dataStateBehaviorAllowlist.has(behavior.path)
+    ) {
+      errors.push(`${label}: use the documented ARIA or data-* state`);
+    }
     try {
       parseModule(behavior.content, {
         ecmaVersion: "latest",

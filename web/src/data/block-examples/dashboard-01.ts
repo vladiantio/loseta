@@ -17,38 +17,49 @@ import {
 export const dashboard01Html = `<div style="inline-size: 100%; min-inline-size: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem">
   <aside class="sidebar" aria-label="Dashboard navigation" style="flex: 0 1 15rem; inline-size: 15rem; block-size: 38rem">
     <header>
-      <span data-slot="brand">${building} Northstar</span>
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+          <a href="#" data-slot="menu-button" data-size="lg">${building}<span style="font-weight: 500">Northstar</span></a>
+        </li>
+      </ul>
     </header>
     <section>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="#" aria-current="page">${grid}<span>Overview</span></a></li>
-          <li><a href="#">${terminal}<span>Analytics</span></a></li>
-          <li><a href="#">${user}<span>Customers</span></a></li>
-          <li><a href="#">${settings}<span>Settings</span></a></li>
+      <nav data-slot="group" aria-label="Primary">
+        <ul data-slot="menu">
+          <li data-slot="menu-item"><a href="#" data-slot="menu-button" aria-current="page">${grid}<span>Overview</span></a></li>
+          <li data-slot="menu-item"><a href="#" data-slot="menu-button">${terminal}<span>Analytics</span></a></li>
+          <li data-slot="menu-item"><a href="#" data-slot="menu-button">${user}<span>Customers</span></a></li>
+          <li data-slot="menu-item"><a href="#" data-slot="menu-button">${settings}<span>Settings</span></a></li>
         </ul>
       </nav>
-      <details class="collapsible" open>
-        <summary data-slot="group-label">
-          Workspace
-          ${chevronDown}
-        </summary>
-        <nav aria-label="Workspace">
-          <ul>
-            <li><a href="#">${folder}<span>Projects</span></a></li>
-            <li><a href="#">${folder}<span>Reports</span></a></li>
+      <nav data-slot="group" aria-label="Workspace">
+        <details class="collapsible" open>
+          <summary data-slot="group-label">Workspace ${chevronDown}</summary>
+          <ul data-slot="menu">
+            <li data-slot="menu-item"><a href="#" data-slot="menu-button">${folder}<span>Projects</span></a></li>
+            <li data-slot="menu-item"><a href="#" data-slot="menu-button">${folder}<span>Reports</span></a></li>
           </ul>
-        </nav>
-      </details>
-      <nav aria-label="Support">
-        <ul>
-          <li><a href="#">${helpCircle}<span>Help center</span></a></li>
+        </details>
+      </nav>
+      <nav data-slot="group" aria-label="Support">
+        <ul data-slot="menu">
+          <li data-slot="menu-item"><a href="#" data-slot="menu-button">${helpCircle}<span>Help center</span></a></li>
         </ul>
       </nav>
     </section>
     <footer>
-      <span class="avatar" aria-hidden="true"><span data-slot="fallback">AL</span></span>
-      <span data-slot="brand">Ada Lovelace</span>
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+          <button type="button" data-slot="menu-button" data-size="lg">
+            <span class="avatar" data-slot="icon" aria-hidden="true"><img src="${avatarImage}" alt=""></span>
+            <span style="display: grid; text-align: start; line-height: 1.15">
+              <span style="font-weight: 500">Ada Lovelace</span>
+              <span style="font-size: var(--text-xs); color: var(--muted-foreground)">ada@example.com</span>
+            </span>
+            ${chevronDown}
+          </button>
+        </li>
+      </ul>
     </footer>
   </aside>
 

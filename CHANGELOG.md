@@ -8,6 +8,25 @@
   preview the install without writing project files. The plan covers merged
   CSS, behavior modules, generated indexes and legacy cleanup; `--diff` and
   `--view` imply `--dry-run` and can focus one target with a path.
+- Sidebar now follows the Base UI composition with `.sidebar-shell`, `.sidebar`,
+  `.sidebar-inset`, `data-variant`, `data-collapsible`, `data-side` and the
+  group, menu, submenu, input, separator, skeleton, trigger and rail parts.
+  `--sidebar-width-icon` joins the sidebar width tokens.
+- Sidebar ships an optional behavior module. Triggers and the rail toggle the
+  shell, `data-state` mirrors to `aria-expanded` and `aria-controls`, a collapsed
+  offcanvas panel becomes `inert` and returns focus to its trigger, and the
+  state persists in localStorage when the shell has an `id` or
+  `data-storage-key`. Ctrl/Cmd+B toggles the focused shell or the only shell on
+  the page. In collapsed icon mode, menu-row tooltips are anchored fixed to the
+  row so the scrolling section does not clip them.
+
+### Changed
+
+- **Breaking:** Sidebar no longer uses the old `.sidebar > nav > ul > a`
+  composition. Migrate to the shell and `data-slot` parts documented in
+  `DESIGN.md`; active navigation still uses `aria-current="page"`, collapsible
+  groups stay native `<details>`, and the mobile composition remains a separate
+  sheet opened by the dialog behavior.
 
 ## 0.23.0 - 2026-12-01
 

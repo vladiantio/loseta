@@ -85,4 +85,14 @@ test("content stays readable and overlays stay inert without JavaScript", async 
   );
   await hoverCard.getByRole("link", { name: "@loseta" }).hover();
   await expect(hoverCard.locator("[data-popover]")).toBeVisible();
+
+  const sidebar = page.locator(
+    '[data-fixture="sidebar"] [data-example="Default"] .sidebar-shell'
+  );
+  await expect(sidebar).toHaveAttribute("data-state", "expanded");
+  await sidebar.locator("[data-slot='sidebar-trigger']").click();
+  await expect(sidebar).toHaveAttribute("data-state", "expanded");
+
+  const iconPanel = page.locator("#demo-sidebar-icon-panel");
+  await expect(iconPanel).toHaveCSS("width", "48px");
 });

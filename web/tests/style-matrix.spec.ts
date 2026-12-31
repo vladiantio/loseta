@@ -243,16 +243,16 @@ const cases: StyleCase[] = [
   },
   {
     id: "sidebar",
-    selector: ".docs-preview .sidebar nav a",
+    selector: ".docs-preview .sidebar [data-slot='menu-button']:not([data-size])",
     property: "height",
     values: {
       nova: "32px",
-      vega: "36px",
+      vega: "32px",
       maia: "36px",
       lyra: "32px",
-      mira: "28px",
+      mira: "32px",
       luma: "36px",
-      sera: "40px",
+      sera: "36px",
       rhea: "32px"
     }
   },

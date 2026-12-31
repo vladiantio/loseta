@@ -60,15 +60,14 @@ foundations:
   All four are stable. Primitives are installed automatically as dependencies
   and are not consumer-facing components.
 - **4 foundations**: tokens, reset, base and utilities.
-- **22 behavior-bearing components**: dialog, alert-dialog, sheet, drawer,
+- **23 behavior-bearing components**: dialog, alert-dialog, sheet, drawer,
   popover, dropdown-menu, context-menu, menubar, navigation-menu, tabs, select,
   combobox, command, toast, code-block, calendar, carousel, resizable,
-  questionnaire, message-scroller, tooltip and hover-card. Their modules live in
-  `registry/behaviors/` and are optional; the CSS contract does not depend on
-  them.
-- **4 CSS-only by design**: input-otp, slider, scroll-area and sidebar. Their
-  interactions are native or compose the dialog behavior; no module is
-  installed for them.
+  questionnaire, message-scroller, tooltip, hover-card and sidebar. Their
+  modules live in `registry/behaviors/` and are optional; the CSS contract does
+  not depend on them.
+- **3 CSS-only by design**: input-otp, slider and scroll-area. Their
+  interactions are native; no module is installed for them.
 
 No experimental components ship in this release. The experimental pipeline
 remains for future items.
@@ -157,7 +156,7 @@ for values; this table defines intent.
 | `--input` | Form-control borders and subtle control fills in the dark scheme. |
 | `--ring` | Focus border and focus shadow. |
 | `--chart-*` | Chart series colors, mapped by `data-series` on Chart. |
-| `--sidebar-*` | Sidebar surface, accent, border, width and focus ring. |
+| `--sidebar-*` | Sidebar surface, accent, primary action, border, width, icon width and focus ring. |
 | `--scrollbar-*` | Scroll Area track, thumb, width and radius. |
 
 Transparency is derived with `color-mix(in oklab, var(--token) N%, transparent)`
@@ -321,7 +320,7 @@ file they own, not by expecting a spacing API.
 | Select, combobox | `--input` border; `--ring` focus and destructive invalid ring. |
 | Sheet | `--popover` panel, `--border` on the free edge, a style-specific shadow and backdrop. Attached panels stay square. |
 | Drawer | `--popover` panel, `--border` on the free edge and the style's surface shadow; floating styles use a full outline. |
-| Sidebar | `--sidebar`, `--sidebar-foreground`, `--sidebar-accent`, `--sidebar-border` and `--sidebar-ring`. |
+| Sidebar | `--sidebar` surface, `--sidebar-foreground` text, `--sidebar-accent` hover and active rows, `--sidebar-primary` emphasis, `--sidebar-border` edges and `--sidebar-ring` focus. Floating panels add a 1px ring and `--shadow-sm`; the inset surface uses `--background`, the style radius and `--shadow-sm`. |
 | Slider | Native track and thumb colored by `accent-color: --primary`. |
 | Toast | Popover surface with `--border`; destructive uses a destructive tint. |
 | Toggle | Transparent or outline surface; pressed uses `--accent` / `--accent-foreground`. |
@@ -381,7 +380,7 @@ visible. Progress uses a `Canvas` track with a `CanvasText` outline and a
 | Scroll area | Consumer-sized | `sm` narrower scrollbar |
 | Select trigger | `2rem` high | `sm` 1.75rem |
 | Sheet | Inline sides use `75vw`, then `24rem` at `40rem`; block sides size to content | Inline `sm` 20rem, `lg` 28rem; block `sm`/`lg` cap at `50vh`/`90vh`; `--sheet-width` and `--sheet-height` override |
-| Sidebar | `16rem` wide | `--sidebar-width` |
+| Sidebar | `16rem` wide; `3rem` in icon mode; mobile compositions use `18rem` | `--sidebar-width`, `--sidebar-width-icon` and `--sidebar-mobile-width` |
 | Slider | `1.25rem` hit area | `sm` 1rem, `lg` 1.5rem |
 | Toast | `24rem` wide | The `.toaster` viewport is fixed at `1rem` from the block-end and inline edges; centered below `40rem`, end-aligned at and above it |
 | Calendar | `18rem` wide | — |
@@ -492,7 +491,7 @@ direction.
 | Select | `.select` | Trigger with `role="combobox"` and `[data-slot="value"]`, optional `[data-slot="input"]` hidden input and a `[data-popover] > [role="listbox"]` panel. Options accept `data-value` and fall back to `[data-slot="text"]`. Group labels use `[data-slot="label"]`, dividers use `[role="separator"]`, optional `[data-slot="scroll-up"]`/`[data-slot="scroll-down"]` controls scroll long panels and the panel caps at `18rem`. The panel is item-aligned over the trigger by default. | `data-size="default|sm"`; `data-placeholder` on the trigger; `aria-invalid` on the trigger; `data-align-trigger="false"` opts out of item alignment |
 | Separator | `.separator` | `<hr>` or `[role="separator"]`. | `data-orientation="horizontal|vertical"`; `aria-orientation` is also recognized |
 | Sheet | `.sheet` | Native `<dialog>` with one direct `[data-slot="sheet-content"]` panel containing semantic `header`, `section`, `footer` and an optional close control. The section scrolls between the header and footer; the footer is a stacked column. | `data-side="inline-start|inline-end|block-start|block-end"` defaults to `inline-end`; `data-size="default|sm|lg"` sets inline width or a block-side maximum for `sm`/`lg`; `--sheet-width` and `--sheet-height` override; close uses shared `[data-slot="close"]`, a direct native form or a behavior-backed button |
-| Sidebar | `.sidebar` | `<aside>` with `header`, `section` and `footer`; `nav` groups named by a heading or `[data-slot="group-label"]` with an optional `[data-slot="group-action"]`; nav rows with an optional `[data-slot="menu-badge"]` or `[data-slot="menu-action"]`; nested lists and collapsible groups. | `aria-current="page"` on links; `data-slot="brand"` |
+| Sidebar | `.sidebar-shell`, `.sidebar`, `.sidebar-inset` | Shell with `.sidebar` plus optional `.sidebar-inset`; the panel uses `header`, `section` and `footer`; `nav[data-slot="group"]` groups a heading or `[data-slot="group-label"]`, an optional `[data-slot="group-action"]` and `ul[data-slot="menu"]`; rows use `[data-slot="menu-button"]` on a link, button or summary with optional sibling `[data-slot="menu-action"]`/`[data-slot="menu-badge"]`; `[data-slot="menu-sub"]` holds nested links; `[data-slot="menu-skeleton"]` composes `.skeleton`; `[data-slot="input"]`, `[data-slot="separator"]`, `[data-slot="sidebar-trigger"]` and `[data-slot="sidebar-rail"]` complete the shell. In collapsed icon mode, a menu row with class `.tooltip` and `data-tooltip` anchors its tooltip fixed to the row so the scrolling section does not clip it; expanded rows hide it. | `data-collapsible="offcanvas|icon|none"`, `data-variant="sidebar|floating|inset"`, `data-side="inline-start|inline-end"`, `data-state="expanded|collapsed"`; `id` or `data-storage-key` opts into localStorage; `aria-current="page"` on the active row |
 | Skeleton | `.skeleton` | No required children; the consumer sets dimensions. | — |
 | Slider | `.slider` | Native `<input type="range">`; horizontal, one thumb. | `data-size="default|sm|lg"` |
 | Spinner | `.spinner` | Empty span; the CSS draws the ring. | `data-size="default|sm|lg"`; `role="status"` plus a label in markup |
@@ -548,9 +547,11 @@ The public slot vocabulary is shared across components:
 - `data-slot="scroll-up"`, `data-slot="scroll-down"` — optional select panel scroll controls.
 - `data-slot="clear"` — combobox clear button.
 - `data-slot="plot"`, `data-slot="legend"`, `data-slot="legend-item"`, `data-slot="swatch"`, `data-slot="tooltip"` — chart.
-- `data-slot="brand"` — sidebar.
-- `data-slot="group-label"`, `data-slot="group-action"` — sidebar nav group label text and trailing action.
-- `data-slot="menu-badge"`, `data-slot="menu-action"` — sidebar row trailing count and action.
+- `data-slot="group"`, `data-slot="group-label"`, `data-slot="group-action"`, `data-slot="group-content"` — sidebar nav groups.
+- `data-slot="menu"`, `data-slot="menu-item"`, `data-slot="menu-button"`, `data-slot="menu-action"`, `data-slot="menu-badge"` — sidebar rows.
+- `data-slot="menu-sub"`, `data-slot="menu-sub-item"`, `data-slot="menu-sub-button"` — sidebar nested links.
+- `data-slot="menu-skeleton"`, `data-slot="menu-skeleton-icon"`, `data-slot="menu-skeleton-text"` — sidebar loading row; the text element accepts `--skeleton-width`.
+- `data-slot="input"`, `data-slot="separator"`, `data-slot="content"`, `data-slot="sidebar-trigger"`, `data-slot="sidebar-rail"` — sidebar shell parts.
 - `data-slot="close"` — toast and sheet.
 - `data-slot="toast-template"` — the toast skeleton inside `.toaster`, cloned by the manager; `data-toast-icon="success|info|warning|error|loading"` templates provide the status icons inside the same toaster.
 - `data-slot="avatar"`, `data-slot="content"`, `data-slot="header"`, `data-slot="footer"` — message.
@@ -634,6 +635,7 @@ public state hooks:
 | Current | `aria-current="page"` | Breadcrumb and pagination. `aria-current="date"` marks today in a calendar. `aria-current="step"` is reserved for multi-step flows. |
 | Pressed | `aria-pressed="true"` | Toggle and toggle-group buttons. |
 | Expanded | `aria-expanded="true"` | Menu, navigation, select and combobox triggers; panels use `aria-hidden`. |
+| Sidebar | `data-state="expanded|collapsed"` | `.sidebar-shell`; the only `data-state` mirror, reflected to every `[data-slot="sidebar-trigger"]` as `aria-expanded`. |
 | Open, details | Native `[open]` on `<details>` | Accordion items. |
 | Open, dialog | Native `[open]` | Dialog, alert dialog, sheet and drawer. |
 | Open, popover | `aria-hidden="false"` | `[data-popover]` panels; the trigger uses `aria-expanded`. |
@@ -645,10 +647,12 @@ public state hooks:
 
 The state contract is deliberately small. Do **not** use `.active`,
 `data-active`, `data-invalid`, `data-disabled`, `data-selected`,
-`data-state="selected"` or similar class/data aliases. Beyond variant, size,
-orientation, spacing, fit and placement attributes, `data-highlighted` (active
-option), the transient `data-copied` (copy feedback) and `data-limited` on a
-toast beyond `data-toast-limit` are the only public data-driven states;
+`data-state="selected"` or similar class/data aliases. Sidebar is the single
+documented `data-state` exception: `expanded|collapsed` on `.sidebar-shell`.
+Beyond variant, size, orientation, spacing, fit and placement attributes,
+`data-highlighted` (active option), the transient `data-copied` (copy feedback)
+and `data-limited` on a toast beyond `data-toast-limit` are the only public
+data-driven states;
 `data-duration` configures the toast timer, `data-type` the status type and
 `data-toast-limit` the stack cap. `data-open-toast` and `data-close-toast` are
 action hooks, not visual states. Calendar also uses `data-selection`, `data-min`,
@@ -819,13 +823,15 @@ complete without them; `--no-behavior` must always produce a valid install.
   top-level code does not touch `document`.
 - Markup is the source of truth at rest. Modules toggle ARIA, focus,
   `tabindex`, `hidden`, `inert`, `data-highlighted` and transient
-  `data-copied`. No `data-state`, no extra wrappers and no `innerHTML`. Toast is
-  the exception for DOM creation: it clones its authored
-  `[data-slot="toast-template"]` and `data-toast-icon` templates.
+  `data-copied`. No `data-state` except the documented `.sidebar-shell`, no
+  extra wrappers and no `innerHTML`. Toast is the exception for DOM creation: it
+  clones its authored `[data-slot="toast-template"]` and `data-toast-icon`
+  templates.
 - Events bubble from the component root: `change` (`detail.value`,
   `detail.values`, `detail.range`, `detail.index`, `detail.sizes`,
   `detail.step`/`detail.total`, `detail.following` or `detail.checked`),
-  `toggle` (`detail.open`) and `dismiss` (`detail.reason`).
+  `toggle` (`detail.open`; sidebar also reports `detail.state`) and `dismiss`
+  (`detail.reason`).
 - Static content and the page's own navigation stay readable without
   JavaScript. Overlay panels and selection widgets may be inert and are
   documented as behavior-dependent. Tooltip and hover-card keep their CSS
@@ -835,8 +841,8 @@ complete without them; `--no-behavior` must always produce a valid install.
   lifecycle), `drawer` (handle swipe-to-close), `popover`, `menu` (dropdown-menu,
   context-menu, menubar, navigation-menu), `tabs`, `listbox` plus `select`,
   `combobox` and `command`, `toast`, `code-block`, `calendar`, `carousel`,
-  `resizable`, `questionnaire`, `message-scroller` and `hover-overlay` (tooltip
-  and hover-card).
+  `resizable`, `questionnaire`, `message-scroller`, `sidebar` and
+  `hover-overlay` (tooltip and hover-card).
 - Calendar reads `data-selection="single|range|multiple"`, `data-min`,
   `data-max`, `data-unavailable`, `data-month` and `data-date`, renders standard
   day buttons and uses `Intl` for labels and week numbers. Range uses two
@@ -853,6 +859,13 @@ complete without them; `--no-behavior` must always produce a valid install.
   Questionnaire owns
   `[data-slot="previous"]`/`[data-slot="next"]`, progress and focus; validation
   and completion stay app-owned.
+- Sidebar toggles through `[data-slot="sidebar-trigger"]` and
+  `[data-slot="sidebar-rail"]`, writes `data-state` on the shell, mirrors it to
+  `aria-expanded` and `aria-controls`, and uses `inert` for a collapsed
+  offcanvas panel. It persists in localStorage only when the shell has an `id`
+  or `data-storage-key`, and Ctrl/Cmd+B toggles the focused shell or the only
+  shell on the page. `data-collapsible="none"` opts out. There is no cookie or
+  cross-tab sync.
 - Message-scroller follows inserted messages and preserves the reading position
   when the user is not following. Toast and message-scroller are the only
   modules allowed a scoped `MutationObserver`; message-scroller observes
@@ -991,9 +1004,12 @@ progress sweep slow down instead of stopping. This remains a known gap.
   least `0.625rem` on fine pointers and `1.25rem` on coarse pointers.
 - Sidebar navigation needs a `nav` label and `aria-current="page"` on the active
   link. Label each group with a heading or `[data-slot="group-label"]`; give
-  icon-only group and row actions an accessible name. The mobile composition
-  uses a labelled sheet or dialog; active navigation stays app-owned and the
-  shipped dialog behavior opens the sheet with `data-open-dialog`.
+  icon-only group and row actions an accessible name, and keep the leading icon
+  first so icon mode can hide the text without losing the accessible name. The
+  shipped behavior mirrors `data-state` to every trigger's `aria-expanded` and
+  `aria-controls`, makes a collapsed offcanvas panel `inert` and moves focus to
+  a trigger outside it. The mobile composition stays a separate labelled sheet
+  or dialog opened with `data-open-dialog`; active navigation is app-owned.
 - Alerts do not add live-region behavior. Use `role="alert"` when the message
   appears after load; mark decorative icons `aria-hidden` and give an action in
   the footer an accessible name.
@@ -1189,8 +1205,8 @@ checkbox/badge/button/dropdown-menu, dropdown-menu with button/avatar,
 breadcrumb with dropdown-menu, pagination with button, sheet and drawer with
 button, input group with input/textarea/button/field/kbd/spinner, combobox
 with button, command with button/dialog/input, carousel and chart with card,
-sidebar with sheet, toast with button, and code block with button for copy and
-wrap controls.
+sidebar with avatar/button/input/separator/sheet/skeleton/tooltip, toast with
+button, and code block with button for copy and wrap controls.
 
 The `menu` primitive styles every `[role="menu"]` in the project. It owns the
 shared item, heading, separator, shortcut and indicator rules; `dropdown-menu`,
@@ -1325,8 +1341,10 @@ semantic versioning.
   double-click reset, nested groups and hidden pointer-only corner drags across
   the immediate inner and outer splits; collapse, pixel/rem sizes, persistence
   and an imperative API are not included.
-- Sidebar active navigation remains app-owned; the mobile sheet uses the
-  shipped dialog behavior.
+- Sidebar active navigation remains app-owned. The behavior toggles, persists
+  and focuses; the mobile sheet stays a separate composition opened by the
+  shipped dialog behavior. Persistence is localStorage-only, per shell and
+  without cross-tab sync.
 - Toast timing and dismissal ship in the behavior module; `sonner` is
   documented as a compatibility note, not a registry item.
 - Message rendering, reactions, attachments, trace status and questionnaire

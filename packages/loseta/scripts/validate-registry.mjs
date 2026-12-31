@@ -187,6 +187,9 @@ const behaviorImportPattern = new RegExp(
   "g"
 );
 const forbiddenInBehaviors = compileRules(validationRules.forbiddenInBehaviors);
+const dataStateBehaviorAllowlist = new Set(
+  validationRules.dataStateBehaviorAllowlist ?? []
+);
 
 function validateBehavior(item, behavior) {
   const absolute = join(registryDir, behavior.path);
@@ -216,6 +219,15 @@ function validateBehavior(item, behavior) {
       fail(`${item.name}: ${behavior.path}: ${rule.message}`);
     }
     rule.pattern.lastIndex = 0;
+  }
+
+  if (
+    /\bdata-state\b/.test(source) &&
+    !dataStateBehaviorAllowlist.has(behavior.path)
+  ) {
+    fail(
+      `${item.name}: ${behavior.path}: use the documented ARIA or data-* state`
+    );
   }
 
   const result = ts.transpileModule(source, {

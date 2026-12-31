@@ -2618,7 +2618,7 @@ test("sidebar labels groups, sizes icons and reserves trailing slots", async ({
       has: page.locator(".example-title", { hasText: new RegExp(`^${title}$`) })
     });
 
-  const groups = example("Groups");
+  const groups = example("Group");
   const platform = groups.getByRole("navigation", { name: "Platform" });
   await expect(
     platform.getByRole("heading", { name: "Platform" })
@@ -2632,13 +2632,15 @@ test("sidebar labels groups, sizes icons and reserves trailing slots", async ({
     "none"
   );
 
-  const icons = example("With icons");
+  const menu = example("Menu");
   await expect(
-    icons.getByRole("link", { name: "Playground" }).locator("svg")
+    menu.getByRole("link", { name: "Playground" }).locator("svg").first()
   ).toHaveCSS("width", "16px");
 
-  const groupActionExample = example("Group action");
-  const groupHeader = groupActionExample.locator("nav > header");
+  const groupActionExample = example("Group Action");
+  const groupHeader = groupActionExample.locator(
+    "[data-slot='group'] > header"
+  ).first();
   const addProject = groupActionExample.getByRole("button", {
     name: "Add project"
   });
@@ -2650,27 +2652,32 @@ test("sidebar labels groups, sizes icons and reserves trailing slots", async ({
     groupHeaderBox!.x + groupHeaderBox!.width - 40
   );
 
-  const collapsibleGroups = example("Collapsible groups");
+  const collapsibleGroups = example("Group Collapsible");
   await expect(
     collapsibleGroups.locator("summary[data-slot='group-label']").first()
   ).toHaveCSS("font-size", "12px");
 
-  const badges = example("Badges");
+  const badges = example("Menu Badge");
   const badgeRow = badges
-    .locator("li")
+    .locator("[data-slot='menu-item']")
     .filter({ hasText: "Design Engineering" });
-  await expect(badgeRow.locator("a")).toHaveCSS("padding-right", "32px");
+  await expect(badgeRow.locator("[data-slot='menu-button']")).toHaveCSS(
+    "padding-right",
+    "32px"
+  );
   const badge = badgeRow.locator("[data-slot='menu-badge']");
   await expect(badge).toHaveCSS("pointer-events", "none");
   const badgeBox = await badge.boundingBox();
-  const badgeRowBox = await badgeRow.locator("a").boundingBox();
+  const badgeRowBox = await badgeRow
+    .locator("[data-slot='menu-button']")
+    .boundingBox();
   expect(badgeBox).not.toBeNull();
   expect(badgeRowBox).not.toBeNull();
   expect(badgeBox!.x).toBeGreaterThan(
     badgeRowBox!.x + badgeRowBox!.width - 40
   );
 
-  const actions = example("Actions");
+  const actions = example("Menu Action");
   await expect(
     actions.getByRole("link", { name: "Design Engineering" })
   ).toHaveCSS("padding-right", "32px");
@@ -2713,6 +2720,36 @@ test("sidebar scrolls its section between the header and footer", async ({
   expect(headerAfter!.y).toBe(headerBefore!.y);
 });
 
+test("sidebar follows the inline end and draws the variant surfaces", async ({
+  page
+}) => {
+  await page.goto("/docs/components/sidebar");
+  const shell = page.locator("#demo-sidebar-default");
+  await shell.evaluate((element) => {
+    element.setAttribute("data-side", "inline-end");
+  });
+
+  const panel = shell.locator(":scope > .sidebar");
+  const inset = shell.locator(":scope > .sidebar-inset");
+  await expect(panel).toHaveCSS("border-left-width", "1px");
+  await expect(panel).toHaveCSS("border-right-width", "0px");
+
+  const panelBox = await panel.boundingBox();
+  const insetBox = await inset.boundingBox();
+  expect(panelBox).not.toBeNull();
+  expect(insetBox).not.toBeNull();
+  expect(panelBox!.x).toBeGreaterThan(insetBox!.x);
+
+  await expect(page.locator("#demo-sidebar-floating > .sidebar")).toHaveCSS(
+    "border-top-left-radius",
+    "10px"
+  );
+  await expect(page.locator("#demo-sidebar-inset > .sidebar-inset")).toHaveCSS(
+    "border-top-left-radius",
+    "14px"
+  );
+});
+
 test("sidebar composes into a labelled mobile sheet", async ({ page }) => {
   await page.goto("/docs/components/sidebar");
   const example = page
@@ -2741,7 +2778,7 @@ test("sidebar mirrors its edge and nested indent in right-to-left", async ({
     .locator("section.example")
     .filter({ has: page.locator(".example-title", { hasText: "Right-to-left" }) });
   const sidebar = example.locator(".sidebar");
-  const nested = sidebar.locator("nav ul ul");
+  const nested = sidebar.locator("[data-slot='menu-sub']");
 
   await expect(sidebar).toHaveCSS("border-left-width", "1px");
   await expect(sidebar).toHaveCSS("border-right-width", "0px");
@@ -2749,7 +2786,7 @@ test("sidebar mirrors its edge and nested indent in right-to-left", async ({
   await expect(nested).toHaveCSS("border-left-width", "0px");
 
   const action = sidebar.getByRole("button", { name: "إضافة مشروع" });
-  const groupHeader = sidebar.locator("nav > header").first();
+  const groupHeader = sidebar.locator("[data-slot='group'] > header").first();
   const actionBox = await action.boundingBox();
   const groupHeaderBox = await groupHeader.boundingBox();
   expect(actionBox).not.toBeNull();
@@ -3468,13 +3505,20 @@ test("questionnaire navigates between fieldset steps", async ({ page }) => {
 });
 
 test("CSS-only components explain their no-module decision", async ({ page }) => {
-  for (const id of ["input-otp", "slider", "scroll-area", "sidebar"]) {
+  for (const id of ["input-otp", "slider", "scroll-area"]) {
     await page.goto(`/docs/components/${id}`);
     await expect(
       page.getByRole("heading", { name: "Behavior", exact: true })
     ).toBeVisible();
     await expect(page.getByText("No behavior module")).toBeVisible();
   }
+
+  await page.goto("/docs/components/sidebar");
+  await expect(
+    page.getByRole("heading", { name: "Behavior", exact: true })
+  ).toBeVisible();
+  await expect(page.getByText("behaviors/sidebar.js")).toBeVisible();
+  await expect(page.getByText(/^The installed module handles interaction/)).toBeVisible();
 
   await page.goto("/docs/behavior");
   await expect(

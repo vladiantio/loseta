@@ -4642,17 +4642,24 @@
       "type": "component",
       "status": "stable",
       "title": "Sidebar",
-      "description": "A composed sidebar shell for navigation and footer content.",
+      "description": "A composable application sidebar with collapsible navigation.",
       "docs": "/docs/components/sidebar",
       "root": [
-        ".sidebar"
+        ".sidebar-shell",
+        ".sidebar",
+        ".sidebar-inset"
       ],
       "registryDependencies": [
         "collapsible"
       ],
       "optionalDependencies": [
+        "avatar",
         "button",
-        "sheet"
+        "input",
+        "separator",
+        "sheet",
+        "skeleton",
+        "tooltip"
       ],
       "files": [
         {
@@ -4712,6 +4719,18 @@
       ],
       "examples": [
         "examples/sidebar.html"
+      ],
+      "behaviors": [
+        {
+          "path": "behaviors/core.js",
+          "target": "behaviors/core.js",
+          "kind": "support"
+        },
+        {
+          "path": "behaviors/sidebar.js",
+          "target": "behaviors/sidebar.js",
+          "kind": "entry"
+        }
       ]
     },
     {

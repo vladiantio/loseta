@@ -144,8 +144,9 @@ Nova-only until they are promoted.
   `:indeterminate`, `:focus-visible`, `[open]`, `inert`, `aria-invalid`,
   `aria-selected`, `aria-checked`, `aria-pressed`, `aria-current`,
   `aria-disabled`, `aria-expanded`, `aria-hidden`.
-- `data-highlighted` (active option), transient `data-copied` (copy feedback)
-  and `data-limited` on a toast beyond the stack cap are the only public
+- `data-highlighted` (active option), transient `data-copied` (copy feedback),
+  `data-limited` on a toast beyond the stack cap and sidebar
+  `data-state="expanded|collapsed"` on `.sidebar-shell` are the only public
   data-driven states beyond variant, size, orientation,
   spacing, fit and placement attributes. `data-duration`, `data-type` and
   `data-toast-limit` are toast configuration; `data-open-toast` and
@@ -170,10 +171,10 @@ Nova-only until they are promoted.
   `registry/behaviors/`, no package imports, no build step, no transpilation.
 - Markup is the source of truth at rest; behavior toggles ARIA, focus,
   `tabindex`, `hidden`, `inert`, `data-highlighted`, transient `data-copied` and
-  `data-limited`. No `data-state`, no new wrappers, no `innerHTML`. Toast is the
-  one module allowed to create DOM: it clones its authored
-  `[data-slot="toast-template"]` and `data-toast-icon` templates and fills text
-  or Nodes into them.
+  `data-limited`. No `data-state` except the documented sidebar shell, no new
+  wrappers, no `innerHTML`. Toast is the one module allowed to create DOM: it
+  clones its authored `[data-slot="toast-template"]` and `data-toast-icon`
+  templates and fills text or Nodes into them.
 - Entry modules call `init()` and self-initialize on import; support modules
   (`core.js`, `listbox.js`) export helpers and never auto-init. Guard SSR with
   `typeof document`.
@@ -192,10 +193,13 @@ Nova-only until they are promoted.
   `.component-preview`.
 
 Behavior-bearing items: the original fifteen plus calendar, carousel,
-resizable, questionnaire, message-scroller, tooltip and hover-card. Tooltip and
-hover-card share `hover-overlay.js`; message-scroller exports `mount(root)` for
-late-mounted lists. Input OTP, slider, scroll-area and sidebar stay CSS-only by
-design; do not add modules for them without revisiting the contract.
+resizable, questionnaire, message-scroller, tooltip, hover-card and sidebar.
+Tooltip and hover-card share `hover-overlay.js`; message-scroller and sidebar
+export `mount(root)` for late-mounted subtrees. Sidebar toggles trigger and rail,
+mirrors `data-state` to ARIA, persists in localStorage only with an id or
+`data-storage-key`, and binds Ctrl/Cmd+B to the focused or single shell. Input
+OTP, slider and scroll-area stay CSS-only by design; do not add modules for them
+without revisiting the contract.
 
 ## Generated files
 

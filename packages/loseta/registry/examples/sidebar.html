@@ -1,349 +1,681 @@
 <!-- Default -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 22rem">
+<div class="sidebar-shell" id="demo-sidebar-default" style="block-size: 36rem" data-collapsible="icon" data-state="expanded">
+  <aside class="sidebar" id="demo-sidebar-default-panel" aria-label="Application sidebar">
+    <header>
+      <ul data-slot="menu">
+  <li data-slot="menu-item">
+    <button type="button" data-slot="menu-button" data-size="lg" id="demo-sidebar-default-workspace">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+      <span style="display: grid; text-align: start; line-height: 1.15">
+        <span style="font-weight: 500">Acme Inc</span>
+        <span style="font-size: var(--text-xs); color: var(--muted-foreground)">Enterprise</span>
+      </span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </li>
+</ul>
+      <form role="search" style="position: relative">
+  <label class="sr-only" for="demo-sidebar-default-search">Search navigation</label>
+  <input class="input" data-slot="input" id="demo-sidebar-default-search" type="search" placeholder="Search..." style="padding-inline-start: 2rem">
+  <span aria-hidden="true" style="position: absolute; inset-block-start: 50%; inset-inline-start: 0.5rem; translate: 0 -50%; inline-size: 1rem; block-size: 1rem; opacity: 50%; pointer-events: none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+</form>
+    </header>
+    <section>
+      <nav data-slot="group" aria-labelledby="demo-sidebar-default-platform">
+        <header>
+          <h3 data-slot="group-label" id="demo-sidebar-default-platform">Platform</h3>
+        </header>
+        <ul data-slot="menu">
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Documentation</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+</li>
+        </ul>
+      </nav>
+      <hr class="separator" data-slot="separator">
+      <nav data-slot="group" aria-labelledby="demo-sidebar-default-projects">
+        <header>
+          <h3 data-slot="group-label" id="demo-sidebar-default-projects">Projects</h3>
+          <button type="button" data-slot="group-action" aria-label="Add project"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+        </header>
+        <ul data-slot="menu">
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Design Engineering</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Sales &amp; Marketing</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Travel</span></a>
+</li>
+        </ul>
+      </nav>
+    </section>
+    <footer>
+  <ul data-slot="menu">
+    <li data-slot="menu-item">
+      <button type="button" data-slot="menu-button" data-size="lg">
+        <span class="avatar" data-slot="icon" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23cbd5e1'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23475569'/%3E%3Cpath d='M10 64c0-12 10-22 22-22s22 10 22 22z' fill='%23475569'/%3E%3C/svg%3E" alt=""></span>
+        <span style="display: grid; text-align: start; line-height: 1.15">
+          <span style="font-weight: 500">Ada Lovelace</span>
+          <span style="font-size: var(--text-xs); color: var(--muted-foreground)">ada@example.com</span>
+        </span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </li>
+  </ul>
+</footer>
+    <button type="button" data-slot="sidebar-rail" aria-label="Toggle sidebar" tabindex="-1"></button>
+  </aside>
+<main class="sidebar-inset">
+  <header style="display: flex; align-items: center; gap: 0.75rem; min-block-size: 3rem; padding-inline: 1rem; border-block-end: 1px solid var(--border)">
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-slot="sidebar-trigger" aria-label="Toggle sidebar" aria-controls="demo-sidebar-default-panel" aria-expanded="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+    <span style="font-size: var(--text-sm); font-weight: 500">Overview</span>
+  </header>
+  <div style="display: grid; align-content: start; gap: 1rem; flex: 1 1 auto; padding: 1rem">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem">
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+    </div>
+    <div style="min-block-size: 12rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+  </div>
+</main>
+</div>
+
+<!-- Header -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 22rem">
   <header>
-    <span data-slot="brand">loseta</span>
+    <ul data-slot="menu">
+  <li data-slot="menu-item">
+    <button type="button" data-slot="menu-button" data-size="lg" id="demo-sidebar-header-workspace">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+      <span style="display: grid; text-align: start; line-height: 1.15">
+        <span style="font-weight: 500">Acme Inc</span>
+        <span style="font-size: var(--text-xs); color: var(--muted-foreground)">Enterprise</span>
+      </span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </li>
+</ul>
+    <form role="search" style="position: relative">
+  <label class="sr-only" for="demo-sidebar-header-search">Search navigation</label>
+  <input class="input" data-slot="input" id="demo-sidebar-header-search" type="search" placeholder="Search..." style="padding-inline-start: 2rem">
+  <span aria-hidden="true" style="position: absolute; inset-block-start: 50%; inset-inline-start: 0.5rem; translate: 0 -50%; inline-size: 1rem; block-size: 1rem; opacity: 50%; pointer-events: none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+</form>
   </header>
   <section>
-    <nav aria-label="Documentation">
-      <ul>
-        <li><a href="#" aria-current="page">Overview</a></li>
-        <li><a href="#">Installation</a></li>
-        <li>
-          <details class="collapsible" open>
-            <summary>
-              Components
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <ul>
-              <li><a href="#">Button</a></li>
-              <li><a href="#">Card</a></li>
-              <li><a href="#">Field</a></li>
-            </ul>
-          </details>
-        </li>
-        <li><a href="#">Styles</a></li>
+    <nav data-slot="group" aria-label="Application">
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+</li>
+      </ul>
+    </nav>
+  </section>
+</aside>
+
+<!-- Footer -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 22rem">
+  <header>
+    <ul data-slot="menu">
+      <li data-slot="menu-item">
+        <a href="#" data-slot="menu-button" data-size="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span style="font-weight: 500">Acme Inc</span></a>
+      </li>
+    </ul>
+  </header>
+  <section>
+    <nav data-slot="group" aria-label="Account">
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg><span>Overview</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Members</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg><span>Billing</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+</li>
       </ul>
     </nav>
   </section>
   <footer>
-    <span>v0.23.0</span>
-  </footer>
+  <ul data-slot="menu">
+    <li data-slot="menu-item">
+      <button type="button" data-slot="menu-button" data-size="lg">
+        <span class="avatar" data-slot="icon" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23cbd5e1'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23475569'/%3E%3Cpath d='M10 64c0-12 10-22 22-22s22 10 22 22z' fill='%23475569'/%3E%3C/svg%3E" alt=""></span>
+        <span style="display: grid; text-align: start; line-height: 1.15">
+          <span style="font-weight: 500">Ada Lovelace</span>
+          <span style="font-size: var(--text-xs); color: var(--muted-foreground)">ada@example.com</span>
+        </span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </li>
+  </ul>
+</footer>
 </aside>
 
-<!-- Groups -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 28rem">
+<!-- Group -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 24rem">
   <header>
-    <span data-slot="brand">Acme Inc</span>
+    <ul data-slot="menu">
+      <li data-slot="menu-item">
+        <a href="#" data-slot="menu-button" data-size="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span style="font-weight: 500">Acme Inc</span></a>
+      </li>
+    </ul>
   </header>
   <section>
-    <nav aria-labelledby="demo-sidebar-groups-platform">
-      <header>
-        <h3 id="demo-sidebar-groups-platform">Platform</h3>
-      </header>
-      <ul>
-        <li><a href="#" aria-current="page">Playground</a></li>
-        <li><a href="#">Models</a></li>
-        <li><a href="#">Documentation</a></li>
-        <li><a href="#">Settings</a></li>
+    <nav data-slot="group" aria-labelledby="demo-sidebar-group-platform">
+      <header><h3 data-slot="group-label" id="demo-sidebar-group-platform">Platform</h3></header>
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Documentation</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+</li>
       </ul>
     </nav>
-    <nav aria-labelledby="demo-sidebar-groups-projects">
-      <header>
-        <h3 id="demo-sidebar-groups-projects">Projects</h3>
-      </header>
-      <ul>
-        <li><a href="#">Design Engineering</a></li>
-        <li><a href="#">Sales &amp; Marketing</a></li>
-        <li><a href="#">Travel</a></li>
+    <nav data-slot="group" aria-labelledby="demo-sidebar-group-projects">
+      <header><h3 data-slot="group-label" id="demo-sidebar-group-projects">Projects</h3></header>
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Design Engineering</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Sales &amp; Marketing</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Travel</span></a>
+</li>
       </ul>
     </nav>
   </section>
-  <footer>
-    <span>v0.23.0</span>
-  </footer>
 </aside>
 
-<!-- With icons -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 24rem">
+<!-- Group Action -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 22rem">
   <header>
-    <span data-slot="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg> Acme Inc</span>
+    <ul data-slot="menu">
+      <li data-slot="menu-item">
+        <a href="#" data-slot="menu-button" data-size="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span style="font-weight: 500">Acme Inc</span></a>
+      </li>
+    </ul>
   </header>
   <section>
-    <nav aria-label="Application">
-      <ul>
-        <li><a href="#" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a></li>
-        <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a></li>
-        <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Documentation</span></a></li>
-        <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a></li>
-      </ul>
-    </nav>
-    <nav aria-label="Support">
-      <ul>
-        <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Support</span></a></li>
-        <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feedback</span></a></li>
-      </ul>
-    </nav>
-  </section>
-  <footer>
-    <span>MIT licensed</span>
-  </footer>
-</aside>
-
-<!-- Group action -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 24rem">
-  <header>
-    <span data-slot="brand">Acme Inc</span>
-  </header>
-  <section>
-    <nav aria-labelledby="demo-sidebar-group-action-projects">
+    <nav data-slot="group" aria-labelledby="demo-sidebar-group-action-projects">
       <header>
-        <h3 id="demo-sidebar-group-action-projects">Projects</h3>
+        <h3 data-slot="group-label" id="demo-sidebar-group-action-projects">Projects</h3>
         <button type="button" data-slot="group-action" aria-label="Add project"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
       </header>
-      <ul>
-        <li><a href="#" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Design Engineering</span></a></li>
-        <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Sales &amp; Marketing</span></a></li>
-        <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Travel</span></a></li>
-        <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Support</span></a></li>
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Design Engineering</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Sales &amp; Marketing</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Travel</span></a>
+</li>
       </ul>
     </nav>
   </section>
-  <footer>
-    <span>v0.23.0</span>
-  </footer>
 </aside>
 
-<!-- Collapsible groups -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 26rem">
-  <header>
-    <span data-slot="brand">Acme Inc</span>
-  </header>
+<!-- Menu -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 22rem">
   <section>
-    <details class="collapsible" open>
-      <summary data-slot="group-label">
-        Platform
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </summary>
-      <nav aria-label="Platform">
-        <ul>
-          <li><a href="#" aria-current="page">Playground</a></li>
-          <li><a href="#">Models</a></li>
-          <li><a href="#">Documentation</a></li>
-        </ul>
-      </nav>
-    </details>
-    <details class="collapsible">
-      <summary data-slot="group-label">
-        Projects
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </summary>
-      <nav aria-label="Projects">
-        <ul>
-          <li><a href="#">Design Engineering</a></li>
-          <li><a href="#">Sales &amp; Marketing</a></li>
-          <li><a href="#">Travel</a></li>
-        </ul>
-      </nav>
-    </details>
+    <nav data-slot="group" aria-label="Application">
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Documentation</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span>Support</span></a>
+</li>
+      </ul>
+    </nav>
   </section>
-  <footer>
-    <span>v0.23.0</span>
-  </footer>
 </aside>
 
-<!-- Nested menu -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 26rem">
+<!-- Menu Action -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 22rem">
+  <section>
+    <nav data-slot="group" aria-labelledby="demo-sidebar-menu-action-projects">
+      <header><h3 data-slot="group-label" id="demo-sidebar-menu-action-projects">Projects</h3></header>
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Design Engineering</span></a>
+  <button type="button" data-slot="menu-action" aria-label="More actions for Design Engineering"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Sales &amp; Marketing</span></a>
+  <button type="button" data-slot="menu-action" aria-label="More actions for Sales &amp; Marketing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Travel</span></a>
+  <button type="button" data-slot="menu-action" aria-label="More actions for Travel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+</li>
+      </ul>
+    </nav>
+  </section>
+</aside>
+
+<!-- Menu Collapsible -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 26rem">
   <header>
-    <span data-slot="brand">Documentation</span>
+    <ul data-slot="menu">
+      <li data-slot="menu-item">
+        <a href="#" data-slot="menu-button" data-size="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span style="font-weight: 500">Documentation</span></a>
+      </li>
+    </ul>
   </header>
   <section>
-    <nav aria-label="Documentation">
-      <ul>
-        <li><a href="#">Getting started</a></li>
-        <li>
+    <nav data-slot="group" aria-label="Documentation">
+      <ul data-slot="menu">
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Getting started</span></a></li>
+        <li data-slot="menu-item">
           <details class="collapsible" open>
-            <summary>
-              Build your application
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <ul>
-              <li><a href="#">Routing</a></li>
-              <li><a href="#" aria-current="page">Data fetching</a></li>
-              <li><a href="#">Rendering</a></li>
-              <li><a href="#">Caching</a></li>
+            <summary data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Build your application</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul data-slot="menu-sub">
+              <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">Routing</a></li>
+              <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button" aria-current="page">Data fetching</a></li>
+              <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">Rendering</a></li>
             </ul>
           </details>
         </li>
-        <li>
+        <li data-slot="menu-item">
           <details class="collapsible">
-            <summary>
-              API reference
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <ul>
-              <li><a href="#">Components</a></li>
-              <li><a href="#">File conventions</a></li>
-              <li><a href="#">Functions</a></li>
+            <summary data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>API reference</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul data-slot="menu-sub">
+              <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">Components</a></li>
+              <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">File conventions</a></li>
+              <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">Functions</a></li>
             </ul>
           </details>
         </li>
-        <li><a href="#">Architecture</a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg><span>Architecture</span></a></li>
       </ul>
     </nav>
   </section>
   <footer>
-    <span>v0.23.0</span>
-  </footer>
+  <ul data-slot="menu">
+    <li data-slot="menu-item">
+      <button type="button" data-slot="menu-button" data-size="lg">
+        <span class="avatar" data-slot="icon" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23cbd5e1'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23475569'/%3E%3Cpath d='M10 64c0-12 10-22 22-22s22 10 22 22z' fill='%23475569'/%3E%3C/svg%3E" alt=""></span>
+        <span style="display: grid; text-align: start; line-height: 1.15">
+          <span style="font-weight: 500">Ada Lovelace</span>
+          <span style="font-size: var(--text-xs); color: var(--muted-foreground)">ada@example.com</span>
+        </span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </li>
+  </ul>
+</footer>
 </aside>
 
-<!-- Sub menu -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 24rem">
+<!-- Menu Sub -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 24rem">
   <header>
-    <span data-slot="brand">Documentation</span>
+    <ul data-slot="menu">
+      <li data-slot="menu-item">
+        <a href="#" data-slot="menu-button" data-size="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span style="font-weight: 500">Documentation</span></a>
+      </li>
+    </ul>
   </header>
   <section>
-    <nav aria-label="Documentation">
-      <ul>
-        <li>
-          <a href="#">Getting started</a>
-          <ul>
-            <li><a href="#">Installation</a></li>
-            <li><a href="#">Project structure</a></li>
+    <nav data-slot="group" aria-label="Documentation">
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+          <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Getting started</span></a>
+          <ul data-slot="menu-sub">
+            <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">Installation</a></li>
+            <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">Project structure</a></li>
           </ul>
         </li>
-        <li>
-          <a href="#">Build your application</a>
-          <ul>
-            <li><a href="#">Routing</a></li>
-            <li><a href="#" aria-current="page">Data fetching</a></li>
-            <li><a href="#">Rendering</a></li>
+        <li data-slot="menu-item">
+          <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Build your application</span></a>
+          <ul data-slot="menu-sub">
+            <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">Routing</a></li>
+            <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button" aria-current="page">Data fetching</a></li>
+            <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">Rendering</a></li>
           </ul>
         </li>
-        <li><a href="#">Architecture</a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg><span>Architecture</span></a></li>
       </ul>
     </nav>
   </section>
-  <footer>
-    <span>v0.23.0</span>
-  </footer>
 </aside>
 
-<!-- Badges -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 24rem">
+<!-- Menu Badge -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 22rem">
+  <section>
+    <nav data-slot="group" aria-labelledby="demo-sidebar-menu-badge-projects">
+      <header><h3 data-slot="group-label" id="demo-sidebar-menu-badge-projects">Projects</h3></header>
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Design Engineering</span></a>
+  <span data-slot="menu-badge">24</span>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Sales &amp; Marketing</span></a>
+  <span data-slot="menu-badge">12</span>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Travel</span></a>
+  <span data-slot="menu-badge">3</span>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Support</span></a>
+  <span data-slot="menu-badge">21</span>
+</li>
+      </ul>
+    </nav>
+  </section>
+</aside>
+
+<!-- Group Collapsible -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 26rem">
   <header>
-    <span data-slot="brand">Acme Inc</span>
+    <ul data-slot="menu">
+      <li data-slot="menu-item">
+        <a href="#" data-slot="menu-button" data-size="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span style="font-weight: 500">Acme Inc</span></a>
+      </li>
+    </ul>
   </header>
   <section>
-    <nav aria-labelledby="demo-sidebar-badges-projects">
-      <header>
-        <h3 id="demo-sidebar-badges-projects">Projects</h3>
-      </header>
-      <ul>
-        <li><a href="#" aria-current="page">Design Engineering</a><span data-slot="menu-badge">24</span></li>
-        <li><a href="#">Sales &amp; Marketing</a><span data-slot="menu-badge">12</span></li>
-        <li><a href="#">Travel</a><span data-slot="menu-badge">3</span></li>
-        <li><a href="#">Support</a><span data-slot="menu-badge">21</span></li>
-        <li><a href="#">Feedback</a><span data-slot="menu-badge">8</span></li>
-      </ul>
+    <nav data-slot="group" aria-label="Platform">
+      <details class="collapsible" open>
+        <summary data-slot="group-label">Platform <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul data-slot="menu">
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Documentation</span></a>
+</li>
+        </ul>
+      </details>
+    </nav>
+    <nav data-slot="group" aria-label="Projects">
+      <details class="collapsible">
+        <summary data-slot="group-label">Projects <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <ul data-slot="menu">
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Design Engineering</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Sales &amp; Marketing</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Travel</span></a>
+</li>
+        </ul>
+      </details>
     </nav>
   </section>
-  <footer>
-    <span>v0.23.0</span>
-  </footer>
 </aside>
 
-<!-- Actions -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 24rem">
-  <header>
-    <span data-slot="brand">Acme Inc</span>
+<!-- Icon -->
+<div class="sidebar-shell" id="demo-sidebar-icon" style="block-size: 26rem" data-collapsible="icon" data-state="collapsed">
+  <aside class="sidebar" id="demo-sidebar-icon-panel" aria-label="Application sidebar">
+    <header>
+      <ul data-slot="menu">
+  <li data-slot="menu-item">
+    <button type="button" data-slot="menu-button" data-size="lg" id="demo-sidebar-icon-workspace">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+      <span style="display: grid; text-align: start; line-height: 1.15">
+        <span style="font-weight: 500">Acme Inc</span>
+        <span style="font-size: var(--text-xs); color: var(--muted-foreground)">Enterprise</span>
+      </span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </li>
+</ul>
+    </header>
+    <section>
+      <nav data-slot="group" aria-labelledby="demo-sidebar-icon-platform">
+        <header><h3 data-slot="group-label" id="demo-sidebar-icon-platform">Platform</h3></header>
+        <ul data-slot="menu">
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page" class="tooltip" data-tooltip="Playground" data-side="inline-end"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" class="tooltip" data-tooltip="Models" data-side="inline-end"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" class="tooltip" data-tooltip="Documentation" data-side="inline-end"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Documentation</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" class="tooltip" data-tooltip="Settings" data-side="inline-end"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+</li>
+        </ul>
+      </nav>
+      <nav data-slot="group" aria-labelledby="demo-sidebar-icon-projects">
+        <header><h3 data-slot="group-label" id="demo-sidebar-icon-projects">Projects</h3></header>
+        <ul data-slot="menu">
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" class="tooltip" data-tooltip="Design Engineering" data-side="inline-end"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Design Engineering</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" class="tooltip" data-tooltip="Sales &amp; Marketing" data-side="inline-end"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Sales &amp; Marketing</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" class="tooltip" data-tooltip="Travel" data-side="inline-end"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Travel</span></a>
+</li>
+        </ul>
+      </nav>
+    </section>
+    <footer>
+  <ul data-slot="menu">
+    <li data-slot="menu-item">
+      <button type="button" data-slot="menu-button" data-size="lg">
+        <span class="avatar" data-slot="icon" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23cbd5e1'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23475569'/%3E%3Cpath d='M10 64c0-12 10-22 22-22s22 10 22 22z' fill='%23475569'/%3E%3C/svg%3E" alt=""></span>
+        <span style="display: grid; text-align: start; line-height: 1.15">
+          <span style="font-weight: 500">Ada Lovelace</span>
+          <span style="font-size: var(--text-xs); color: var(--muted-foreground)">ada@example.com</span>
+        </span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </li>
+  </ul>
+</footer>
+    <button type="button" data-slot="sidebar-rail" aria-label="Toggle sidebar" tabindex="-1"></button>
+  </aside>
+<main class="sidebar-inset">
+  <header style="display: flex; align-items: center; gap: 0.75rem; min-block-size: 3rem; padding-inline: 1rem; border-block-end: 1px solid var(--border)">
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-slot="sidebar-trigger" aria-label="Toggle sidebar" aria-controls="demo-sidebar-icon-panel" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+    <span style="font-size: var(--text-sm); font-weight: 500">Overview</span>
   </header>
-  <section>
-    <nav aria-labelledby="demo-sidebar-actions-projects">
-      <header>
-        <h3 id="demo-sidebar-actions-projects">Projects</h3>
-      </header>
-      <ul>
-        <li>
-          <a href="#" aria-current="page">Design Engineering</a>
-          <button type="button" data-slot="menu-action" aria-label="More actions for Design Engineering"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-        </li>
-        <li>
-          <a href="#">Sales &amp; Marketing</a>
-          <button type="button" data-slot="menu-action" aria-label="More actions for Sales &amp; Marketing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-        </li>
-        <li>
-          <a href="#">Travel</a>
-          <button type="button" data-slot="menu-action" aria-label="More actions for Travel"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-        </li>
-      </ul>
-    </nav>
-  </section>
-  <footer>
-    <span>v0.23.0</span>
-  </footer>
-</aside>
+  <div style="display: grid; align-content: start; gap: 1rem; flex: 1 1 auto; padding: 1rem">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem">
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+    </div>
+    <div style="min-block-size: 12rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+  </div>
+</main>
+</div>
 
-<!-- Header and footer -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 22rem">
-  <header>
-    <a href="#" data-slot="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span>Acme Inc</span></a>
+<!-- Floating -->
+<div class="sidebar-shell" id="demo-sidebar-floating" style="block-size: 28rem" data-collapsible="offcanvas" data-variant="floating" data-state="expanded">
+  <aside class="sidebar" id="demo-sidebar-floating-panel" aria-label="Application sidebar">
+    <header>
+      <ul data-slot="menu">
+  <li data-slot="menu-item">
+    <button type="button" data-slot="menu-button" data-size="lg" id="demo-sidebar-floating-workspace">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+      <span style="display: grid; text-align: start; line-height: 1.15">
+        <span style="font-weight: 500">Acme Inc</span>
+        <span style="font-size: var(--text-xs); color: var(--muted-foreground)">Enterprise</span>
+      </span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </li>
+</ul>
+    </header>
+    <section>
+      <nav data-slot="group" aria-label="Application">
+        <ul data-slot="menu">
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Documentation</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+</li>
+        </ul>
+      </nav>
+    </section>
+    <footer>
+  <ul data-slot="menu">
+    <li data-slot="menu-item">
+      <button type="button" data-slot="menu-button" data-size="lg">
+        <span class="avatar" data-slot="icon" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23cbd5e1'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23475569'/%3E%3Cpath d='M10 64c0-12 10-22 22-22s22 10 22 22z' fill='%23475569'/%3E%3C/svg%3E" alt=""></span>
+        <span style="display: grid; text-align: start; line-height: 1.15">
+          <span style="font-weight: 500">Ada Lovelace</span>
+          <span style="font-size: var(--text-xs); color: var(--muted-foreground)">ada@example.com</span>
+        </span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </li>
+  </ul>
+</footer>
+    <button type="button" data-slot="sidebar-rail" aria-label="Toggle sidebar" tabindex="-1"></button>
+  </aside>
+<main class="sidebar-inset">
+  <header style="display: flex; align-items: center; gap: 0.75rem; min-block-size: 3rem; padding-inline: 1rem; border-block-end: 1px solid var(--border)">
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-slot="sidebar-trigger" aria-label="Toggle sidebar" aria-controls="demo-sidebar-floating-panel" aria-expanded="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+    <span style="font-size: var(--text-sm); font-weight: 500">Overview</span>
   </header>
-  <section>
-    <nav aria-label="Account">
-      <ul>
-        <li><a href="#" aria-current="page">Overview</a></li>
-        <li><a href="#">Members</a></li>
-        <li><a href="#">Billing</a></li>
-        <li><a href="#">Settings</a></li>
-      </ul>
-    </nav>
-  </section>
-  <footer>
-    <span data-slot="brand">Ada Lovelace</span>
-    <span>ada@example.com</span>
-  </footer>
-</aside>
+  <div style="display: grid; align-content: start; gap: 1rem; flex: 1 1 auto; padding: 1rem">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem">
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+    </div>
+    <div style="min-block-size: 12rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+  </div>
+</main>
+</div>
 
-<!-- Scrollable content -->
-<aside class="sidebar" aria-label="Sidebar" style="height: 16rem">
-  <header>
-    <span data-slot="brand">Components</span>
+<!-- Inset -->
+<div class="sidebar-shell" id="demo-sidebar-inset" style="block-size: 28rem" data-collapsible="offcanvas" data-variant="inset" data-state="expanded">
+  <aside class="sidebar" id="demo-sidebar-inset-panel" aria-label="Application sidebar">
+    <header>
+      <ul data-slot="menu">
+  <li data-slot="menu-item">
+    <button type="button" data-slot="menu-button" data-size="lg" id="demo-sidebar-inset-workspace">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg>
+      <span style="display: grid; text-align: start; line-height: 1.15">
+        <span style="font-weight: 500">Acme Inc</span>
+        <span style="font-size: var(--text-xs); color: var(--muted-foreground)">Enterprise</span>
+      </span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </li>
+</ul>
+    </header>
+    <section>
+      <nav data-slot="group" aria-label="Application">
+        <ul data-slot="menu">
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg><span>Dashboard</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Analytics</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Customers</span></a>
+</li>
+          <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+</li>
+        </ul>
+      </nav>
+    </section>
+    <footer>
+  <ul data-slot="menu">
+    <li data-slot="menu-item">
+      <button type="button" data-slot="menu-button" data-size="lg">
+        <span class="avatar" data-slot="icon" aria-hidden="true"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23cbd5e1'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23475569'/%3E%3Cpath d='M10 64c0-12 10-22 22-22s22 10 22 22z' fill='%23475569'/%3E%3C/svg%3E" alt=""></span>
+        <span style="display: grid; text-align: start; line-height: 1.15">
+          <span style="font-weight: 500">Ada Lovelace</span>
+          <span style="font-size: var(--text-xs); color: var(--muted-foreground)">ada@example.com</span>
+        </span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </li>
+  </ul>
+</footer>
+    <button type="button" data-slot="sidebar-rail" aria-label="Toggle sidebar" tabindex="-1"></button>
+  </aside>
+<main class="sidebar-inset">
+  <header style="display: flex; align-items: center; gap: 0.75rem; min-block-size: 3rem; padding-inline: 1rem; border-block-end: 1px solid var(--border)">
+    <button type="button" class="btn" data-variant="ghost" data-size="icon-sm" data-slot="sidebar-trigger" aria-label="Toggle sidebar" aria-controls="demo-sidebar-inset-panel" aria-expanded="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button>
+    <span style="font-size: var(--text-sm); font-weight: 500">Overview</span>
   </header>
-  <section tabindex="0" aria-label="Component navigation">
-    <nav aria-label="Components">
-      <ul>
-        <li><a href="#" aria-current="page">Alert</a></li>
-        <li><a href="#">Avatar</a></li>
-        <li><a href="#">Badge</a></li>
-        <li><a href="#">Button</a></li>
-        <li><a href="#">Card</a></li>
-        <li><a href="#">Checkbox</a></li>
-        <li><a href="#">Dialog</a></li>
-        <li><a href="#">Field</a></li>
-        <li><a href="#">Input</a></li>
-        <li><a href="#">Progress</a></li>
-        <li><a href="#">Select</a></li>
-        <li><a href="#">Sidebar</a></li>
-        <li><a href="#">Table</a></li>
-        <li><a href="#">Tabs</a></li>
-        <li><a href="#">Textarea</a></li>
-        <li><a href="#">Toast</a></li>
-      </ul>
-    </nav>
-  </section>
-  <footer>
-    <span>16 components</span>
-  </footer>
-</aside>
+  <div style="display: grid; align-content: start; gap: 1rem; flex: 1 1 auto; padding: 1rem">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem">
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+      <div style="block-size: 5rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+    </div>
+    <div style="min-block-size: 12rem; border-radius: var(--radius-lg); background-color: color-mix(in oklab, var(--muted) 50%, transparent)"></div>
+  </div>
+</main>
+</div>
 
 <!-- Mobile -->
 <button type="button" class="btn" data-variant="outline" data-open-dialog="demo-sidebar-mobile" aria-haspopup="dialog" aria-controls="demo-sidebar-mobile" aria-expanded="false">
   Open navigation
 </button>
 
-<dialog class="sheet" id="demo-sidebar-mobile" data-side="inline-start" data-size="sm" aria-labelledby="demo-sidebar-mobile-brand">
+<dialog class="sheet" id="demo-sidebar-mobile" data-side="inline-start" data-size="sm" style="--sheet-width: var(--sidebar-mobile-width)" aria-labelledby="demo-sidebar-mobile-brand">
   <div data-slot="sheet-content">
-    <aside class="sidebar" aria-label="Mobile navigation" style="width: 100%; border-inline-end-width: 0">
+    <aside class="sidebar" aria-label="Mobile navigation" style="inline-size: 100%; border-inline-end-width: 0">
       <header>
         <h3 data-slot="brand" id="demo-sidebar-mobile-brand">Acme Inc</h3>
         <form method="dialog" style="margin-inline-start: auto">
@@ -351,57 +683,100 @@
         </form>
       </header>
       <section>
-        <nav aria-label="Application">
-          <ul>
-            <li><a href="#" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a></li>
-            <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a></li>
-            <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Documentation</span></a></li>
-            <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a></li>
+        <nav data-slot="group" aria-label="Application">
+          <ul data-slot="menu">
+            <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>Playground</span></a>
+</li>
+            <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Models</span></a>
+</li>
+            <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>Documentation</span></a>
+</li>
+            <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span></a>
+</li>
           </ul>
         </nav>
       </section>
-      <footer>
-        <span>v0.23.0</span>
-      </footer>
+      <footer><span>v0.23.0</span></footer>
     </aside>
   </div>
 </dialog>
 
 <!-- Right-to-left -->
-<aside class="sidebar" dir="rtl" lang="ar" aria-label="الشريط الجانبي" style="height: 26rem">
+<aside class="sidebar" dir="rtl" lang="ar" aria-label="الشريط الجانبي" style="block-size: 26rem">
   <header>
-    <span data-slot="brand">شركة أكمي</span>
+    <ul data-slot="menu">
+      <li data-slot="menu-item">
+        <a href="#" data-slot="menu-button" data-size="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span style="font-weight: 500">شركة أكمي</span></a>
+      </li>
+    </ul>
   </header>
   <section>
-    <nav aria-labelledby="demo-sidebar-rtl-platform">
+    <nav data-slot="group" aria-labelledby="demo-sidebar-rtl-platform">
       <header>
-        <h3 id="demo-sidebar-rtl-platform">المنصة</h3>
+        <h3 data-slot="group-label" id="demo-sidebar-rtl-platform">المنصة</h3>
         <button type="button" data-slot="group-action" aria-label="إضافة مشروع"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
       </header>
-      <ul>
-        <li><a href="#" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>ملعب</span></a></li>
-        <li><a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>النماذج</span></a></li>
-        <li>
+      <ul data-slot="menu">
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button" aria-current="page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg><span>ملعب</span></a>
+</li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="inline-start"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>النماذج</span></a>
+</li>
+        <li data-slot="menu-item">
           <details class="collapsible" open>
-            <summary>
-              التوثيق
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </summary>
-            <ul>
-              <li><a href="#">مقدمة</a></li>
-              <li><a href="#">ابدأ</a></li>
-              <li><a href="#">الدروس</a></li>
+            <summary data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span>التوثيق</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul data-slot="menu-sub">
+              <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">مقدمة</a></li>
+              <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">ابدأ</a></li>
+              <li data-slot="menu-sub-item"><a href="#" data-slot="menu-sub-button">الدروس</a></li>
             </ul>
           </details>
         </li>
-        <li>
-          <a href="#"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>هندسة التصميم</span></a>
-          <span data-slot="menu-badge">٣</span>
-        </li>
+        <li data-slot="menu-item">
+  <a href="#" data-slot="menu-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>هندسة التصميم</span></a>
+  <span data-slot="menu-badge">٣</span>
+</li>
       </ul>
     </nav>
   </section>
-  <footer>
-    <span>الإصدار 0.23.0</span>
-  </footer>
+  <footer><span>الإصدار 0.23.0</span></footer>
+</aside>
+
+<!-- Scrollable content -->
+<aside class="sidebar" aria-label="Sidebar" style="block-size: 16rem">
+  <header>
+    <ul data-slot="menu">
+      <li data-slot="menu-item">
+        <a href="#" data-slot="menu-button" data-size="lg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></svg><span style="font-weight: 500">Components</span></a>
+      </li>
+    </ul>
+  </header>
+  <section tabindex="0" aria-label="Component navigation">
+    <nav data-slot="group" aria-label="Components">
+      <ul data-slot="menu">
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button" aria-current="page"><span>Alert</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Avatar</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Badge</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Button</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Card</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Checkbox</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Dialog</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Field</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Input</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Progress</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Select</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Sidebar</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Table</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Tabs</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Textarea</span></a></li>
+        <li data-slot="menu-item"><a href="#" data-slot="menu-button"><span>Toast</span></a></li>
+      </ul>
+    </nav>
+  </section>
+  <footer><span>16 components</span></footer>
 </aside>

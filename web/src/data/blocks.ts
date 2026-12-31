@@ -53,7 +53,7 @@ export const blocks = [
     html: sidebar01Html,
     wide: true,
     notes: [
-      "Sidebar is CSS-only. The disclosure groups use native details and summary elements.",
+      "Sidebar is CSS-first. The disclosure groups use native details and summary elements; wrapping the panel in a .sidebar-shell enables the shipped collapse behavior.",
       "Keep aria-current synchronized with the consumer's route. A mobile sheet can be composed with the shipped dialog behavior.",
       "The preview uses a fixed height for demonstration; consumers own the surrounding application shell."
     ]

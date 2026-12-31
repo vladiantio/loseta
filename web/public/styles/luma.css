@@ -3566,6 +3566,68 @@
     }
   }
 }
+/* Slider */
+@layer loseta.style {
+  .slider {
+    --slider-thumb-size: 1.5rem;
+    --slider-thumb-width: 1.5rem;
+    --slider-thumb-height: 1rem;
+
+    &[data-orientation='vertical'] {
+      --slider-thumb-width: 1rem;
+      --slider-thumb-height: 1.5rem;
+    }
+
+    &[data-orientation='vertical'] > [data-slot='control'] {
+      min-block-size: 10rem;
+    }
+
+    [data-slot='track'] {
+      border-radius: var(--radius-full);
+      background-color: color-mix(in oklab, var(--input) 90%, transparent);
+    }
+
+    &:not([data-orientation='vertical']) [data-slot='track'] {
+      block-size: 0.5rem;
+    }
+
+    &[data-orientation='vertical'] [data-slot='track'] {
+      inline-size: 0.5rem;
+    }
+
+    [data-slot='range'] {
+      background-color: var(--primary);
+    }
+
+    [data-slot='thumb'] {
+      inline-size: var(--slider-thumb-width);
+      block-size: var(--slider-thumb-height);
+      border-radius: var(--radius-full);
+      background-color: light-dark(var(--background), var(--foreground));
+      box-shadow:
+        0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+        var(--shadow-md);
+      transition-property: color, box-shadow, background-color;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+
+      &::after {
+        position: absolute;
+        inset-block: -0.5rem;
+        inset-inline: -0.5rem;
+        content: '';
+      }
+
+      &:hover,
+      &:focus-visible,
+      &:active {
+        box-shadow:
+          0 0 0 4px color-mix(in oklab, var(--ring) 30%, transparent),
+          var(--shadow-md);
+      }
+    }
+  }
+}
 /* Select */
 @layer loseta.style {
   .select {

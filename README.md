@@ -70,33 +70,35 @@ Load it once per page:
   the same copy-paste ownership; `--no-behavior` keeps the CSS-only install.
   The docs run the shipped modules directly.
 
-The v1 registry includes 62 stable components: accordion, alert, alert-dialog,
+The v1 registry includes 63 stable components: accordion, alert, alert-dialog,
 aspect-ratio, attachment, avatar, badge, breadcrumb, bubble, button,
 button-group, calendar, card, carousel, chart, checkbox, code-block,
 collapsible, combobox, command, context-menu, dialog, drawer, dropdown-menu,
 empty, field, hover-card, input, input-group, input-otp, item, kbd, label,
 marker, menubar, message, message-scroller, native-select, native-slider,
 navigation-menu, pagination, popover, progress, questionnaire, radio,
-resizable, scroll-area, select, separator, sheet, sidebar, skeleton, spinner,
-switch, table, tabs, textarea, toast, toggle, toggle-group, tooltip and trace.
+resizable, scroll-area, select, separator, sheet, sidebar, skeleton, slider,
+spinner, switch, table, tabs, textarea, toast, toggle, toggle-group, tooltip
+and trace.
 
 No experimental components ship in this release. The experimental pipeline,
 CLI flag and Nova-only rule remain for future items.
 
 ## Behavior
 
-Twenty-three stable components ship a behavior module: the original fifteen
+Twenty-four stable components ship a behavior module: the original fifteen
 (dialog, alert-dialog, sheet, drawer, popover, dropdown-menu, context-menu,
 menubar, navigation-menu, tabs, select, combobox, command, toast and code-block)
-plus calendar, carousel, resizable, questionnaire, message-scroller, tooltip,
-hover-card and sidebar. Tooltip and hover-card share `hover-overlay.js`. Sidebar
+plus calendar, carousel, resizable, slider, questionnaire, message-scroller,
+tooltip, hover-card and sidebar. Tooltip and hover-card share
+`hover-overlay.js`. Sidebar
 toggles through its trigger or rail, mirrors `data-state` to ARIA, persists in
 localStorage when the shell has an `id` or `data-storage-key`, and binds
 Ctrl/Cmd+B to the focused or only shell. The modules are
 plain ESM with JSDoc types, no dependencies and no build step; they
 self-initialize on import and expose `init(root)` for scoped mounts. Selection
-widgets, calendar, carousel, resizable, questionnaire and message-scroller
-dispatch `change`; overlays and toasts dispatch `toggle`; toasts also dispatch
+widgets, calendar, carousel, resizable, slider, questionnaire and
+message-scroller dispatch `change`; overlays and toasts dispatch `toggle`; toasts also dispatch
 `dismiss`. Toast is the only module that creates DOM: the `.toaster` gains
 `addToast`, `updateToast`, `closeToast` and `promiseToast`, and the manager
 clones the authored toast and status-icon templates. The stack caps at
@@ -109,7 +111,9 @@ exception with `data-state="expanded|collapsed"` on `.sidebar-shell`.
 Calendar reads `data-selection`, `data-min`, `data-max`, `data-unavailable`,
 `data-month` and `data-date`. Carousel has no autoplay or loop; resizable
 handles any number of adjacent panel pairs with percentage constraints and
-hidden two-axis corner drags where nested handles meet; questionnaire leaves
+hidden two-axis corner drags where nested handles meet; slider supports single
+or multiple ordered thumbs, horizontal or vertical orientation, pointer and
+keyboard input, RTL and `change` with `detail.values`; questionnaire leaves
 validation and completion app-owned; message-scroller uses one scoped
 `MutationObserver` on the message content. Three components are CSS-only by
 design: input-otp (one native field), native-slider (native range) and

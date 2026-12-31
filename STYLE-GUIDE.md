@@ -302,6 +302,26 @@ the batch, not a per-item guess.
   cursors; each style owns the visible `::after` bar width, thickness, radius
   and muted color for both axes.
 
+### Slider
+
+The custom Slider mirrors the shadcn Base UI anatomy and per-style values.
+Track and thumb use these measurements; the range is `--primary` in every
+style, and vertical sliders keep a `10rem` minimum block size.
+
+| Style | Track | Thumb | Border and ring |
+| --- | --- | --- | --- |
+| Nova | `0.25rem`, full radius, `--muted` | `0.75rem`, full radius | `--ring` border, 3px `--ring`/50 on hover and focus |
+| Vega | `0.375rem`, full radius, `--muted` | `1rem`, full radius | `--primary` border, `--shadow-sm`, 4px `--ring`/50 |
+| Maia | `0.75rem`, `--radius-4xl`, `--muted` | `1rem`, `--radius-4xl` | `--primary` border, `--shadow-sm`, 4px `--ring`/50 |
+| Lyra | `0.25rem`, square, `--muted` | `0.75rem`, square | `--ring` border, 1px `--ring`/50 |
+| Mira | `0.25rem`, `--radius-md`, `--muted` | `0.75rem`, `--radius-md` | `--ring` border, 2px `--ring`/30 |
+| Luma | `0.5rem`, full radius, `--input`/90 | `1.5rem × 1rem`, full radius | `--foreground`/10 ring, `--shadow-md`, 4px `--ring`/30 |
+| Sera | `0.125rem`, square, `--input`/50 | `0.75rem`, square, `--primary` | none, 2px `--ring`/30 |
+| Rhea | `0.25rem`, `--radius-2xl`, `--input`/90 | `1rem`, `--radius-2xl` | `--foreground`/10 ring, `--shadow-md`, 4px `--ring`/30 |
+
+Luma swaps its thumb to `1rem × 1.5rem` for vertical sliders. Every style
+extends the thumb pointer target by `0.5rem` on each side with a pseudo-element.
+
 ### Sera
 
 - Uppercase card, dialog, alert-dialog, badge, heading and listbox label text
@@ -384,6 +404,7 @@ the batch, not a per-item guess.
 | `separator` | Line | — |
 | `sheet` | Surface, overlay | `dialog`, `drawer` |
 | `sidebar` | Surface, row | `card`, `navigation-menu` |
+| `slider` | Field, control | `progress`, `switch` |
 | `native-slider` | Field, control | `progress`, `switch` |
 | `spinner` | Indicator | — |
 | `toast` | Surface | `alert`, `card` |

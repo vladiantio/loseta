@@ -16,6 +16,7 @@ import { itemExamples } from "./item";
 import { kbdExamples } from "./kbd";
 import { labelExamples } from "./label";
 import { nativeSelectExamples } from "./native-select";
+import { sliderExamples } from "./slider";
 import { popoverExamples } from "./popover";
 import { radioExamples } from "./radio";
 import { skeletonExamples } from "./skeleton";
@@ -111,6 +112,7 @@ export const examples: Record<string, Example[]> = {
   "input-otp": inputOtpExamples,
   "scroll-area": scrollAreaExamples,
   "native-slider": nativeSliderExamples,
+  slider: sliderExamples,
   select: selectExamples,
   combobox: comboboxExamples,
   command: commandExamples,

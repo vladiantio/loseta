@@ -76,6 +76,17 @@ const onClick = async (event: MouseEvent): Promise<void> => {
   }
 };
 
+const onSliderChange = (event: Event): void => {
+  const target = event.target;
+  if (!(target instanceof Element) || !target.matches(".slider")) return;
+  const wrapper = target.closest("[data-demo-slider]");
+  const output = wrapper?.querySelector("[data-demo-slider-values]");
+  const detail = (event as CustomEvent<{ values?: number[] }>).detail;
+  if (output instanceof HTMLElement && Array.isArray(detail?.values)) {
+    output.textContent = detail.values.join(", ");
+  }
+};
+
 let mounted = false;
 
 /** Demo-only interactions. Registered once; the docs client never re-mounts it. */
@@ -83,6 +94,7 @@ export function mountDemo(): void {
   if (mounted) return;
   mounted = true;
   document.addEventListener("click", onClick);
+  document.addEventListener("change", onSliderChange);
   document.addEventListener("astro:page-load", () => {
     refreshIndeterminateCheckboxes();
   });

@@ -193,9 +193,10 @@ Nova-only until they are promoted.
   `.component-preview`.
 
 Behavior-bearing items: the original fifteen plus calendar, carousel,
-resizable, questionnaire, message-scroller, tooltip, hover-card and sidebar.
-Tooltip and hover-card share `hover-overlay.js`; message-scroller and sidebar
-export `mount(root)` for late-mounted subtrees. Sidebar toggles trigger and rail,
+resizable, slider, questionnaire, message-scroller, tooltip, hover-card and
+sidebar. Tooltip and hover-card share `hover-overlay.js`; message-scroller,
+sidebar, resizable and slider export `mount(root)` for late-mounted subtrees.
+Sidebar toggles trigger and rail,
 mirrors `data-state` to ARIA, persists in localStorage only with an id or
 `data-storage-key`, and binds Ctrl/Cmd+B to the focused or single shell. Input
 OTP, native-slider and scroll-area stay CSS-only by design; do not add modules

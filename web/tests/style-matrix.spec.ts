@@ -272,6 +272,36 @@ const cases: StyleCase[] = [
     }
   },
   {
+    id: "slider",
+    selector: ".docs-preview .slider > [data-slot='control']",
+    property: "height",
+    values: {
+      nova: "12px",
+      vega: "16px",
+      maia: "16px",
+      lyra: "12px",
+      mira: "12px",
+      luma: "16px",
+      sera: "12px",
+      rhea: "16px"
+    }
+  },
+  {
+    id: "slider",
+    selector: ".docs-preview .slider [data-slot='thumb']",
+    property: "width",
+    values: {
+      nova: "12px",
+      vega: "16px",
+      maia: "16px",
+      lyra: "12px",
+      mira: "12px",
+      luma: "24px",
+      sera: "12px",
+      rhea: "16px"
+    }
+  },
+  {
     id: "menubar",
     selector: ".docs-preview .menubar",
     property: "height",

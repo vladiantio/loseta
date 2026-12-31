@@ -608,6 +608,66 @@ test("native slider examples name every control and style the disabled state", a
   await expect(disabled).toHaveCSS("cursor", "not-allowed");
 });
 
+test("slider examples follow the shadcn anatomy and update the controlled readout", async ({
+  page
+}) => {
+  await page.goto("/docs/components/slider");
+  const sliders = page.locator(".docs-preview .slider");
+  await expect(sliders).toHaveCount(8);
+
+  const thumbs = page.locator(
+    ".docs-preview .slider [data-slot='thumb'][role='slider']"
+  );
+  const count = await thumbs.count();
+  expect(count).toBeGreaterThanOrEqual(12);
+  for (let index = 0; index < count; index += 1) {
+    const thumb = thumbs.nth(index);
+    const name =
+      (await thumb.getAttribute("aria-label")) ??
+      (await thumb.getAttribute("aria-labelledby")) ??
+      "";
+    expect(name).not.toBe("");
+    const value = Number(await thumb.getAttribute("aria-valuenow"));
+    expect(Number.isFinite(value)).toBe(true);
+  }
+
+  const structure = await sliders.first().evaluate((element) => ({
+    control: element.querySelectorAll(":scope > [data-slot='control']").length,
+    track: element.querySelectorAll("[data-slot='track']").length,
+    range: element.querySelectorAll("[data-slot='range']").length
+  }));
+  expect(structure).toEqual({ control: 1, track: 1, range: 1 });
+
+  const vertical = page.locator("#demo-slider-vertical-1");
+  await expect(vertical.locator("[data-slot='thumb']")).toHaveAttribute(
+    "aria-orientation",
+    "vertical"
+  );
+
+  const disabled = page.locator("#demo-slider-disabled");
+  await expect(disabled).toHaveAttribute("aria-disabled", "true");
+  await expect(disabled.locator("[data-slot='thumb']")).toHaveAttribute(
+    "tabindex",
+    "-1"
+  );
+  await expect(disabled.locator(":scope > [data-slot='control']")).toHaveCSS(
+    "opacity",
+    "0.5"
+  );
+
+  const controlled = page.locator("#demo-slider-temperature");
+  const readout = page.locator("[data-demo-slider-values]");
+  await expect(readout).toHaveText("0.3, 0.7");
+  const low = controlled.locator("[data-slot='thumb']").first();
+  await low.focus();
+  await low.press("ArrowRight");
+  await expect(low).toHaveAttribute("aria-valuenow", "0.4");
+  await expect(readout).toHaveText("0.4, 0.7");
+
+  const rtl = page.locator("#demo-slider-rtl");
+  await expect(rtl).toHaveCSS("direction", "rtl");
+});
+
 test("input demo keeps the control type scale, selection and file button", async ({
   page
 }) => {

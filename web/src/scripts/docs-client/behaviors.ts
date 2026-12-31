@@ -16,11 +16,13 @@ import "../../../../packages/loseta/registry/behaviors/questionnaire.js";
 import { mount as mountMessageScrollers } from "../../../../packages/loseta/registry/behaviors/message-scroller.js";
 import "../../../../packages/loseta/registry/behaviors/hover-overlay.js";
 import { mount as mountSidebar } from "../../../../packages/loseta/registry/behaviors/sidebar.js";
+import { mount as mountSliders } from "../../../../packages/loseta/registry/behaviors/slider.js";
 
 if (typeof document !== "undefined") {
   document.addEventListener("astro:page-load", () => {
     mountMessageScrollers(document);
     mountResizable(document);
     mountSidebar(document);
+    mountSliders(document);
   });
 }

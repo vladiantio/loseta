@@ -44,7 +44,7 @@ guidance lives in [`STYLE-GUIDE.md`](STYLE-GUIDE.md).
 
 ## Scope
 
-The registry contains 62 stable components, four primitives and four
+The registry contains 63 stable components, four primitives and four
 foundations:
 
 - **Stable components**: accordion, alert, alert-dialog, aspect-ratio,
@@ -54,15 +54,15 @@ foundations:
   input-group, input-otp, item, kbd, label, marker, menubar, message,
   message-scroller, native-select, native-slider, navigation-menu, pagination,
   popover, progress, questionnaire, radio, resizable, scroll-area, select,
-  separator, sheet, sidebar, skeleton, spinner, switch, table, tabs, textarea,
-  toast, toggle, toggle-group, tooltip and trace.
+  separator, sheet, sidebar, skeleton, slider, spinner, switch, table, tabs,
+  textarea, toast, toggle, toggle-group, tooltip and trace.
 - **4 primitives**: `dialog-shell`, `listbox`, `menu` and `popover-primitive`.
   All four are stable. Primitives are installed automatically as dependencies
   and are not consumer-facing components.
 - **4 foundations**: tokens, reset, base and utilities.
-- **23 behavior-bearing components**: dialog, alert-dialog, sheet, drawer,
+- **24 behavior-bearing components**: dialog, alert-dialog, sheet, drawer,
   popover, dropdown-menu, context-menu, menubar, navigation-menu, tabs, select,
-  combobox, command, toast, code-block, calendar, carousel, resizable,
+  combobox, command, toast, code-block, calendar, carousel, resizable, slider,
   questionnaire, message-scroller, tooltip, hover-card and sidebar. Their
   modules live in `registry/behaviors/` and are optional; the CSS contract does
   not depend on them.
@@ -321,6 +321,7 @@ file they own, not by expecting a spacing API.
 | Sheet | `--popover` panel, `--border` on the free edge, a style-specific shadow and backdrop. Attached panels stay square. |
 | Drawer | `--popover` panel, `--border` on the free edge and the style's surface shadow; floating styles use a full outline. |
 | Sidebar | `--sidebar` surface, `--sidebar-foreground` text, `--sidebar-accent` hover and active rows, `--sidebar-primary` emphasis, `--sidebar-border` edges and `--sidebar-ring` focus. Floating panels add a 1px ring and `--shadow-sm`; the inset surface uses `--background`, the style radius and `--shadow-sm`. |
+| Slider | Track uses `--muted` or an `--input` mix; range uses `--primary`; thumb ring, border, surface and shadow follow the style recipe. |
 | Native slider | Native track and thumb colored by `accent-color: --primary`. |
 | Toast | Popover surface with `--border`; destructive uses a destructive tint. |
 | Toggle | Transparent or outline surface; pressed uses `--accent` / `--accent-foreground`. |
@@ -381,6 +382,7 @@ visible. Progress uses a `Canvas` track with a `CanvasText` outline and a
 | Select trigger | `2rem` high | `sm` 1.75rem |
 | Sheet | Inline sides use `75vw`, then `24rem` at `40rem`; block sides size to content | Inline `sm` 20rem, `lg` 28rem; block `sm`/`lg` cap at `50vh`/`90vh`; `--sheet-width` and `--sheet-height` override |
 | Sidebar | `16rem` wide; `3rem` in icon mode; mobile compositions use `18rem` | `--sidebar-width`, `--sidebar-width-icon` and `--sidebar-mobile-width` |
+| Slider | Track `0.125rem`–`0.75rem`; thumbs `0.75rem`, `1rem` or Luma's `1.5rem` along the axis | Vertical defaults to `10rem` minimum block size |
 | Native slider | `1.25rem` hit area | `sm` 1rem, `lg` 1.5rem |
 | Toast | `24rem` wide | The `.toaster` viewport is fixed at `1rem` from the block-end and inline edges; centered below `40rem`, end-aligned at and above it |
 | Calendar | `18rem` wide | — |
@@ -480,6 +482,7 @@ direction.
 | Message | `.message`, `.message-group` | Row with `[data-slot="avatar"]` and `[data-slot="content"]` containing header, bubble and footer slots. | `data-align="start|end"` |
 | Message scroller | `.message-scroller` | `.message-scroller-viewport` scroll container, `[data-slot="content"]` and optional `[data-slot="jump"]` button. The shipped behavior follows inserted messages and toggles the jump button. | Consumer-sized; `hidden` toggles the jump button; `change` reports `detail.following` |
 | Native select | `.native-select` | Native `<select>`; `optgroup` groups options. | `data-size="default|sm"`; native `required` and `disabled`; `aria-invalid` |
+| Native slider | `.native-slider` | Native `<input type="range">`; horizontal, one thumb. | `data-size="default|sm|lg"` |
 | Navigation menu | `.navigation-menu` | `nav` with `ul`/`li`, trigger buttons or links, and `[data-popover]` panels with link lists and `[data-slot="icon"]`/`[data-slot="title"]`/`[data-slot="description"]` inside links. | Placement attributes on panels; the trigger chevron rotates while `aria-expanded="true"` |
 | Pagination | `.pagination` | `nav` with `ul`/`li`; links compose with `.btn`; `[data-slot="ellipsis"]` and `[data-slot="label"]` parts. | `aria-current="page"` on the active link |
 | Popover | `.popover` | Trigger with `aria-haspopup="dialog"`, `aria-expanded` and `aria-controls`, plus a `[data-popover]` `role="dialog"` panel named by `aria-labelledby`; optional header, title and description. | Placement attributes |
@@ -493,7 +496,7 @@ direction.
 | Sheet | `.sheet` | Native `<dialog>` with one direct `[data-slot="sheet-content"]` panel containing semantic `header`, `section`, `footer` and an optional close control. The section scrolls between the header and footer; the footer is a stacked column. | `data-side="inline-start|inline-end|block-start|block-end"` defaults to `inline-end`; `data-size="default|sm|lg"` sets inline width or a block-side maximum for `sm`/`lg`; `--sheet-width` and `--sheet-height` override; close uses shared `[data-slot="close"]`, a direct native form or a behavior-backed button |
 | Sidebar | `.sidebar-shell`, `.sidebar`, `.sidebar-inset` | Shell with `.sidebar` plus optional `.sidebar-inset`; the panel uses `header`, `section` and `footer`; `nav[data-slot="group"]` groups a heading or `[data-slot="group-label"]`, an optional `[data-slot="group-action"]` and `ul[data-slot="menu"]`; rows use `[data-slot="menu-button"]` on a link, button or summary with optional sibling `[data-slot="menu-action"]`/`[data-slot="menu-badge"]`; `[data-slot="menu-sub"]` holds nested links; `[data-slot="menu-skeleton"]` composes `.skeleton`; `[data-slot="input"]`, `[data-slot="separator"]`, `[data-slot="sidebar-trigger"]` and `[data-slot="sidebar-rail"]` complete the shell. In collapsed icon mode, a menu row with class `.tooltip` and `data-tooltip` anchors its tooltip fixed to the row so the scrolling section does not clip it; expanded rows hide it. | `data-collapsible="offcanvas|icon|none"`, `data-variant="sidebar|floating|inset"`, `data-side="inline-start|inline-end"`, `data-state="expanded|collapsed"`; `id` or `data-storage-key` opts into localStorage; `aria-current="page"` on the active row |
 | Skeleton | `.skeleton` | No required children; the consumer sets dimensions. | — |
-| Native slider | `.native-slider` | Native `<input type="range">`; horizontal, one thumb. | `data-size="default|sm|lg"` |
+| Slider | `.slider` | Root with a direct `[data-slot="control"]` containing `[data-slot="track"]` > `[data-slot="range"]` and one `[data-slot="thumb"]` with `role="slider"` per value. Thumbs carry `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and an accessible name; the shipped behavior positions thumbs and range, keeps values ordered and emits `change` with every thumb value. | `data-orientation="horizontal|vertical"` on the root (default horizontal); `data-step` (default `1`); root `aria-disabled="true"`; vertical thumb `aria-orientation="vertical"` |
 | Spinner | `.spinner` | Empty span; the CSS draws the ring. | `data-size="default|sm|lg"`; `role="status"` plus a label in markup |
 | Switch | `.switch` | Native `input[type="checkbox"]` with `role="switch"` and a label. | `data-size="default|sm"` |
 | Table | `.table-container`, `.table` | `caption`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`; checkbox cells use a native `input[type="checkbox"]` or `role="checkbox"`. | Row `aria-selected="true"`; a row containing `aria-expanded="true"` stays highlighted |
@@ -780,6 +783,13 @@ Notes:
   panel when it has an id. Where a nested inner handle meets its immediate outer
   handle, the hidden intersection becomes a two-axis pointer target with a move
   cursor; the two separators remain the keyboard path.
+- Slider thumbs are `role="slider"` elements with `aria-valuemin`,
+  `aria-valuemax`, `aria-valuenow` and an accessible name; vertical thumbs set
+  `aria-orientation="vertical"`. Root `aria-disabled="true"` disables every
+  thumb. The shipped behavior moves ordered thumbs without crossing, supports
+  pointer drag and track presses, arrows, Shift+arrows, PageUp/PageDown, Home/End
+  and RTL, and emits `change` with `detail.values`. Visible value readouts and
+  hidden form inputs stay app-owned.
 - Chart `data-series` values map to `--chart-*` tokens and are presentation
   modifiers, not states.
 - Attachment state uses `aria-busy="true"` for uploading or processing and a
@@ -841,7 +851,7 @@ complete without them; `--no-behavior` must always produce a valid install.
   lifecycle), `drawer` (handle swipe-to-close), `popover`, `menu` (dropdown-menu,
   context-menu, menubar, navigation-menu), `tabs`, `listbox` plus `select`,
   `combobox` and `command`, `toast`, `code-block`, `calendar`, `carousel`,
-  `resizable`, `questionnaire`, `message-scroller`, `sidebar` and
+  `resizable`, `slider`, `questionnaire`, `message-scroller`, `sidebar` and
   `hover-overlay` (tooltip and hover-card).
 - Calendar reads `data-selection="single|range|multiple"`, `data-min`,
   `data-max`, `data-unavailable`, `data-month` and `data-date`, renders standard
@@ -856,6 +866,11 @@ complete without them; `--no-behavior` must always produce a valid install.
   the separators. Collapse, pixel units and persistence are not included. A
   nested group resets `--panel-size`, `--panel-min`, `--panel-max` and its
   surface at the root so outer ratios do not leak into it.
+  Slider ships single and multiple ordered thumbs, horizontal and vertical
+  orientation, pointer drag and track presses, keyboard input, RTL and
+  `change` with `detail.values`; it updates ARIA values, thumb positions and
+  the filled range. Value formatting, readouts and hidden form inputs stay
+  app-owned.
   Questionnaire owns
   `[data-slot="previous"]`/`[data-slot="next"]`, progress and focus; validation
   and completion stay app-owned.
@@ -892,6 +907,9 @@ complete without them; `--no-behavior` must always produce a valid install.
 - Drawer swipe writes the internal runtime properties
   `--drawer-gesture-duration`, `--drawer-swipe-transform` and
   `--drawer-swipe-progress`. They are removed after settling and are not public
+  customization hooks.
+- Slider writes the internal runtime properties `--slider-ratio` on thumbs and
+  `--slider-start`/`--slider-end` on the root. They are not public
   customization hooks.
 - Behavior relies on the same browser target as the CSS: Chrome/Edge 125+,
   Safari 26+ and Firefox 147+.
@@ -1046,6 +1064,11 @@ progress sweep slow down instead of stopping. This remains a known gap.
   scroll them.
 - Native sliders are native range inputs and need a label; keep min, max and
   value in markup. The native focus ring is not suppressed.
+- Slider thumbs are focusable `role="slider"` elements; each needs its own
+  accessible name, `aria-valuemin`, `aria-valuemax` and `aria-valuenow` in
+  markup. Vertical thumbs set `aria-orientation="vertical"`. The shipped behavior
+  owns pointer and keyboard interaction and keeps values ordered; app code owns
+  value formatting, readouts and hidden form inputs.
 - Avatars need `alt` text on the image and an `aria-hidden` fallback; a
   decorative badge is `aria-hidden`. The consumer hides the image when loading
   fails. Avatar groups use `role="group"` with an accessible name. A count with
@@ -1311,8 +1334,11 @@ semantic versioning.
   style switch is a manual file and manifest edit.
 - Accordion and collapsible animation relies on `::details-content` and
   `calc-size()`; older engines in the support window open and close instantly.
-- Native sliders use native tracks and thumbs. A custom thumb needs
-  `appearance: none` and consumer-managed fill.
+- Native sliders use native tracks and thumbs and cannot be restyled beyond
+  `accent-color`; use the Slider component for a custom fill or thumb.
+- Slider value formatting, visible readouts and hidden form inputs stay
+  app-owned; the custom Slider needs its behavior module for thumb positions
+  and input.
 - OTP inputs use one native field; per-digit focus and auto-advance are not
   included.
 - Input-group addons do not focus the control when clicked; that is consumer

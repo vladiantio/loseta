@@ -10,7 +10,7 @@ const meta = pageMeta["/docs/behavior"];
     <p class="docs-eyebrow">Reference</p>
     <h1>Behavior</h1>
     <p class="docs-lead">
-      loseta ships small, readable behavior modules next to the CSS. Twenty-three
+      loseta ships small, readable behavior modules next to the CSS. Twenty-four
       components include one, including all seven tranche-two additions. Input
       OTP, native-slider and scroll-area stay CSS-only by design. The CSS stays
       optional and the behavior stays yours to edit.
@@ -48,10 +48,10 @@ const meta = pageMeta["/docs/behavior"];
     </p>
     <pre><code>{`import { init } from "./behaviors/core.js";\nimport "./behaviors/dialog.js";\n\ninit(document.querySelector("#app"));`}</code></pre>
     <p>
-      Message scrollers and resizable groups also export
+      Message scrollers, resizable groups and sliders also export
       <code>mount(root)</code> for a late-mounted subtree: each list owns a
-      scoped observer, and resizable groups sync their panel sizes and reported
-      values.
+      scoped observer, resizable groups sync their panel sizes and reported
+      values, and sliders sync their thumb positions and ARIA values.
     </p>
 
     <h2>Component contracts</h2>
@@ -111,6 +111,20 @@ const meta = pageMeta["/docs/behavior"];
         dispatches <code>change</code> with <code>detail.following</code>.
       </li>
       <li>
+        <strong>Slider.</strong> One or more
+        <code>[data-slot="thumb"][role="slider"]</code> children inside
+        <code>[data-slot="control"]</code> share a track and range. Thumbs
+        carry <code>aria-valuemin</code>, <code>aria-valuemax</code>,
+        <code>aria-valuenow</code> and an accessible name; <code>data-step</code>
+        on the root sets the step and <code>data-orientation="vertical"</code>
+        turns the slider vertical. <code>aria-disabled="true"</code> on the root
+        disables every thumb. Pointer drag and track presses move the nearest
+        thumb; arrows, Shift+arrows, PageUp/PageDown, Home/End and RTL follow
+        the orientation. Thumbs stay ordered and never cross, and
+        <code>change</code> reports <code>detail.values</code>. A value readout
+        and hidden form input stay app-owned.
+      </li>
+      <li>
         <strong>Sidebar.</strong> Toggles the shell through
         <code>[data-slot="sidebar-trigger"]</code> and
         <code>[data-slot="sidebar-rail"]</code>, mirrors
@@ -137,7 +151,8 @@ const meta = pageMeta["/docs/behavior"];
       <li>
         <code>change</code> — selection or position changes.
         <code>detail.value</code> / <code>detail.values</code> /
-        <code>detail.range</code> for select, combobox and calendar;
+        <code>detail.range</code> for select, combobox and calendar, and
+        <code>detail.values</code> (one number per thumb) for slider;
         <code>detail.index</code> for carousel; <code>detail.sizes</code> with
         every direct panel size for resizable; <code>detail.step</code> /
         <code>detail.total</code> for questionnaire; <code>detail.following</code>
@@ -180,8 +195,9 @@ const meta = pageMeta["/docs/behavior"];
         Per-digit focus and auto-advance are intentionally outside the contract.
       </li>
       <li>
-        <strong>Native Slider</strong> is a native range control; a custom thumb or
-        multiple thumbs would need a different control.
+        <strong>Native Slider</strong> is a native range control; custom thumbs,
+        vertical orientation and multiple thumbs belong to the behavior-backed
+        Slider component.
       </li>
       <li>
         <strong>Scroll area</strong> is a native overflow container with native
@@ -217,6 +233,7 @@ const meta = pageMeta["/docs/behavior"];
       <li>Carousel autoplay and looping are not included.</li>
       <li>Drawer swipe starts only from the optional handle; panel-wide swiping, snap points, swipe-to-open and animated nested stacking are not included.</li>
       <li>Resizable groups support any number of handles between adjacent panels; collapse, pixel and rem sizes, persistence and an imperative API are not included.</li>
+      <li>Slider value formatting, value readouts and hidden form inputs stay app-owned; listen for <code>change</code>.</li>
       <li>Questionnaire validation, completion and final submit stay app-owned.</li>
       <li>
         Sidebar persistence is localStorage-only and per shell; there is no

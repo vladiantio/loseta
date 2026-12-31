@@ -4018,6 +4018,93 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "component",
+      "status": "stable",
+      "title": "Slider",
+      "description": "An input where the user selects a value from within a given range.",
+      "docs": "/docs/components/slider",
+      "root": [
+        ".slider"
+      ],
+      "registryDependencies": [],
+      "optionalDependencies": [
+        "field",
+        "label"
+      ],
+      "files": [
+        {
+          "path": "components/slider.css",
+          "target": "components/slider.css",
+          "role": "base",
+          "layer": "loseta.components"
+        },
+        {
+          "path": "styles/nova/slider.css",
+          "target": "styles/nova/slider.css",
+          "role": "style",
+          "layer": "loseta.style"
+        },
+        {
+          "path": "styles/vega/slider.css",
+          "target": "styles/vega/slider.css",
+          "role": "style",
+          "layer": "loseta.style"
+        },
+        {
+          "path": "styles/maia/slider.css",
+          "target": "styles/maia/slider.css",
+          "role": "style",
+          "layer": "loseta.style"
+        },
+        {
+          "path": "styles/lyra/slider.css",
+          "target": "styles/lyra/slider.css",
+          "role": "style",
+          "layer": "loseta.style"
+        },
+        {
+          "path": "styles/mira/slider.css",
+          "target": "styles/mira/slider.css",
+          "role": "style",
+          "layer": "loseta.style"
+        },
+        {
+          "path": "styles/luma/slider.css",
+          "target": "styles/luma/slider.css",
+          "role": "style",
+          "layer": "loseta.style"
+        },
+        {
+          "path": "styles/sera/slider.css",
+          "target": "styles/sera/slider.css",
+          "role": "style",
+          "layer": "loseta.style"
+        },
+        {
+          "path": "styles/rhea/slider.css",
+          "target": "styles/rhea/slider.css",
+          "role": "style",
+          "layer": "loseta.style"
+        }
+      ],
+      "examples": [
+        "examples/slider.html"
+      ],
+      "behaviors": [
+        {
+          "path": "behaviors/core.js",
+          "target": "behaviors/core.js",
+          "kind": "support"
+        },
+        {
+          "path": "behaviors/slider.js",
+          "target": "behaviors/slider.js",
+          "kind": "entry"
+        }
+      ]
+    },
+    {
       "name": "select",
       "type": "component",
       "status": "stable",

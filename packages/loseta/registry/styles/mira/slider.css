@@ -1,0 +1,55 @@
+/* Slider */
+@layer loseta.style {
+  .slider {
+    --slider-thumb-size: 0.75rem;
+    --slider-thumb-width: 0.75rem;
+    --slider-thumb-height: 0.75rem;
+
+    &[data-orientation='vertical'] > [data-slot='control'] {
+      min-block-size: 10rem;
+    }
+
+    [data-slot='track'] {
+      border-radius: var(--radius-md);
+      background-color: var(--muted);
+    }
+
+    &:not([data-orientation='vertical']) [data-slot='track'] {
+      block-size: 0.25rem;
+    }
+
+    &[data-orientation='vertical'] [data-slot='track'] {
+      inline-size: 0.25rem;
+    }
+
+    [data-slot='range'] {
+      background-color: var(--primary);
+    }
+
+    [data-slot='thumb'] {
+      inline-size: var(--slider-thumb-width);
+      block-size: var(--slider-thumb-height);
+      border-style: solid;
+      border-width: 1px;
+      border-color: var(--ring);
+      border-radius: var(--radius-md);
+      background-color: light-dark(var(--background), var(--foreground));
+      transition-property: color, box-shadow;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+
+      &::after {
+        position: absolute;
+        inset-block: -0.5rem;
+        inset-inline: -0.5rem;
+        content: '';
+      }
+
+      &:hover,
+      &:focus-visible,
+      &:active {
+        box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 30%, transparent);
+      }
+    }
+  }
+}

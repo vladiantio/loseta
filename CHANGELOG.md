@@ -4,6 +4,15 @@
 
 ### Added
 
+- Slider is a custom range control with the shadcn Base UI anatomy: a `.slider`
+  root with `[data-slot="control"]`, `[data-slot="track"]`,
+  `[data-slot="range"]` and one or more `[data-slot="thumb"]` elements with
+  `role="slider"`. The shipped behavior supports single and multiple ordered
+  thumbs, horizontal and vertical orientations, `data-step`, pointer drag,
+  track presses, arrows, Shift+arrows, PageUp/PageDown, Home/End, RTL and emits
+  `change` with `detail.values`. Examples cover default, range, multiple thumbs,
+  vertical, controlled, disabled and RTL. All eight styles ship with their
+  shadcn geometry.
 - `loseta add` accepts `--dry-run`, `--diff[=<path>]` and `--view[=<path>]` to
   preview the install without writing project files. The plan covers merged
   CSS, behavior modules, generated indexes and legacy cleanup; `--diff` and

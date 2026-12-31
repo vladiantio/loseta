@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.25.0 - 2026-12-31
 
 ### Added
 
@@ -16,6 +16,10 @@
   validates its frontmatter, OpenAI metadata and relative links in CI.
 - The docs include a Skills page at `/docs/skills`, linked from the docs
   navigation, index, `llms.txt` and README.
+
+### Fixed
+
+- External links in the docs open in a new tab with `noopener noreferrer`.
 
 ## 0.24.0 - 2026-12-31
 

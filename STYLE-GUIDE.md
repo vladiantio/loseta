@@ -384,7 +384,7 @@ the batch, not a per-item guess.
 | `separator` | Line | — |
 | `sheet` | Surface, overlay | `dialog`, `drawer` |
 | `sidebar` | Surface, row | `card`, `navigation-menu` |
-| `slider` | Field, control | `progress`, `switch` |
+| `native-slider` | Field, control | `progress`, `switch` |
 | `spinner` | Indicator | — |
 | `toast` | Surface | `alert`, `card` |
 | `toggle` | Control | `button` |

@@ -47,7 +47,7 @@ const groupBy: Record<string, ComponentGroup> = {
   select: "Forms",
   separator: "Surfaces",
   sidebar: "Navigation",
-  slider: "Forms",
+  "native-slider": "Forms",
   spinner: "Feedback",
   switch: "Forms",
   textarea: "Forms",
@@ -140,8 +140,8 @@ const notesBy: Record<string, string> = {
     "Flex group with any number of .resizable-panel children separated by [data-slot=\"handle\"] separators. Panels use --panel-size as a relative weight; --panel-min and --panel-max set percentage limits. The shipped behavior redistributes only the two panels beside the active handle, normalizes the weights to percentages, moves 5 percent per arrow key, supports Home/End, keeps aria-valuenow/min/max and aria-controls in sync, restores the adjacent split on double click and dispatches change with every direct panel size after a real resize. Add a [data-slot=\"grip\"] span inside a handle for a visible grip. When a nested group sits directly inside an outer panel, each inner handle that meets the immediate outer handle forms a hidden two-axis corner: hovering it changes the cursor and dragging moves both splits, and a corner drag emits change for both groups. Give every separator an aria-label and a panel id when you want it referenced by aria-controls, and keep content padding on a child of the panel so the panel boxes follow the declared weights. Nested groups keep their own ratios and reset their surface. There is no collapse, pixel-size, persistence or imperative API.",
   sidebar:
     "Use a .sidebar-shell with data-collapsible=\"offcanvas|icon|none\", data-variant=\"sidebar|floating|inset\" and optional data-side=\"inline-end\"; the shell owns data-state=\"expanded|collapsed\". Place .sidebar and .sidebar-inset inside it. The panel uses header, section and footer; groups are nav[data-slot=\"group\"] with a heading or [data-slot=\"group-label\"] and an optional [data-slot=\"group-action\"], and ul[data-slot=\"menu\"] rows use [data-slot=\"menu-button\"] on a link, button or summary. Add one trailing [data-slot=\"menu-action\"] or [data-slot=\"menu-badge\"]; [data-slot=\"menu-sub\"] holds nested links and [data-slot=\"menu-skeleton\"] composes .skeleton. The shipped behavior toggles with [data-slot=\"sidebar-trigger\"] or [data-slot=\"sidebar-rail\"], syncs aria-expanded and aria-controls, sets inert on a collapsed offcanvas panel, persists in localStorage only when the shell has an id or data-storage-key, and binds Ctrl/Cmd+B to the focused shell or the only shell on the page. In collapsed icon mode, menu rows with class=\"tooltip\" and data-tooltip anchor their tooltip fixed to the row, outside the scrolling section; expanded rows hide it. The mobile composition remains a separate labelled sheet opened with data-open-dialog.",
-  slider:
-    "Native input[type=\"range\"]. Pair it with a label or aria-label; accent-color draws the filled track and thumb, and data-size sm/default/lg changes the hit area. The control is horizontal and has one thumb, so vertical, range and multiple-thumb sliders need a custom control. A visible value readout is app code; set aria-valuetext when the displayed value carries a unit.",
+  "native-slider":
+    ".native-slider is the native range root. Pair it with a label or aria-label; accent-color draws the filled track and thumb, and data-size sm/default/lg changes the hit area. The control is horizontal and has one thumb, so vertical, range and multiple-thumb sliders need a custom control. A visible value readout is app code; set aria-valuetext when the displayed value carries a unit.",
   "hover-card":
     "The shipped hover-overlay behavior opens the panel on hover or focus, adds Escape dismissal and keeps aria-hidden in sync; the CSS hover/focus-within rules remain the no-JS fallback. Point the trigger at the panel with aria-describedby. This is a preview, not a disclosure: use popover for interactive content that needs explicit dismissal.",
   marker:
@@ -233,7 +233,7 @@ toaster.promiseToast(
 const behaviorNoteBy: Record<string, string> = {
   "input-otp":
     "No behavior module. This is one native input with decorative cells; typing, paste, mobile one-time-code autofill and validation stay native. Per-digit focus and auto-advance are intentionally outside the contract.",
-  slider:
+  "native-slider":
     "No behavior module. Native input[type=\"range\"] already provides pointer, keyboard and assistive-technology support; a custom thumb or multiple thumbs would need a different control.",
   "scroll-area":
     "No behavior module. This is a native overflow container with native scrollbars and keyboard scrolling; size it and give it an accessible name."

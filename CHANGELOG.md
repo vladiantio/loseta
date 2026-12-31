@@ -27,6 +27,11 @@
   `DESIGN.md`; active navigation still uses `aria-current="page"`, collapsible
   groups stay native `<details>`, and the mobile composition remains a separate
   sheet opened by the dialog behavior.
+- **Breaking:** `slider` is renamed to `native-slider`: the item is
+  `native-slider`, the title is "Native Slider", the root class is
+  `.native-slider` and the docs live at `/docs/components/native-slider`.
+  Install `native-slider` and update existing markup; the old item and route
+  are no longer published.
 
 ## 0.23.0 - 2026-12-01
 

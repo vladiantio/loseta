@@ -75,10 +75,10 @@ aspect-ratio, attachment, avatar, badge, breadcrumb, bubble, button,
 button-group, calendar, card, carousel, chart, checkbox, code-block,
 collapsible, combobox, command, context-menu, dialog, drawer, dropdown-menu,
 empty, field, hover-card, input, input-group, input-otp, item, kbd, label,
-marker, menubar, message, message-scroller, native-select, navigation-menu,
-pagination, popover, progress, questionnaire, radio, resizable, scroll-area,
-select, separator, sheet, sidebar, skeleton, slider, spinner, switch, table,
-tabs, textarea, toast, toggle, toggle-group, tooltip and trace.
+marker, menubar, message, message-scroller, native-select, native-slider,
+navigation-menu, pagination, popover, progress, questionnaire, radio,
+resizable, scroll-area, select, separator, sheet, sidebar, skeleton, spinner,
+switch, table, tabs, textarea, toast, toggle, toggle-group, tooltip and trace.
 
 No experimental components ship in this release. The experimental pipeline,
 CLI flag and Nova-only rule remain for future items.
@@ -112,8 +112,8 @@ handles any number of adjacent panel pairs with percentage constraints and
 hidden two-axis corner drags where nested handles meet; questionnaire leaves
 validation and completion app-owned; message-scroller uses one scoped
 `MutationObserver` on the message content. Three components are CSS-only by
-design: input-otp (one native field), slider (native range) and scroll-area
-(native overflow).
+design: input-otp (one native field), native-slider (native range) and
+scroll-area (native overflow).
 
 Static content and the page's own navigation stay readable without JavaScript.
 Overlay panels and selection widgets are behavior-dependent and documented as

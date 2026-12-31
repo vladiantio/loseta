@@ -156,8 +156,8 @@ and hover-card share `hover-overlay.js`; message-scroller and sidebar export
 `mount(root)` for late-mounted subtrees; resizable also exports `mount(root)` to
 sync late-mounted handles. Sidebar mirrors `data-state` to ARIA, persists in
 localStorage only when the shell has an `id` or `data-storage-key`, and binds
-Ctrl/Cmd+B to the focused or only shell. Input OTP, slider and scroll-area are
-CSS-only by design. The CLI generates `behaviors/index.js` from the installed
+Ctrl/Cmd+B to the focused or only shell. Input OTP, native-slider and
+scroll-area are CSS-only by design. The CLI generates `behaviors/index.js` from the installed
 entry modules:
 
 ```js

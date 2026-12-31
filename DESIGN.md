@@ -52,9 +52,9 @@ foundations:
   card, carousel, chart, checkbox, code-block, collapsible, combobox, command,
   context-menu, dialog, drawer, dropdown-menu, empty, field, hover-card, input,
   input-group, input-otp, item, kbd, label, marker, menubar, message,
-  message-scroller, native-select, navigation-menu, pagination, popover,
-  progress, questionnaire, radio, resizable, scroll-area, select, separator,
-  sheet, sidebar, skeleton, slider, spinner, switch, table, tabs, textarea,
+  message-scroller, native-select, native-slider, navigation-menu, pagination,
+  popover, progress, questionnaire, radio, resizable, scroll-area, select,
+  separator, sheet, sidebar, skeleton, spinner, switch, table, tabs, textarea,
   toast, toggle, toggle-group, tooltip and trace.
 - **4 primitives**: `dialog-shell`, `listbox`, `menu` and `popover-primitive`.
   All four are stable. Primitives are installed automatically as dependencies
@@ -66,7 +66,7 @@ foundations:
   questionnaire, message-scroller, tooltip, hover-card and sidebar. Their
   modules live in `registry/behaviors/` and are optional; the CSS contract does
   not depend on them.
-- **3 CSS-only by design**: input-otp, slider and scroll-area. Their
+- **3 CSS-only by design**: input-otp, native-slider and scroll-area. Their
   interactions are native; no module is installed for them.
 
 No experimental components ship in this release. The experimental pipeline
@@ -321,7 +321,7 @@ file they own, not by expecting a spacing API.
 | Sheet | `--popover` panel, `--border` on the free edge, a style-specific shadow and backdrop. Attached panels stay square. |
 | Drawer | `--popover` panel, `--border` on the free edge and the style's surface shadow; floating styles use a full outline. |
 | Sidebar | `--sidebar` surface, `--sidebar-foreground` text, `--sidebar-accent` hover and active rows, `--sidebar-primary` emphasis, `--sidebar-border` edges and `--sidebar-ring` focus. Floating panels add a 1px ring and `--shadow-sm`; the inset surface uses `--background`, the style radius and `--shadow-sm`. |
-| Slider | Native track and thumb colored by `accent-color: --primary`. |
+| Native slider | Native track and thumb colored by `accent-color: --primary`. |
 | Toast | Popover surface with `--border`; destructive uses a destructive tint. |
 | Toggle | Transparent or outline surface; pressed uses `--accent` / `--accent-foreground`. |
 | Pagination | Current page uses `--background` with a `--border` outline; links compose with button. |
@@ -381,7 +381,7 @@ visible. Progress uses a `Canvas` track with a `CanvasText` outline and a
 | Select trigger | `2rem` high | `sm` 1.75rem |
 | Sheet | Inline sides use `75vw`, then `24rem` at `40rem`; block sides size to content | Inline `sm` 20rem, `lg` 28rem; block `sm`/`lg` cap at `50vh`/`90vh`; `--sheet-width` and `--sheet-height` override |
 | Sidebar | `16rem` wide; `3rem` in icon mode; mobile compositions use `18rem` | `--sidebar-width`, `--sidebar-width-icon` and `--sidebar-mobile-width` |
-| Slider | `1.25rem` hit area | `sm` 1rem, `lg` 1.5rem |
+| Native slider | `1.25rem` hit area | `sm` 1rem, `lg` 1.5rem |
 | Toast | `24rem` wide | The `.toaster` viewport is fixed at `1rem` from the block-end and inline edges; centered below `40rem`, end-aligned at and above it |
 | Calendar | `18rem` wide | — |
 | Carousel | Consumer-sized | `data-orientation` sets the axis |
@@ -493,7 +493,7 @@ direction.
 | Sheet | `.sheet` | Native `<dialog>` with one direct `[data-slot="sheet-content"]` panel containing semantic `header`, `section`, `footer` and an optional close control. The section scrolls between the header and footer; the footer is a stacked column. | `data-side="inline-start|inline-end|block-start|block-end"` defaults to `inline-end`; `data-size="default|sm|lg"` sets inline width or a block-side maximum for `sm`/`lg`; `--sheet-width` and `--sheet-height` override; close uses shared `[data-slot="close"]`, a direct native form or a behavior-backed button |
 | Sidebar | `.sidebar-shell`, `.sidebar`, `.sidebar-inset` | Shell with `.sidebar` plus optional `.sidebar-inset`; the panel uses `header`, `section` and `footer`; `nav[data-slot="group"]` groups a heading or `[data-slot="group-label"]`, an optional `[data-slot="group-action"]` and `ul[data-slot="menu"]`; rows use `[data-slot="menu-button"]` on a link, button or summary with optional sibling `[data-slot="menu-action"]`/`[data-slot="menu-badge"]`; `[data-slot="menu-sub"]` holds nested links; `[data-slot="menu-skeleton"]` composes `.skeleton`; `[data-slot="input"]`, `[data-slot="separator"]`, `[data-slot="sidebar-trigger"]` and `[data-slot="sidebar-rail"]` complete the shell. In collapsed icon mode, a menu row with class `.tooltip` and `data-tooltip` anchors its tooltip fixed to the row so the scrolling section does not clip it; expanded rows hide it. | `data-collapsible="offcanvas|icon|none"`, `data-variant="sidebar|floating|inset"`, `data-side="inline-start|inline-end"`, `data-state="expanded|collapsed"`; `id` or `data-storage-key` opts into localStorage; `aria-current="page"` on the active row |
 | Skeleton | `.skeleton` | No required children; the consumer sets dimensions. | — |
-| Slider | `.slider` | Native `<input type="range">`; horizontal, one thumb. | `data-size="default|sm|lg"` |
+| Native slider | `.native-slider` | Native `<input type="range">`; horizontal, one thumb. | `data-size="default|sm|lg"` |
 | Spinner | `.spinner` | Empty span; the CSS draws the ring. | `data-size="default|sm|lg"`; `role="status"` plus a label in markup |
 | Switch | `.switch` | Native `input[type="checkbox"]` with `role="switch"` and a label. | `data-size="default|sm"` |
 | Table | `.table-container`, `.table` | `caption`, `thead`, `tbody`, `tfoot`, `tr`, `th`, `td`; checkbox cells use a native `input[type="checkbox"]` or `role="checkbox"`. | Row `aria-selected="true"`; a row containing `aria-expanded="true"` stays highlighted |
@@ -1044,8 +1044,8 @@ progress sweep slow down instead of stopping. This remains a known gap.
   focus/auto-advance is outside the contract.
 - Scroll areas need `tabindex="0"` and an accessible name so keyboard users can
   scroll them.
-- Sliders are native range inputs and need a label; keep min, max and value in
-  markup. The native focus ring is not suppressed.
+- Native sliders are native range inputs and need a label; keep min, max and
+  value in markup. The native focus ring is not suppressed.
 - Avatars need `alt` text on the image and an `aria-hidden` fallback; a
   decorative badge is `aria-hidden`. The consumer hides the image when loading
   fails. Avatar groups use `role="group"` with an accessible name. A count with
@@ -1311,8 +1311,8 @@ semantic versioning.
   style switch is a manual file and manifest edit.
 - Accordion and collapsible animation relies on `::details-content` and
   `calc-size()`; older engines in the support window open and close instantly.
-- Sliders use native tracks and thumbs. A custom thumb needs `appearance: none`
-  and consumer-managed fill.
+- Native sliders use native tracks and thumbs. A custom thumb needs
+  `appearance: none` and consumer-managed fill.
 - OTP inputs use one native field; per-digit focus and auto-advance are not
   included.
 - Input-group addons do not focus the control when clicked; that is consumer

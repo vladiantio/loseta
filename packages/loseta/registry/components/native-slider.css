@@ -1,6 +1,6 @@
-/* Slider */
+/* Native Slider */
 @layer loseta.components {
-  .slider {
+  .native-slider {
     display: block;
     inline-size: 100%;
     cursor: pointer;

@@ -3538,9 +3538,9 @@
     }
   }
 }
-/* Slider */
+/* Native Slider */
 @layer loseta.style {
-  .slider {
+  .native-slider {
     accent-color: var(--primary);
     block-size: 1.5rem;
 

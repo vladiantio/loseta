@@ -198,8 +198,8 @@ Tooltip and hover-card share `hover-overlay.js`; message-scroller and sidebar
 export `mount(root)` for late-mounted subtrees. Sidebar toggles trigger and rail,
 mirrors `data-state` to ARIA, persists in localStorage only with an id or
 `data-storage-key`, and binds Ctrl/Cmd+B to the focused or single shell. Input
-OTP, slider and scroll-area stay CSS-only by design; do not add modules for them
-without revisiting the contract.
+OTP, native-slider and scroll-area stay CSS-only by design; do not add modules
+for them without revisiting the contract.
 
 ## Generated files
 

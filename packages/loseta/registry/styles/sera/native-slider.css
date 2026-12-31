@@ -1,15 +1,15 @@
-/* Slider */
+/* Native Slider */
 @layer loseta.style {
-  .slider {
+  .native-slider {
     accent-color: var(--primary);
-    block-size: 1rem;
+    block-size: 1.75rem;
 
     &[data-size='sm'] {
-      block-size: 0.75rem;
+      block-size: 1.5rem;
     }
 
     &[data-size='lg'] {
-      block-size: 1.25rem;
+      block-size: 2rem;
     }
   }
 }

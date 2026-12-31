@@ -1292,7 +1292,7 @@
         "checkbox",
         "radio",
         "switch",
-        "slider",
+        "native-slider",
         "separator",
         "button"
       ],
@@ -3943,14 +3943,14 @@
       ]
     },
     {
-      "name": "slider",
+      "name": "native-slider",
       "type": "component",
       "status": "stable",
-      "title": "Slider",
+      "title": "Native Slider",
       "description": "A native range input for selecting a value from a range.",
-      "docs": "/docs/components/slider",
+      "docs": "/docs/components/native-slider",
       "root": [
-        ".slider"
+        ".native-slider"
       ],
       "registryDependencies": [],
       "optionalDependencies": [
@@ -3959,62 +3959,62 @@
       ],
       "files": [
         {
-          "path": "components/slider.css",
-          "target": "components/slider.css",
+          "path": "components/native-slider.css",
+          "target": "components/native-slider.css",
           "role": "base",
           "layer": "loseta.components"
         },
         {
-          "path": "styles/nova/slider.css",
-          "target": "styles/nova/slider.css",
+          "path": "styles/nova/native-slider.css",
+          "target": "styles/nova/native-slider.css",
           "role": "style",
           "layer": "loseta.style"
         },
         {
-          "path": "styles/vega/slider.css",
-          "target": "styles/vega/slider.css",
+          "path": "styles/vega/native-slider.css",
+          "target": "styles/vega/native-slider.css",
           "role": "style",
           "layer": "loseta.style"
         },
         {
-          "path": "styles/maia/slider.css",
-          "target": "styles/maia/slider.css",
+          "path": "styles/maia/native-slider.css",
+          "target": "styles/maia/native-slider.css",
           "role": "style",
           "layer": "loseta.style"
         },
         {
-          "path": "styles/lyra/slider.css",
-          "target": "styles/lyra/slider.css",
+          "path": "styles/lyra/native-slider.css",
+          "target": "styles/lyra/native-slider.css",
           "role": "style",
           "layer": "loseta.style"
         },
         {
-          "path": "styles/mira/slider.css",
-          "target": "styles/mira/slider.css",
+          "path": "styles/mira/native-slider.css",
+          "target": "styles/mira/native-slider.css",
           "role": "style",
           "layer": "loseta.style"
         },
         {
-          "path": "styles/luma/slider.css",
-          "target": "styles/luma/slider.css",
+          "path": "styles/luma/native-slider.css",
+          "target": "styles/luma/native-slider.css",
           "role": "style",
           "layer": "loseta.style"
         },
         {
-          "path": "styles/sera/slider.css",
-          "target": "styles/sera/slider.css",
+          "path": "styles/sera/native-slider.css",
+          "target": "styles/sera/native-slider.css",
           "role": "style",
           "layer": "loseta.style"
         },
         {
-          "path": "styles/rhea/slider.css",
-          "target": "styles/rhea/slider.css",
+          "path": "styles/rhea/native-slider.css",
+          "target": "styles/rhea/native-slider.css",
           "role": "style",
           "layer": "loseta.style"
         }
       ],
       "examples": [
-        "examples/slider.html"
+        "examples/native-slider.html"
       ]
     },
     {

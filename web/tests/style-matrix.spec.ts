@@ -257,8 +257,8 @@ const cases: StyleCase[] = [
     }
   },
   {
-    id: "slider",
-    selector: ".docs-preview .slider",
+    id: "native-slider",
+    selector: ".docs-preview .native-slider",
     property: "height",
     values: {
       nova: "20px",

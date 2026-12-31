@@ -64,11 +64,11 @@ export const fieldExamples: Example[] = [
 </div>`
     },
     {
-      title: "Slider",
+      title: "Native Slider",
       html: `<div class="field" style="max-width: 20rem">
   <label class="label" for="demo-field-budget">Monthly budget</label>
   <p>Set the amount you want to spend each month.</p>
-  <input class="slider" type="range" id="demo-field-budget" min="0" max="1000" step="10" value="500">
+  <input class="native-slider" type="range" id="demo-field-budget" min="0" max="1000" step="10" value="500">
 </div>`
     },
     {

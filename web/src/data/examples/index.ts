@@ -44,7 +44,7 @@ import { collapsibleExamples } from "./collapsible";
 import { inputGroupExamples } from "./input-group";
 import { inputOtpExamples } from "./input-otp";
 import { scrollAreaExamples } from "./scroll-area";
-import { sliderExamples } from "./slider";
+import { nativeSliderExamples } from "./native-slider";
 import { selectExamples } from "./select";
 import { comboboxExamples } from "./combobox";
 import { commandExamples } from "./command";
@@ -110,7 +110,7 @@ export const examples: Record<string, Example[]> = {
   "input-group": inputGroupExamples,
   "input-otp": inputOtpExamples,
   "scroll-area": scrollAreaExamples,
-  slider: sliderExamples,
+  "native-slider": nativeSliderExamples,
   select: selectExamples,
   combobox: comboboxExamples,
   command: commandExamples,

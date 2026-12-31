@@ -582,11 +582,11 @@ test("switch demo keeps the thumb inside a 44px pointer target", async ({
   expect(metrics.target.height).toBeGreaterThanOrEqual(24);
 });
 
-test("slider examples name every control and style the disabled state", async ({
+test("native slider examples name every control and style the disabled state", async ({
   page
 }) => {
-  await page.goto("/docs/components/slider");
-  const sliders = page.locator(".docs-preview .slider");
+  await page.goto("/docs/components/native-slider");
+  const sliders = page.locator(".docs-preview .native-slider");
   const count = await sliders.count();
 
   expect(count).toBeGreaterThanOrEqual(7);
@@ -602,7 +602,7 @@ test("slider examples name every control and style the disabled state", async ({
     expect(name).not.toBe("");
   }
 
-  const disabled = page.locator("#demo-slider-disabled");
+  const disabled = page.locator("#demo-native-slider-disabled");
   await expect(disabled).toBeDisabled();
   await expect(disabled).toHaveCSS("opacity", "0.5");
   await expect(disabled).toHaveCSS("cursor", "not-allowed");
@@ -3505,7 +3505,7 @@ test("questionnaire navigates between fieldset steps", async ({ page }) => {
 });
 
 test("CSS-only components explain their no-module decision", async ({ page }) => {
-  for (const id of ["input-otp", "slider", "scroll-area"]) {
+  for (const id of ["input-otp", "native-slider", "scroll-area"]) {
     await page.goto(`/docs/components/${id}`);
     await expect(
       page.getByRole("heading", { name: "Behavior", exact: true })
